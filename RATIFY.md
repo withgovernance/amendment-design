@@ -193,20 +193,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** render the at-rest fold with the submit enabled (validating on press) and disabled, both schemes, and rule which one `governs-form-submits` means
 - **blocks:** nothing
 
-### The primary act of a list with no hero: continue the list, or write one
-- **kind:** unowned default
-- **found:** voyager #943 post-Nov-4 state. With the hero gone, "See all asks" becomes the page's green plate, beside a "Write your own" text link. "See all asks" continues a list; "Write your own" is the act that creates record state. `fill-rule-one-per-surface` names the primary act but not how to choose between them.
-- **evidence:** `scratchpad/shots/post-1440-light-top.png`, `post-390-dark-top.png` (date pinned to 2026-11-04 in a scratch copy)
-- **proposes:** render both placements (plate on "Write your own" with "See all asks" as `button-secondary`, and the reverse) at 390 and 1440, both schemes. The reviewer leans towards plating "Write your own".
-- **blocks:** `/` from Nov 4 (2026-11-04)
-
-### A page-leading h1 on the section rung
-- **kind:** unowned default
-- **found:** voyager #943 post-Nov-4 state. "What voters are asking 2026 candidates" leads the page as h1 in `role-display-section`, with nothing above it. `role-display-hero` exists for a page's lead, and the outline rule gives top-level headings `display-section`.
-- **evidence:** `scratchpad/shots/post-390-light.png`, `post-1440-light.png`
-- **proposes:** render the post-Nov-4 fold with `role-display-hero` and with `role-display-section`, at 390 and 1440, and rule whether the lead rung follows the h1 or the content
-- **blocks:** `/` from Nov 4
-
 ### A count opposite a row title
 - **kind:** unowned default (`justify-between`)
 - **found:** voyager #943 ask rows. At 1440 each row's `role-metadata-sans` count sits about 600px from its title; at 390 it wraps beneath it. `count-beside-is-not-count-opposite` covers section headers only.
@@ -229,20 +215,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **blocks:** nothing
 - **more evidence (voyager `/data`, 2026-11-03):** the `lead` helper renders 18px at both widths, where `body-lead` steps to 1.25rem at sm.
 
-### The progress ribbon on an ask's journey
-- **kind:** spec silent
-- **found:** the same specimen sets `progress-ribbon` on an ask (Co-signed · Delivered · Answered · Backed · In office). `components.progress-ribbon.description` names bill journeys only.
-- **evidence:** five sentence-case markers, the 38rem below-width switch, the ribbon tokens unchanged. The row holds at 1440 and gives way to the caption at 390.
-- **proposes:** widen `progress-ribbon.description` to any record's journey (bill or ask), or give the ask its own primitive
-- **blocks:** the home record band
-
-### A featured race's district count shown to a logged-out viewer
-- **kind:** two readings
-- **found:** the record band shows "28 co-signs in WA-3" to every logged-out visitor. `a-count-row-is-reach` allows a geography row only where the viewer's signature can move it, so a reader in Ohio can't.
-- **evidence:** the count is the featured race's own state (the subject of the card), not a "near you" row under the ask's count
-- **proposes:** state that a count naming the record's own geography is content, not reach, or move the count onto the race and off the ask
-- **blocks:** the home record band
-
 ### Green ink on a glass card over the aurora
 - **kind:** unowned default
 - **found:** `preview/home-record.html`, hero record card: "28 neighbors in WA-3 co-signed" in `--ink-success` on `material-regular`, which sits inside the aurora band. "Text may sit on the aurora; coloured ink may not." It doesn't say whether a translucent card counts as the opaque ground.
@@ -257,62 +229,12 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** say whether sibling columns in one card align by row (subgrid), as cards in a row do, or stack independently
 - **blocks:** the home record hero
 
-### A timeline's segment from today to the next step
-- **kind:** spec silent
-- **found:** the home record timeline is solid through Today and dashed between Nov 3 and Jan 3. The segment from Today to Nov 3 is solid, though the step it leads to hasn't happened.
-- **evidence:** each item draws the connector that leaves it. `.tl li.now::before` is solid; only `.future` items draw dashed. The ribbon's own rule covers fills, not connectors.
-- **proposes:** state whether a connector takes the state of the step it leaves or of the step it reaches
-- **blocks:** the home record timeline
-
-### An ask card off the ask surfaces, without its Co-sign
-- **kind:** spec silent
-- **found:** `preview/home-record.html` lists live asks as voyager's `AskSummaryCard`, with its action slot holding a secondary "See the ask". The hero's Co-sign is already the surface's one plate. The fill rule decides the plate, but nothing says an ask card may drop its Co-sign.
-- **evidence:** three cards at 1440, each with a green-ink count and a secondary link; no green plate below the hero
-- **proposes:** under `components.ask-card`, name the action slot and say a surface that already holds its plate fills the slot with a secondary link to the ask
-- **blocks:** the home asks section
-
 ### The ask card's momentum badge is uppercase in production
 - **kind:** spec ahead
 - **found:** voyager `AskMomentum` renders "MOST CO-SIGNED" / "ACTIVE THIS WEEK" in caps. A status badge isn't one of uppercase's four homes, so the specimen sets it in sentence case.
 - **evidence:** `components/asks/AskSummaryCard.tsx` via `AskMomentum`, against `role-label-caps`' listed homes
 - **proposes:** record it as a Known Divergence; voyager conforms to sentence case
 - **blocks:** nothing
-
-### Bars on a marketing peek: meter or chart
-- **kind:** two readings
-- **found:** the Organizations door shows one ask's signers by House district as bars in `--color-momentum-soft`. Meters are exempt from the fill rule; a ranked comparison of five districts is closer to a chart than to a meter of one quantity's progress.
-- **evidence:** five bars scaled to the top district (WA-3 28), not to a goal
-- **proposes:** define a meter as progress toward a bound, and give comparison bars a neutral fill (`--ribbon-completed`), or extend the exemption to counted-crowd bars
-- **blocks:** the home doors
-
-### The floor tick on an ask delivered below the floor
-- **kind:** spec silent
-- **found:** a packet carries a district's top asks, and some of those asks have fewer co-signers than the floor. Jason ruled that the label says "Delivered Oct 19 to both campaigns" for every delivered ask. The meter still draws a short fill that stops before the floor tick, so the bar says "not yet" while the label says "delivered".
-- **evidence:** Homepage boards "Your district · delivered" (1440 and 390, light and dark). The bottom three WA-3 asks have green fills that end left of the tick, under a green "Delivered" status.
-- **proposes:** pick one. (a) Once an ask is delivered, the meter drops the tick and fills to its share of the district's top ask. (b) A delivered ask shows no meter, only the count and status. (c) The tick stays as the floor for the next delivery.
-- **blocks:** the post-address district page, and any ledger row that pairs a meter with a delivery status
-
-### Section heading rung on a district page
-- **kind:** spec silent
-- **found:** "What WA-3 is asking" and the closing heading sit on the canvas between the hero H1 and the card titles. Neither `role-display-hero` nor the in-container UI heading covers a canvas section heading below a hero.
-- **evidence:** Homepage "Your district" boards, Asks header and Closing, all twelve boards
-- **proposes:** name the canvas section-heading role these take, or confirm the existing display rung they should cite
-- **blocks:** the post-address district page
-- **another site (voyager `/data`, 2026-11-03):** the section h2 renders at 24/36 (`lg:text-4xl`) against the Paper board's 28/40. Rule the rung once for both pages.
-
-### Hero lede measure beside a side panel
-- **kind:** spec silent
-- **found:** at 1440 the hero lede runs about 640px beside the race panel. The spec gives the lede a counted line but not what happens when a side panel takes the column.
-- **evidence:** Homepage "Your district" boards at 1440, hero lede beside the race panel or notify panel
-- **proposes:** state whether the lede's measure is fixed or follows the text column when a panel sits beside the hero
-- **blocks:** the post-address district page
-
-### A repeated secondary act down a single-column list
-- **kind:** spec silent
-- **found:** with no covered race, every nationwide ask card carries a full-width neutral "Read the ask" plate at 390, so the same plate stacks three times. The ask cards' own titles could be the link instead.
-- **evidence:** Homepage "Your district · no covered race · 390" (light and dark)
-- **proposes:** say whether a per-card secondary act in a single-column list is a plate, or whether the card title is the link and the plate drops
-- **blocks:** the post-address district page, state C
 
 ### Zero-padded district designation
 - **kind:** spec silent
@@ -330,57 +252,13 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **update (2026-10-28, `/asks` index):** the `/asks` h1 steps 24px→30px with a hand-set responsive class instead of taking `role-display-hero`, which is fixed-size. The same missing breakpoint steps, at a third call site. Evidence: voyager-6e renders, both schemes, 390/1024/1440: `/private/tmp/claude-501/-Users-jason-git-voyager/de21042d-e7e6-4509-a94f-cec8582cb783/scratchpad/railC/` and `…/review/` (design-reviewer's pass, with `measure.json`).
 - **update (2026-10-28, MCP sales page):** a fourth call site, on the marketing register. Each section h2 is the serif display at 40px over 46px at 1440 and 28px over 34px at 390. `role-display-section` is 1.5rem, which reads as a card title under a 60px hero. Render both at both widths, light and dark. Evidence: Paper “MCP Sales” (`app.paper.design/file/01M61ZPHHVGQ26KXYFQ3FAFBJZ`), four boards: light and dark, 390 and 1440.
 - **update (2026-10-29, `/pricing`):** a fifth call site. The h1 takes bare `role-display-hero` and renders at 30px at 1440, because voyager’s role is a fixed 1.875rem; the stylesheet’s role is `clamp(2rem, 4.5vw, 3.75rem)`. Other voyager call sites hand-step it (`sm:text-5xl lg:text-6xl`, `max-lg:text-4xl lg:text-7xl`). Evidence: computed style on voyager `/pricing` at 1440, branch mcp-sales-page.
-
-### Copy for an ask at the floor but not yet sent
-- **kind:** spec silent
-- **found:** an ask can reach the floor between deliveries. It qualifies but isn't in a packet yet. Voyager added the status “Goes to {campaigns} on the next delivery”. No board shows this state.
-- **evidence:** resistbot/voyager#948, Pages/Home/DistrictView
-- **proposes:** ratify the copy and its ink. It reports a fact, not an act, so it would take green ink and no plate. Then add the state to the boards.
-- **blocks:** merge of #948
-
-### State B’s lede when an ask is near the floor
-- **kind:** spec ahead
-- **found:** the “nothing close” lede says each ask has “only a few co-signers”. That is false if one ask is just under the floor.
-- **evidence:** resistbot/voyager#948, Pages/Home/DistrictView “Close”, and SPEC.md state B
-- **proposes:** choose the lede from the leading ask’s count, or make “near the floor” its own state with its own lede
-- **blocks:** nothing
+- **merged (2026-12-09):** “Section heading rung on a district page” (the district page’s canvas section heading below the hero; voyager `/data` renders the section h2 at 24/36 against the board’s 28/40) and “A page-leading h1 on the section rung” (an h1 with nothing above it set in `role-display-section`: does the lead rung follow the h1 or the content). Rule all call sites once.
 
 ### Designation for a covered race that isn’t a House seat
 - **kind:** spec silent
 - **found:** statehouse and statewide races have no “WA-3”-style code. Voyager falls back to `race.title`.
 - **evidence:** resistbot/voyager#948
 - **proposes:** define the `role-designation` text for non-House races, e.g. chamber and district number
-- **blocks:** nothing
-
-### Home tilegram replaced by a line of copy
-- **kind:** spec ahead
-- **found:** deepspace has no nationwide delivery map, so voyager replaced the tilegram with an invented line: “When enough neighbors in a district co-sign the same ask, it goes to every campaign in the race.”
-- **evidence:** resistbot/voyager#948, Pages/Home/Push
-- **proposes:** Jason either approves the line until a nationwide map exists, or holds the section
-- **blocks:** merge of #948
-
-### “A promise has a bill number” section omitted
-- **kind:** spec ahead
-- **found:** the board hardcodes vote and bill claims about a real candidate. Voyager can’t verify them and has no live source, so it left the section out.
-- **evidence:** resistbot/voyager#948, Pages/Home/Push. The section is in the Paper “Home · the push” boards.
-- **proposes:** bind the section to a live source before it ships, or cut it from the boards
-- **blocks:** merge of #948
-
-### How-one-ask card details without data
-- **kind:** unowned default
-- **found:** voyager dropped three things the boards show:
-  - the Endorse buttons on the How-one-ask card
-  - “signed today” on the top-ask eyebrow, because there is no daily count
-  - the Resistbot link, because Resistbot is one org of many
-- **evidence:** resistbot/voyager#948, Pages/Home/PushSections
-- **proposes:** confirm each omission, or name the data source that brings it back
-- **blocks:** nothing
-
-### A zero stat on the home
-- **kind:** spec silent
-- **found:** the races stat reads 0 in dev. Voyager hides it rather than showing “0”.
-- **evidence:** resistbot/voyager#948, Pages/Home/PushSections
-- **proposes:** a rule for zero-valued public stats: hide, show, or swap in a different stat
 - **blocks:** nothing
 
 ### Column width for a Live page with a side panel
@@ -405,13 +283,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** extend the U+2011 / nowrap rule to “co-sign” and its inflections, or accept the break
 - **blocks:** nothing
 
-### A covered race with zero co-signs
-- **kind:** spec silent
-- **found:** the NoAsks state reuses state B’s H1 and lede (“A few neighbors … have started”, “only a few co-signers”) above a card that says “Nobody in OH-09 has co-signed an ask yet”. The page contradicts itself.
-- **evidence:** resistbot/voyager#948, DistrictView NoAsks at 1440, light
-- **proposes:** give a covered race with zero asks its own H1 and lede, or define it as a B sub-state with conditional copy
-- **blocks:** the post-address district page
-
 ### The user's bubble in a depicted text thread on the aurora
 - **kind:** spec silent
 - **found:** the home “Campaigns text you every day” thread sits directly on the aurora. Its outgoing bubble is an opaque `--color-primary` fill with near-white ink (slate-300 with dark ink in dark mode). The Reading Room spec gives the user's bubble only a faint tint, which disappears on the aurora, and coloured ink may not sit on the band.
@@ -428,13 +299,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** name the pair, e.g. `--ink-on-primary`: `--color-white` in light, `--color-primary` on the light plate in dark. Settle 100% against 94% white from a side-by-side render; both clear 4.5:1.
 - **update (2026-11-10, Promote step):** production's dark selected amount chip (`AmountPicker.tsx:56`) separates from the dark card at about 1.13:1; the plate itself is invisible, and only its label marks the selection. `preview/ask-promote.html?dark` draws this entry's proposal instead.
 - **blocks:** nothing. The token would replace three literal sites.
-
-### Two rings on one tilegram: the latest delivery and the viewer's own district
-- **kind:** spec silent
-- **found:** the spec gives the viewer's own tile a dashed `--text-primary` ring outside the hex. The home's latest-delivery ring is solid `--text-primary`, 1.5px, centred on the tile edge, so half its width sits over the green. They don't appear together today, but they collide once a signed-in home shows both.
-- **evidence:** resistbot/voyager#948, DistrictTilegram LatestHeld at 390 (tile 4.6px) and 1440 (11px), both schemes. Ring on the aurora: 14.2:1 light, 10.3:1 dark.
-- **proposes:** render inside, centred and outside rings at 390, then record a grammar such as “solid = latest, dashed = yours, both outside the tile”.
-- **blocks:** nothing
 
 ### No role for a 14px race-card candidate line
 - **kind:** production ahead
@@ -694,14 +558,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** a class carrying the 600 axis value, and a `--line-box-display-minor` token alongside `--line-box-metadata-sans` (the cited-unit rule hand-computes it)
 - **blocks:** nothing; the specimen annotates both
 
-### Homepage door labels: caps eyebrow or sentence-case heading
-- **kind:** unowned default
-- **found:** the A2 hero puts two parallel buyer doors side by side, each under a tracked-caps label (“For organizations”, “For legal and AI teams”). The spec doesn’t say whether two parallel door labels each count as a section eyebrow (`role-label-caps`) or as a repeated phrase that `chrome-sites-are-closed` keeps short. The second label runs to five words.
-- **evidence:** Paper “MCP Sales”, “Hero fork · A2” (light, dark, 390, 390 dark)
-- **proposes:** render the caps labels against sentence-case `role-ui-heading` at 390 and 1440, and let the column width decide
-- **rendered:** Paper “Hero fork · A2 — door labels in sentence case” (1440) and “— 390 · door labels in sentence case”, beside the caps originals. Neither clips or wraps at 390 or 1440, so width doesn’t settle it. The sentence-case labels read as headings over a body and a button, which is what a door is; caps reads as an eyebrow.
-- **blocks:** the homepage hero build
-
 ### Support / Oppose: a district position control on bill pages
 - **parked (Jason, Nov 3, 2026):** scope cut. Bill pages ship no position control. Take action offers co-sign the bill’s existing ask, write your senators, or start an ask. Nothing to rule until a position control returns.
 - **kind:** spec ahead
@@ -896,21 +752,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** two kinds of surface. **Interface**: anything a person operates or reads the record in, the five rooms and their chrome; the motion budget binds. **Explanation**: marketing pages, explainers, diagrams, videos, decks; they show how the system works rather than being it. Motion there is free in kind, including loops, and bounded only by: pausable (hover on a page, controls in a video), motion-safe (reduced motion gets the final frame), and never animating record state (a real count, bill or receipt shown live). Name it `registers.explanation-is-outside-the-table`, subsuming the marketing entry.
 - **blocks:** nothing; the flywheel already ships under the marketing rule
 
-### Home: the network layer draws House districts, not states
-
-- **kind:** production ahead
-- **found:** the “What each district wants” panel on “Home — 1440” draws a 51-hex state map (green = reached) with the legend “Co-signs reached campaigns in 33 states this fall”. Production has no state hex component keyed to deliveries; it has `DistrictTilegram`, fed live by the delivered-districts reader. The build uses the tilegram and derives the state count from the delivered district keys. The panel heading names districts, so the tilegram matches the heading at a finer grain.
-- **evidence:** `/` at 1440, both schemes; `components/home/DistrictTilegram.tsx`; the board's hex SVG (51 polygons).
-- **proposes:** the board adopts the district tilegram for this panel, or the spec names a state-grain delivery map as a component of its own.
-- **blocks:** nothing
-
-### The home's lede and section heads as messaging entries
-
-- **found:** besides the headline, the Home board ships copy `MESSAGING.md` doesn't hold: the hero lede, “The record only a network can build.”, “Organizations bring the members. Legal and AI teams bring the questions.” and “The campaign ended. Where they stood is still on the record.” The build retypes them with a TODO at each site, as `/organizations` does. On 2026-11-05 the boards’ lede became a record-led candidate, derived from the positioning statement: “Neighbors ask together, campaigns answer in public, and every roll call lands beside what was promised. Organizations bring their members. Legal and AI teams build on the same law and bills, from Congress, all 50 states and D.C.” The org-led lede it replaced (“Amendment links every bill to the code it rewrites…”) and the old close head (“Bring your members onto the record.”, now `messaging.tagline`) are what the build still retypes.
-- **evidence:** “Home — 1440”; `components/home/record/RecordHomeSections.tsx`
-- **proposes:** `messaging.lede.home` and `messaging.section.home.*` with this copy, or a ruling that section heads under a ratified headline are page copy, not messaging.
-- **blocks:** voyager citing keys rather than retyped copy on `/`
-
 ### The flywheel's travelling dash: length and period
 
 - **kind:** unowned default
@@ -942,48 +783,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **evidence:** `/` at 1440, both schemes (`BillMarquee` in voyager `app/(marketing)/components/recent-bill-cards.tsx`); `/homepage`, which has shipped the same moving bill row.
 - **proposes:** either the rule admits a pausable, motion-safe marquee of live records on marketing surfaces (the row moves, no record in it changes), or the row holds still and Jason's request is declined.
 - **blocks:** nothing; the build follows Jason's ask
-
-### Home after the election: no district or election layer
-
-- **kind:** production ahead
-- **found:** Jason, 2026-11-05: the election is over and constituents are not the home page's focus. `/` drops the “What each district wants” panel, the per-district bars and campaign counts in the organizations card, the “After November 3” timeline with the said/voted card, and the co-sign row under the hero. The organizations card now lists the ways in from `/organizations`. This supersedes “Home: the network layer draws House districts, not states”.
-- **evidence:** `/` at 390 and 1440, both schemes; `components/home/record/RecordHomeSections.tsx`.
-- **proposes:** the Home boards drop the same sections. `messaging.headline` (“What you asked for, what they promised, how they voted”) and the `messaging.value.constituents` line both speak to voters and campaigns; the home needs a headline for organizations and legal and AI teams.
-- **blocks:** nothing
-
-### The home hero: two sides, change the law and track the law
-
-- **kind:** spec silent
-- **found:** Jason, 2026-11-05: the record-led hero tells no audience what it gets. The page sells to organizations and legal teams, and constituents mostly arrive through ask pages. Removing the ballot lookup does not remove the story: what officials said beside how they voted stays, and so do the district map and per-district counts. This narrows “Home after the election: no district or election layer” to the ballot lookup and the constituent co-sign row. Two sides go at the top: changing the law (advocacy groups) and understanding or tracking it (lawyers, legaltech, public affairs). He approved the boards “Home — 1440 · PROPOSAL proof-first order” and “Home — 390 · PROPOSAL two sides” in Paper “MCP Sales”.
-- **evidence:** the two proposal boards, rendered without clipping. The copy is new:
-  - headline “Change the law, or keep track of it. One record for both.”
-  - lede “Every bill, statute and vote in Congress, all 50 states and D.C., joined to who lobbied on it, what people asked for and what officials promised. Use it to move the people who write the law, or to know exactly where it stands.”
-  - change side (advocacy groups), “Bring your members, and be counted where they vote.”, with “Publish an ask for your members. Each count goes to the people who write the law, and their answers and votes land on the record.”
-  - track side (lawyers, legaltech and public affairs), “Know where the law stands, and who’s behind it.”, with “Current statutes, regulations and bills from every U.S. legislature, cited to the source and joined to who lobbies on them. On the web, in Claude, or through the API.”
-  - proof is the H.R. 6644 bill card. Order: hero → “The campaign ended. Where they stood is still on the record.” (timeline and the said/voted card) → the record only a network can build (with the district map) → who builds on the record → close.
-- **proposes:** `messaging.headline` takes the new line. The decided “What you asked for, what they promised, how they voted. One record.” stays as the story the said-and-voted section tells, as its own key or that section's head. Add `messaging.lede.home`, `messaging.side.change` and `messaging.side.track`. Widen `messaging.benefit.legal-data` from agents to lawyers, legaltech and public affairs, matching the track side. `messaging.value.constituents` leaves the home and stays for ask pages. Revise Headline’s decision to read: the homepage leads with the two sides, and the record joins them.
-- **blocks:** voyager citing keys rather than retyped copy in the home hero
-
-### Home: one story, every audience on it
-
-- **kind:** spec silent; supersedes “The home hero: two sides” above
-- **found:** Jason, 2026-11-07: the live home is too many ideas (two sides, the network-built record, who builds on it, after November, the close), and at 390 the first screen is all text. Candidates have no door, and constituents have only one line at the bottom. He asked for one story in which every audience (candidate, advocacy group, constituent, lawyer, legaltech, public affairs) sees where it fits and how to use the network.
-- **evidence:** `preview/home-one-story.html`, rendered at 390 and 1440 in both schemes, with no overflow, no type under 12px and no target under 24px. Three rounds of four blind persona readers (a 2028 state house candidate, a state advocacy group's digital director, a swing-district voter, a legaltech head of product) compared it with live amendment.app. Round 1 split 2–2 (the hero spoke only to voters). Rounds 2 and 3: all four ranked this version first. The story is one record in three beats, each with a real example: an ask (the live home ask, by district), the campaigns' answer (Gluesenkamp Perez: asked, said, voted), and the law (H.R. 6644). The hero gives each audience one row, verb first, in story order. The phone lede hides so all four rows clear the fold.
-- **proposes:**
-  - `messaging.headline`: “Ask together. See who answers. Track what becomes law.” It replaces the two-sides line and extends the tagline. The eyebrow is “Nonpartisan · Congress and all 50 states”. “Permissioned” confused all four readers, so it leaves the hero.
-  - Hero rows, as `messaging.door.*`:
-    - voters: “Ask with your neighbors / Co-sign what you want from your ballot. Free.”
-    - organizations: “Bring your members / Credited to you. New supporters can join your list.”
-    - campaigns: “Answer your district / Claim your page, free, and reply.”
-    - legal-data: “Track the law / Cited and current, on the web or by API.”
-  - Beats “It starts with an ask”, “Then the campaigns answer” and “And the law it becomes”, each closing with a one-audience “If you …” line and its act. The close is “One record. Everyone on it.”
-  - The candidates band and the A/B phone fold from `preview/home-candidates.html` are dropped; this replaces both.
-- **blocks:** voyager’s home rewrite. The two pricing lines (“free” to claim, “join your list”) wait on the fundraiser and counsel (see `/campaigns` below). Data gaps the readers still named, which copy can’t close:
-  - every example is federal (no state race or statehouse district)
-  - no freshness figure for the law
-  - no real campaign answer to show, and no count of how many answered
-  - no word on CRM sync (EveryAction) for groups
-  - the home ask (on ICE) read as partisan to one reader
 
 ### /campaigns: the claim page for a candidate we haven’t named
 
@@ -1296,7 +1095,7 @@ Anything still open after a pass stays here with a note on what it's waiting for
 ### Mixed eyebrow inks on one marketing page
 - **kind:** spec silent
 - **found:** the hero eyebrow is in neutral ink and the section eyebrows are in `--ink-success`. `registers.marketing-is-outside-the-table` allows both inks but doesn’t say whether one page has to pick one.
-- **evidence:** same board, hero vs. “What ties it together” and Readers
+- **evidence:** same board, hero vs. “What ties it together” and Readers. Round 2 adds a third pairing inside one row: the network row’s panel eyebrows are secondary ink on the left (“Public · kept joined”) and `--ink-success` on the right (“Written by the network”).
 - **proposes:** decide whether one marketing page uses a single eyebrow ink.
 - **blocks:** nothing
 
@@ -1311,6 +1110,8 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **open:**
   1. The 2026-11-10 ruling bars co-sign maps and totals as homepage proof. The board drops the hex map and the 48,353 total, but shows one district’s count (56px, `--ink-success`) as the subject of the join. Does a single district count beside a vote sit inside that ruling?
   2. The example is a placeholder join: Gabe Amo (D, RI-1) did vote Yea on H.R. 6644 (Amendment roll calls), but no ask on H.R. 6644 exists, so “RI-1 asked 1,204” and the ask text are invented. Live code must source a real ask, or the panel can’t ship.
+  3. How a low-priority callout is set (unowned default, design-reviewer): the callout body is `role-body` in primary ink, the same voice as the legal door’s lede, so only the door’s hairline, heading and plate rank it lower. Render the body in `--text-secondary` beside the current version at 390 in both schemes, check the link still clears 4.5:1 on the dark canvas, and rule.
+  4. Is a constituent’s quoted ask “quoted human voice”? The panel sets “Let our towns build more homes.” in sans 600 at 16px inside curly quotes; `role-quote` is serif italic at 1.125rem or more. The open entry on illustrative prompts covers a prompt, not a constituent’s ask. Render both at the panel’s 335px width and rule.
 - **blocks:** the voyager home-page handoff (Three layers, Close)
 
 ### The closing tagline on a page with no orgs and no campaigns (`messaging.tagline`)

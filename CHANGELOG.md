@@ -8,6 +8,23 @@ keeping. See `DESIGN.md` → **Governance**.
 
 ---
 
+## 2026-12-09 (v2026.12.09) — Home order, reach, and the Settings rulings
+
+Each of these was decided by Jason earlier and waited in `RATIFY.md` for a pass. Jason confirmed the two home decisions in this pass; they had reached the queue through other sessions.
+
+- **The homepage leads with `legal-data`** (`MESSAGING.md` Audiences, Headline; decided 2026-11-23). Organizations need hand-holding before they close, while data buyers can buy today. `messaging.headline` is “Current, cited U.S. law and who lobbied on it.”, with a new `messaging.lede`; the primary act is connecting the MCP. Policy research teams join `legal-data`, and investment research holds a slot with no copy until a live demo runs the company-to-code chain.
+- **No organizations pitch on the homepage until the org page is rebuilt** (decided 2026-12-09). The 2027 bet stands; only the homepage changes. The rebuilt hero's copy keys wait on board approval.
+- **The reward unit is “reach”** (`MESSAGING.md` Words; decided 2026-11-21), with `BroadcastIcon` as its glyph. Acting on Amendment is free, so the unit names what it buys; a power word on a public record would read as a co-sign that counts more when you pay. Where the glyph takes ink is still open.
+- **`messaging.plan-upgrade`** (decided 2026-11-11): “Subscribe to {plan}” on `/pricing`, “Upgrade to {plan}” in Settings, where the reader already holds a plan.
+- **A card never holds a card** (`components.card.never-holds-a-card`; decided 2026-11-11). Options inside a card are columns divided by a hairline, stacked at phone width. It hoists the rule behind two local rejections (`card.your-band`, `components.table`) to the general case.
+- **A subscriber's upgrade holds the plate** (`color.action.fill-rule-one-per-surface`; decided 2026-11-11). A card for someone who already pays still has a primary act.
+- **An apparatus page's title is `role-display-section`** (decided 2026-11-11), the rung of the outline below it, so a tool page's title doesn't outrank its content.
+- **`components.section-rail`** (decided 2026-11-11): a long page's section links, a rail at desktop and a sideways-scrolling row at narrow width, cut at the edge as its only scroll cue, active link as ink plus weight.
+
+Retires: the 2026-11-05 homepage headline (“What you asked for, what they promised, how they voted. One record.”) and its order, in which `organizations` and `legal-data` shared the large slots; “credit” as a unit word.
+
+---
+
 ## 2026-11-10 (v2026.11.09.13) — Source at every width, ties, tense, version names
 
 Decided by Jason from the design-reviewer's pass over deepspace's v12 card renders (Governance, “A hosted card's shape”). The version scheme keeps the 2026-11-09 stem for this run of card rulings.

@@ -1,6 +1,6 @@
 # Amendment message architecture
 
-**Status: ratified at v2026.11.05, decided by Jason 2026-11-05.** Each section shows what was **in use** (with its source), where sources **conflicted**, and the **decision**. Lines marked *draft to test* are approved for use until buyer evidence confirms or replaces them. Tactical sections with no decision line (dinner-party, elevator pitch, boilerplate, backgrounder) are drafts derived from the decided strategy. The file versions with `DESIGN.md`’s `spec-version`, and `/ratify` is its one writer.
+**Status: ratified at v2026.11.05, decided by Jason 2026-11-05; Audiences and Headline revised at v2026.12.09.** Each section shows what was **in use** (with its source), where sources **conflicted**, and the **decision**. Lines marked *draft to test* are approved for use until buyer evidence confirms or replaces them. Tactical sections with no decision line (dinner-party, elevator pitch, boilerplate, backgrounder) are drafts derived from the decided strategy. The file versions with `DESIGN.md`’s `spec-version`, and `/ratify` is its one writer.
 
 Strategic sections decide; tactical sections derive from them.
 
@@ -20,13 +20,15 @@ Strategic sections decide; tactical sections derive from them.
 | Key | Who | Their alternative today | Priority |
 |---|---|---|---|
 | `organizations` | Advocacy groups and creators who publish asks and bring members | Their own email list, a petition tool, a bought SMS list | 2027 bet |
-| `legal-data` | AI and compliance teams that need current, cited law (over MCP or the API), plus individual researchers on a Pro seat | A lawyer, a lobbying-shop tool sold by demo, scraping state sites | 2027 bet |
+| `legal-data` | AI, compliance and policy research teams that need current, cited law (over MCP or the API), plus individual researchers on a Pro seat | A lawyer, a lobbying-shop tool sold by demo, scraping state sites | 2027 bet |
 | `campaigns` | Candidates and their staff who want to reach constituents | Cold SMS to a bought list, which can’t be replied to | Payer |
 | `constituents` | Voters who want something from the people on their ballot | Writing alone, a petition nobody reads, nothing | Volume; the network’s supply |
 
 - **In use:** the homepage speaks only to `constituents`. The Product Hunt launch led with constituents, with research second. Sales context (April) spoke only to professional researchers.
 - **Conflict:** the 2027 bets (Jason, 2026-11-02) put `organizations` and `legal-data` first, and fold constituent, lawyer and analyst readers into one line. No public surface does that yet.
 - **Decided (Jason, 2026-11-05):** the four keys as listed; a Pro-seat researcher is part of `legal-data`. Homepage order follows the 2027 bets (see Headline).
+- **Decided (Jason, 2026-11-23):** homepage order is `legal-data` first, `organizations` second, `constituents` one line. Organizations need hand-holding before they close; data buyers can buy today. Policy research teams are part of `legal-data`. Investment research holds a reserved slot, with no copy, until a live demo runs company → bills → stage → U.S. Code/C.F.R.
+- **Decided (Jason, 2026-12-09):** until the organizations page is rebuilt, the homepage carries no `organizations` pitch; `organizations` keeps `/organizations` and the footer link. The 2027 bet stands; only the homepage changes.
 
 ## Value propositions
 
@@ -112,8 +114,10 @@ Internal, unifies the team: what we do, for whom, how, and the value.
 
 - **In use:** “When enough of your neighbors ask, every campaign in the race hears it.” Lede: “Co-sign what you want from the people on your ballot.” (`voyager/components/home/HomePushSections.tsx`)
 - **Conflict:** the homepage brief direction (2027 bets) gives organizations and legal-data teams the prominent slots; this headline gives them none.
-- **Headline, decided (Jason, 2026-11-05):** “What you asked for, what they promised, how they voted. One record.” Each step exists today: asks, campaign answers, roll calls. Not yet rendered in the hero; check it at 390 and 1440 before it ships.
-- **Decided (Jason, 2026-11-05):** the homepage leads with the record, the thing every audience touches: one public record of what was asked, answered and voted. Under it, three entry points: `organizations` and `legal-data` get the large visual slots, `constituents` one line. Constituents mostly arrive through ask pages and the bot, which keep speaking to them. The previous headline becomes the constituent line (`messaging.value.constituents`).
+- **Superseded 2026-11-23** (was decided 2026-11-05): “What you asked for, what they promised, how they voted. One record.”
+- **Decided (Jason, 2026-11-23), replacing the 2026-11-05 headline and order:** `messaging.headline`: “Current, cited U.S. law and who lobbied on it.” `messaging.lede`: “The U.S. Code, the C.F.R. and every bill in Congress. Each section traces to the bill that changed it, the roll calls that passed it and the companies that lobbied on it. Inside Claude or your product, through the MCP or the API.” The homepage’s primary act is connecting the MCP; Data & API pricing is the secondary. Constituents keep one line and mostly arrive through ask pages and the bot (`messaging.value.constituents`).
+- **Decided (Jason, 2026-12-09):** the homepage leads with `legal-data` plus the free follow-a-bill path, with no `organizations` pitch until the organizations page relaunches (see Audiences).
+- **Open:** the tagline and `<title>` following the hero (candidate “Cite the law. See who lobbied on it.”); the copy for the 2026-12-09 boards; whether the category line stays on the homepage. Tracked in `RATIFY.md`.
 
 ## Benefits
 
@@ -168,6 +172,10 @@ The site's description when it stands alone: the search snippet for any page wit
 - **Decided (Jason, 2026-11-09):** `messaging.meta-description`: “Ask for what you want with your neighbors, see what candidates promise and how they vote, and search current U.S. law and bills. One nonpartisan record.”
 - Search engines show about 150–160 characters. A revision is recounted against that limit before it ships.
 
+## Plan labels
+
+- **Decided (Jason, 2026-11-11):** `messaging.plan-upgrade`: “Subscribe to {plan}” on `/pricing`, where the reader holds no plan yet; “Upgrade to {plan}” in Settings, where they already hold one.
+
 ## Press backgrounder
 
 The company story. Public-safe facts only.
@@ -194,6 +202,7 @@ What we say, and what we don’t. Copy rules that are not visual and so have no 
 | the record | our database, our data | The record is public and belongs to the people on it |
 | nonpartisan | bipartisan, neutral | Open to any campaign under the acceptance policy; not a claim of balance |
 | Resistbot’s record (attributed) | Amendment’s letters | Resistbot’s numbers are Resistbot’s |
+| reach (“You earned 50 reach”, “Spend reach to put this ask in front of more people”) | coins, credits, tokens, stamps, points; votes, voice, weight, clout, influence | The one reward unit: acting is free, so the unit names what it buys, and a power word on a public record reads as a co-sign that counts more when you pay. Campaigns’ prepaid reach is reach too. “Credit” in the attribution sense stays (decided by Jason, 2026-11-21) |
 
 Never on a public surface: the invite-only advisor pilot by name or link, and any third-party platform dispute.
 
@@ -202,7 +211,7 @@ Never on a public surface: the invite-only advisor pilot by name or link, and an
 ## Open questions, in order
 
 1. ~~Positioning~~ decided 2026-11-05: one category, `legal-data` inside it.
-2. ~~Audience order~~ decided 2026-11-05: the homepage leads with the record; organizations and legal-data get the large slots.
+2. ~~Audience order~~ decided 2026-11-23: `legal-data` first, `organizations` second; from 2026-12-09 no `organizations` pitch on the homepage until its page relaunches.
 3. ~~Vision and mission~~ decided 2026-11-05.
 4. ~~Tagline and headline~~ decided 2026-11-05 (tagline for now).
 5. ~~Benefits~~ for `organizations` and `legal-data` approved as drafts to test, 2026-11-05.

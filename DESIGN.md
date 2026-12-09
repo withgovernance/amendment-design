@@ -3,7 +3,7 @@
 # PROVENANCE — check this before citing anything below.
 #
 # canonical-repo: withgovernance/amendment-design
-# spec-version:   v2026.11.09.13
+# spec-version:   v2026.12.09
 # authored-in:    Claude Design project 151c8ef0-0bee-488c-a286-bb4aeda9470b
 #
 # This file has TWO homes, which is the condition that produced every drift in
@@ -540,6 +540,10 @@ color:
       Share or "bring a neighbor" outside the cards takes button-secondary,
       even when it is the page's main move. Co-sign stays the only green
       control, so green keeps meaning the act that counts.
+      A SUBSCRIBER'S UPGRADE HOLDS THE PLATE (RATIFIED 2026-12-09, decided by
+      Jason 2026-11-11 on the Settings boards). A plan card shown to someone
+      who already pays still has a primary act, and it is upgrading:
+      "Upgrade to {plan}" is button-cta. Managing billing is a row-action.
     fill-rule-which-green: >-
       SCOPE NARROWED 2026-08-28: this is ONE INSTANCE of
       color.ink-switch-is-palette-wide, which governs every semantic family.
@@ -1493,6 +1497,12 @@ typography:
       size: 1.5rem          # 24px
       weight: 800
       lineHeight: 1.2
+    # SECOND HOME (RATIFIED 2026-12-09, decided by Jason 2026-11-11 on the
+    # Settings boards): THE TITLE OF AN APPARATUS PAGE — Settings and its
+    # subpages, a tool rather than a story — is role-display-section, the
+    # rung of the outline headings below it, so the title does not outrank
+    # what the page is for. role-display-hero is for a page that leads with
+    # a hero.
     # RATIFIED 2026-08-27. A third display rung, added because markdown emits
     # h3/h4 and the scale had nowhere to put them: every call site was picking
     # its own text-lg/text-base + font-medium. Not a new idea — the rung was
@@ -2462,7 +2472,7 @@ components:
       1440. Replaces outOfScope.tables, which said the product had no table:
       it has about ten, in four treatments. ONE PRODUCT TABLE:
       sits on its card's material with NO HEADER BAND — a band inside a card
-      is a box in a box (card.your-band rejected the same thing), and it set
+      is a box in a box (card.never-holds-a-card), and it set
       the heads off-centre in their strip. Column heads are sentence case
       (typography.chrome-sites-are-closed), role-metadata-sans at
       --sans-semibold in secondary ink, with a --border-subtle hairline under
@@ -3175,6 +3185,13 @@ components:
       rather than argued: a form is where the tiers stack deepest, and
       material-thin under a column of field recesses does not hold its text
       off the aurora behind it. See color.ink-needs-an-opaque-ground.
+    never-holds-a-card: >-
+      RATIFIED 2026-12-09, decided by Jason 2026-11-11 on the Settings plan
+      card, whose upgrade band nested two plan-option cards. A CARD NEVER
+      HOLDS A CARD. Options inside a card are columns divided by a
+      --border-subtle hairline, and they stack at phone width. This is the
+      general rule behind two local rejections: card.your-band's inset well
+      and components.table's header band.
   card-empty:
     description: >-
       Content that did not arrive — zero results, a failed load, a list
@@ -3466,6 +3483,22 @@ components:
       This is the user's own committed state being drawn, so it is permitted
       and it is NOT on the motion budget — see
       motion.rules.committed-state-is-not-motion.
+  section-rail:
+    description: >-
+      RATIFIED 2026-12-09, decided by Jason 2026-11-11 on the Settings
+      boards. The in-page list of a long page's sections (Settings). At
+      desktop it is a vertical rail of links beside the content; at narrow
+      width THE SAME LINKS become one horizontal row that scrolls sideways.
+      It is neither components.tabbar (app navigation) nor
+      components.segmented-control (which caps at four and holds a state).
+    scroll-cue: >-
+      THE ROW SIGNALS THAT IT SCROLLS BY CUTTING ITS LAST VISIBLE LINK AT
+      THE CONTAINER EDGE. No fade, no arrow.
+    active: >-
+      The current section is ink plus weight (--text-primary at
+      --sans-semibold), with no fill and no underline plate, at both
+      widths — selection-is-ink.
+    target: "Each link clears a11y.targetSize by its own height, never by padding the row apart."
   toggle:
     track-off: "rgb(0 0 0 / 5%) / rgb(255 255 255 / 5%)"
     track-on:  "material-ultrathin"
@@ -6077,6 +6110,11 @@ Weight register:
   empty-state hero glyph in `EmptyState` (48 px stroke-1 thin).
 - **`weight="bold"`** — for tiny inline icons that need to read at
   12–14 px (button leading-icon glyphs at `size={16}`).
+
+**The reward unit's glyph is `BroadcastIcon`** (RATIFIED 2026-12-09,
+decided by Jason 2026-11-21): the signal going out, for “reach”
+(`MESSAGING.md` Words). It has no colour of its own; where it takes ink is
+still open in `RATIFY.md`.
 
 Phosphor names use the `Icon` suffix (Phosphor v2.1+):
 `MagnifyingGlassIcon`, `EnvelopeIcon`, `CaretDownIcon`, `GearIcon`,

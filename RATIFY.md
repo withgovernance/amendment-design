@@ -80,6 +80,7 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **found:** same review. On a dark `material-thin` card the overlapping avatar discs merge with the card and each other; the 20% black inset ring vanishes on dark glass. `plate-not-mark` was measured against the canvas, not glass. Also: indigo means "your trail", and these are other co-signers.
 - **evidence:** `preview/surface-commons.html` at 390 and 1440, dark.
 - **proposes:** measure disc-edge contrast against the card, then render the roll with a `--border-subtle` ring.
+- **also:** a single creator-org avatar on a dark `material-regular` money card loses its edge the same way (`preview/ask-promote.html`, dark). Rule the ring for one disc as well as a roll.
 - **blocks:** nothing
 
 ### The tally: Plex Mono or role-stat-card
@@ -425,6 +426,7 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **found:** no token owns ink on a slate primary plate. The home thread's outgoing bubble (`components/home/HomePushSections.tsx:174`), `components/donate/AmountPicker.tsx:56` and `components/session/ReferralBanner.stories.tsx:22` each hand-pick `text-white`, and the Paper board uses white at 94%. The dark counterpart is spelled `dark:text-primary` (the `--color-primary` utility), which is easy to misread as `--text-primary`.
 - **evidence:** resistbot/voyager#948 NoWayBack story, rendered by the design reviewer. Light, white on `--color-primary`: 14.6:1. Dark, `--color-primary` on the `--ribbon-active` dark value: 9.85:1.
 - **proposes:** name the pair, e.g. `--ink-on-primary`: `--color-white` in light, `--color-primary` on the light plate in dark. Settle 100% against 94% white from a side-by-side render; both clear 4.5:1.
+- **update (2026-11-10, Promote step):** production's dark selected amount chip (`AmountPicker.tsx:56`) separates from the dark card at about 1.13:1; the plate itself is invisible, and only its label marks the selection. `preview/ask-promote.html?dark` draws this entry's proposal instead.
 - **blocks:** nothing. The token would replace three literal sites.
 
 ### Two rings on one tilegram: the latest delivery and the viewer's own district
@@ -586,6 +588,7 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **evidence:** pricing comparables read 2026-10-29 at 1440: Linear, Vercel, Raycast, Perplexity, Claude, Supabase, Notion. The voyager `/pricing` render follows.
 - **proposes:** render ring + eyebrow against eyebrow only, both schemes, at 390 and 1440, and name the treatment under `components.card`. Measure the green eyebrow on the card material by painting.
 - **update (2026-10-29, design-reviewer):** the 2px outline reads as selection. With “Subscribe to Advocate” keyboard-focused in dark, the near-white card outline is brighter than the slate focus ring inside it (`focus.color-dark`); both are 2px rounded rings.
+- **update (2026-12-09, live amendment.app, external review):** the row now has a fourth card. Advocate takes the 2px `--text-primary` ring. Data (“Custom / From $1,000 / month”) takes a full-card `--ink-success` wash at 12% with no `--border-subtle` ring, which puts “Custom” in `--ink-success` at 4.09:1 in light (7.54:1 dark). That breaks the 10% green-tint cap in `color.action` and tints a card nobody can press. Proposed: every non-featured card, the enterprise or custom one included, stays on `material-regular` with `--border-subtle`; “Custom” takes `--text-secondary`, since it reports nothing; and its act is `button-secondary`. Render: `crop-pricing-cards-light.png` in `~/.gemini/antigravity/brain/5fff2e2a-3d60-4056-828b-7f0c8478af7f/`. Not re-measured in this repo.
 - **blocks:** nothing
 
 ### A dark band under a light marketing page
@@ -799,6 +802,7 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** a table column head is `role-label-caps`, with the featured column in primary ink and a 20% rule under the header row. A table group head is `role-display-minor`, separated by space rather than a rule. Rows are `role-body` with 5% rules. A featured column carries a neutral 4% tint, never green. Render the light scheme and 390, and rule.
 - **blocks:** nothing; voyager builds it now at Jason’s ask
 - **divergences in the build (voyager-de, 2026-11-03):** (1) at 390 the column heads are `role-field-label`, because caps at `--sans-chrome` overflow the 57px columns; rule this together with “Column, pane and verdict labels”, since `role-field-label` is a form field’s name, not a column head. (2) The 20% and 5% rules and the 4% tint are literal alphas. No token holds them: `--border-hairline` is 5% in light and 20% in dark. Name a token for each, or sanction the literals.
+- **update (2026-12-09, live amendment.app `/pricing`, external review):** a second matrix, “What each plan includes” (a feature column plus four plan columns of ✓ and —), has the phone question this entry doesn’t answer. `components.table.below-width` stacks a row when its columns stop fitting, but four unnamed booleans per row can’t be read. So production left the table in `overflow-x-auto`, and at 390 Advocate, Professional and Data sit off-screen with no cue that they’re there. Render two treatments at 390 in both schemes and rule: (a) a sticky feature column with a two-plan picker, or (b) rows stacked with each plan named inline. Render: `crop-pricing-390-table-clip.png` in `~/.gemini/antigravity/brain/5fff2e2a-3d60-4056-828b-7f0c8478af7f/`.
 
 ### A disabled field has no rule
 - **kind:** unowned default
@@ -891,15 +895,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **evidence:** the `/organizations` flywheel (Paper “MCP Sales”, “Organizations — 1440 (concept)”, “Why it grows”), held static for a day by that misreading. `DESIGN-HARD-RULES.md` item 4 now scopes the idle-loop ban to the product, matching `motion.rules`.
 - **proposes:** two kinds of surface. **Interface**: anything a person operates or reads the record in, the five rooms and their chrome; the motion budget binds. **Explanation**: marketing pages, explainers, diagrams, videos, decks; they show how the system works rather than being it. Motion there is free in kind, including loops, and bounded only by: pausable (hover on a page, controls in a video), motion-safe (reduced motion gets the final frame), and never animating record state (a real count, bill or receipt shown live). Name it `registers.explanation-is-outside-the-table`, subsuming the marketing entry.
 - **blocks:** nothing; the flywheel already ships under the marketing rule
-
-### The home boards' headline predates the 2026-11-05 decision
-
-- **kind:** production ahead
-- **found:** all four Home boards in Paper “MCP Sales” (“Home — 1440”, “Home — 1440 dark (hero + close)”, “Home — 390 (hero + close)”, “Home — 390 dark (hero + close)”) set the hero to “Put your members on the record, counted by district.” `MESSAGING.md` decided `messaging.headline` the same day. The voyager build (`components/home/record/RecordHomeSections.tsx`, `RecordHomeHero`) renders `messaging.headline`.
-- **evidence:** the build at `/`, both schemes, 390 and 1440, where the decided headline wraps to four lines at `role-display-hero`; the four boards.
-- **proposes:** update the four boards to `messaging.headline`, or record the board line as a candidate for a later headline test. The decision stands until `/ratify` changes it.
-- **conformed 2026-11-05:** the four boards now carry `messaging.headline`, the category line (“A nonpartisan, permissioned civic network”) as the hero eyebrow, `messaging.value.constituents` over the hero’s ask row, and `messaging.tagline` as the close head. “Home — 1440” cards carry `messaging.benefit.organizations` and `messaging.benefit.legal-data`. The old headline is the candidate for a later test. Close on the next pass.
-- **blocks:** nothing
 
 ### Home: the network layer draws House districts, not states
 
@@ -1012,6 +1007,319 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** user-driven only: the tabs switch cards, nothing advances on a timer, and the switch is a cut, not a transition. Recommend (the design-reviewer agrees).
 - **blocks:** nothing. The boards are static.
 
+### Which role sets a diagram's tier labels
+- **kind:** unowned default
+- **found:** Paper “MCP Sales”, the four “Data & MCP · PROPOSAL chain hero” boards (1440 and 390, both schemes). The hero chain labels each step (“One question, four records”, “Companies, from their lobbying reports”, “The law it amends”) in sans 600, secondary ink. So is the hero’s existing “Add Amendment to your AI”. No role sets that combination: `role-field-label` is medium weight in primary ink, `role-metadata-sans` regular weight.
+- **evidence:** the design-reviewer’s computed styles on all four boards.
+- **proposes:** render the chain twice, once with each role, and keep the one that leaves the label visibly above the box titles (sans 600, primary ink). Leaning `role-field-label`; no new role.
+- **blocks:** the /data hero chain.
+
+### Is an illustrative prompt “quoted human voice”
+- **kind:** spec silent
+- **found:** same boards. The chain opens with a sample question (“Which bills do NVIDIA, AMD and Intel all lobby on, and what law do they change?”) set in `role-quote`. Nobody asked it; it shows what a user might ask.
+- **evidence:** `role-quote` reserves serif italic for quoted human voice at 1.125rem and up. The question clears the size floor; whether a sample counts as voice is not written down.
+- **proposes:** yes. A sample question is a person’s words, depicted, so it takes `role-quote`. The other reading sets it in sans as a caption. Recommend the first: the italic is what tells the reader this is the user’s side.
+- **blocks:** nothing.
+
+### Strokes in explanatory diagrams
+- **kind:** unowned default
+- **found:** same boards. The chain’s elbow connector and down arrows are drawn in a literal 60% neutral (black in light, white in dark), 1.5px. No token or entry covers diagram strokes.
+- **evidence:** the reviewer read 60% as clearing the 3:1 non-text floor on the aurora in both schemes by computed value; nobody has pixel-sampled it against the brightest lobe.
+- **proposes:** name a stroke token for non-text diagram graphics at the `--text-secondary` level (60%), checked by sampling against the brightest aurora lobe in each scheme before ratifying.
+- **production:** voyager's `JoinChain.tsx` draws the connectors in `--text-secondary`, as one constant. Same value as the boards; the open question is only whether strokes get their own name.
+- **blocks:** nothing.
+
+### A second act under the Receipt
+- **kind:** spec silent
+- **found:** `preview/ask-promote.html`. After a co-sign on an Ask whose creator org returns `canReceiveDonations`, the receipt dialog offers “Promote this ask”, a charitable gift to that org, next to the share actions. The Receipt entry (`registers.receipt`) says what the certificate carries and that it must not look like a coupon; it says nothing about what may sit beside the certificate in its dialog. Production already puts share actions and Done there (`ReceiptDialog.tsx`).
+- **evidence:** the specimen at 390 and 1440, both schemes: two arms, A with share on the plate and Promote as `button-secondary`, B with the plate on Promote and share as `button-secondary`.
+- **proposes:** an act that asks for something may sit under the certificate, outside the paper, as one of the dialog’s actions. Nothing that asks goes on the certificate itself. The dialog is one surface, so one plate; which act holds it is settled by the A/B test, not here.
+- **blocks:** the receipt Promote test in voyager.
+
+### Promote copy, and when the word may be used
+- **kind:** spec silent
+- **found:** same specimen. New strings: the button (“Promote this ask”, tested against “Donate to Resistbot”), the step heading, the step body (“Your gift goes to Resistbot, which wrote this ask. Resistbot spends it sending the ask to more people.”), “Give $25” and “Back to your receipt”. The c4 disclaimer is production’s (`DONATE_TAX_EXEMPT_DISCLAIMER_COPY.c4`).
+- **evidence:** on Resistbot, Promote buys reach that is delivered as promoted pushes (growth, `promotion-system-state-2026-09-27.md`). On Amendment the gift is a donation to the authoring org, and nothing delivers reach automatically; Jason promotes those Asks by hand from revenue.
+- **proposes:** `messaging.promote-*` entries for the strings above, with the org name as a variable. “Promote” is allowed only where the recipient org has committed to spend gifts promoting that Ask. Anywhere else the act reads “Donate to {org}”. The step always names the recipient before it asks for an amount.
+- **blocks:** the receipt Promote test in voyager.
+
+### Secondary ink on lamp-lit paper falls under 4.5:1
+- **kind:** spec ahead (the band is bounded for the aurora, not for paper)
+- **found:** on `paper-cream` in dark, `--text-secondary` at 12px measures 4.00:1 and 3.98:1 (the Receipt's place-of-issue line and the ledger line). Production's caption, `text-slate-700/90`, measures about 3.57–4.29:1 across the lamp gradient. Both fail 4.5:1 for small text.
+- **evidence:** `preview/ask-promote.html?dark`, certificate in both arms, 390 and 1440, measured by the design reviewer.
+- **proposes:** a paper-scoped secondary ink (e.g. `--text-secondary` redefined under `[data-paper]` in dark) that clears 4.5:1 at the darkest point of the lamp, or a rule that paper captions take `--text-primary`. Render both against the lamp.
+- **blocks:** the Receipt's small lines in dark; nothing new.
+
+### Which family carries the Receipt's place of issue
+- **kind:** spec silent (two readings)
+- **found:** the stylesheet's `role-ceremonial` comment names “Receipt place-of-issue caption” as its home; production draws that line in mono, tracked 0.18em (`ReceiptCertificate.tsx:90`). `role-ceremonial` also carries no size, so a 12px floor has to be added at each site.
+- **evidence:** `preview/ask-promote.html` draws `role-ceremonial` at 0.75rem; compare against production's ReceiptDialog story.
+- **proposes:** pick one and give the role a size, so the site cites a role, not a literal.
+- **blocks:** nothing.
+
+### The Receipt's ledger number has no role
+- **kind:** unowned default
+- **found:** production's `LedgerCounter` hand-builds its “CO-SIGNER NO.” line. `role-label-caps` is closed to chrome sites; `role-designation` fits a serial but has never been ruled for it. The specimen draws `role-designation`.
+- **evidence:** `preview/ask-promote.html`, certificate.
+- **proposes:** name the ledger line's role in the Issued register entry (likely `role-designation`, or the ceremonial role if that one is chosen for place of issue, so the certificate's two small lines match).
+- **blocks:** nothing.
+
+### What the amount picker is
+- **kind:** spec silent
+- **found:** `AmountPicker` presets are chips (`material-ultrathin`, selected `bg-primary`), but a single-choice group of priced options is close to what `card-select` describes. The spec names neither for money.
+- **evidence:** `preview/ask-promote.html`, the Promote step, both schemes.
+- **proposes:** rule whether a preset amount is a chip or a `card-select` option, and give its selected state a token, not a hand-picked plate.
+- **blocks:** the Promote step's handoff to voyager can ship on production's chip meanwhile.
+
+### A gift on the Receipt's one plate (low priority)
+- **kind:** spec silent
+- **found:** arm B of the Promote test moves the Receipt dialog's green plate from sharing to a gift. The green fill rule says the plate is the primary act; it doesn't say whether paying can be the primary act on an Issued surface.
+- **evidence:** `preview/ask-promote.html`, arm B.
+- **proposes:** confirm a gift may hold the plate under a certificate, or limit arm B to the signed sign card.
+- **blocks:** arm B only.
+
+### The creator org line on a money card
+- **kind:** spec silent
+- **found:** the Promote test's money card on the signed Ask page names the org that started the Ask: avatar, linked name, and the meta line “Started this ask”. The page byline already says “Started … by <org>”, so the card says it twice. (Jason, 2026-11-11: the org's revenue share and the boost refund never appear on a buyer surface; both are off the card.)
+- **evidence:** `preview/ask-promote.html`, “The Ask page, signed” v1 and v2 and the boost step, both schemes, 390 and 1440; Paper file “Promote”, the Ask page boards.
+- **proposes:** rule whether a money card may repeat the creator byline as a lockup (`components.avatar` + `role-metadata-sans`).
+- **blocks:** the money card's handoff to voyager.
+
+### A done state on a full-width secondary plate
+- **kind:** two readings
+- **found:** the signed sign card keeps “Co-signed” as a full-width `button-secondary` with a green check, above a green plate (“Share with people in NY-10”). One reading is that it's a control that reports its state; the other is that a finished act should be a report line, not a plate. Either way the card carries two green marks.
+- **evidence:** `preview/ask-promote.html`, the sign card in “The Ask page, signed”, both schemes; production `AskDetailPage`.
+- **proposes:** decide whether a completed act renders as a plate or as a report line in green ink, and whether the check counts against one-green-per-surface.
+- **blocks:** nothing; production ships it today.
+
+### A dated timeline: to scale or evenly spaced
+- **kind:** spec silent (unowned default)
+- **found:** the /data proposal's side-by-side draws three dates on one line (Claude’s training cutoff, the bill becoming law, the day both were asked) in place of a score. The spec covers charts, meters and the progress ribbon. It says nothing about an annotated date line. At 1440 it is drawn to scale, so the gap reads as time passed. At 390 a 38-day gap becomes a narrow sliver, and the labels have to sit on alternate sides to clear each other. A month-only date (“June 2026”) has no exact point on a scaled line.
+- **proposes:** a date line is to scale when it argues a duration and evenly spaced when it only orders events. A point without a day sits at the start of its month and says so in its label. Settle it from renders at both 1440 and 390.
+- **blocks:** the 390 build of the /data side-by-side.
+
+### Settings: the row label's rung
+- **kind:** two readings
+- **found:** voyager `components/settings/SettingsRow.tsx`. Each Settings row sets its label in `role-ui-heading` over a `role-metadata-sans` description, with a `row`-variant action on the right. The approved boards set the label a rung lighter.
+- **evidence:** page-layout story at 1440. “Connect” and “Diagnostic info” sit one rung under the `role-display-section` group heading above the card, beside a description and an action a rung below them: three sizes in one row. `components.table` says “A row's title is role-ui-heading”, and a Settings card is a list of rows.
+- **proposes:** decide whether a Settings row is a table row (keep `role-ui-heading`) or a field label (`role-field-label` or a lighter rung). Render both at 390 and 1440, both schemes.
+- **blocks:** nothing.
+
+### Settings: the title of a district row
+- **kind:** two readings
+- **found:** voyager `components/settings/WhereYouVote.tsx`, `DistrictRowItem`. The seat (“U.S. House · TX-25”) is a `role-metadata-sans` line in `--text-secondary` above the official's name in `role-body`. Every other Settings row puts its title in `role-ui-heading`. `table.delivered-row` makes the office the title.
+- **evidence:** the WhereYouVote default story at 390 and 1440. Long state seats (“TX House of Representatives · District 46”) wrap to two lines at 390.
+- **proposes:** (A) the seat as the title in `role-ui-heading`, the person beneath; or (B) the person as the title in `role-ui-heading`, the seat as the line above or below in `role-metadata-sans`. Render both with the longest state seat.
+- **blocks:** nothing.
+
+### Settings: row actions without icons
+- **kind:** two readings
+- **found:** each Settings row carries a different one-word action (“Set up”, “Choose”, “Copy”, “Manage”, “Fill in”) as a `row`-variant button with no icon. `components.row-action` and hard rule 23 define the quiet action as an icon and a sentence-case word, for an action repeated down a list.
+- **evidence:** page-layout story at 1440 and 390, both schemes.
+- **proposes:** either a one-off action on a settings row is its own quiet button with no icon (a line in `components.row-action`), or each takes its icon.
+- **blocks:** nothing.
+
+### Settings: an open disclosure that still says “Set up”
+- **kind:** spec silent
+- **found:** voyager `components/settings/AiAssistantsRows.tsx`. “Set up” opens the install panel below the row and still reads “Set up”, with no caret, once it is open. `aria-expanded` is set, so this is visual only.
+- **evidence:** AiAssistantsRows not-connected story, both widths and schemes.
+- **proposes:** a disclosure row action shows its state, with the caret `motion.rules` already allows, or a label that changes (“Close”).
+- **blocks:** nothing.
+
+### Settings: two segmented controls align differently at 390
+- **kind:** unowned default
+- **found:** at 390 the plan card's Monthly/Yearly control starts at the text edge under its sentence. The Theme control wraps under its label and sits flush right, because a row's action keeps `ml-auto` when it wraps.
+- **evidence:** page-layout story at 390, both schemes.
+- **proposes:** a segmented control that wraps under its row's text starts at the text edge, as an input would.
+- **blocks:** nothing.
+
+### Settings: a failed read inside a card, at two sizes
+- **kind:** two readings
+- **found:** voyager Settings. “Usage didn't load” sets in `role-body`, as `card-empty` does. “Plans didn't load” (`components/settings/PlanUsageCard.tsx`) and “This setting didn't load” (`components/settings/AiAssistantsRows.tsx`) are Settings rows with the message in `role-metadata-sans`.
+- **evidence:** PlanUsageCard UsageUnavailable and PlansUnavailable stories, AiAssistantsRows, both schemes at 390 and 1440.
+- **proposes:** one treatment for a read that failed inside a card: `card-empty` type, or a row's description rung.
+- **blocks:** nothing.
+
+### Monthly/Yearly: the saving in the segment or beside it
+- **kind:** production ahead
+- **found:** `/pricing` (`components/pricing/PricingPlans.tsx`) puts the saving in the segment label (“Yearly · save up to 20%”). Settings labels the segments “Monthly” and “Yearly” and sets “Yearly saves up to N%” in `role-metadata-sans` beside the control, with N computed from Clerk's prices.
+- **evidence:** PricingPlans and PlanUsageCard stories at 390 and 1440. At 390 the longer segment label overflowed the plan card before Settings moved the saving out.
+- **proposes:** one control on both pages, with labels that only name the choice (`segmented-control.labels`) and the saving beside it.
+- **blocks:** nothing.
+
+### Avatar: a ring or none
+- **kind:** spec silent
+- **found:** `components.avatar` gives the ground, ink, shape and type, but not an edge. In dark the indigo disc measures 1.49:1 against `material-regular`. `UserAvatar` draws a 5% ring (`ring-black/5`, `dark:ring-white/5`). Settings' account row now reuses `UserAvatar`, so both avatars carry it.
+- **evidence:** AccountRow and SettingsGroup page-layout stories, dark, 1440.
+- **proposes:** a `components.avatar.ring` line: the 5% ring, or none.
+- **blocks:** nothing.
+
+### Words on the state bills card (show_state_bills)
+- **kind:** spec silent
+- **found:** deepspace PR #3620, the `show_state_bills` MCP card, which counts bills by state and stage from a search (`legislation.billCounts`). The stage words follow `components.rubber-stamp` vocabulary and `progress-ribbon.steps`: Introduced, Chamber passed (a count across states can't name the chamber), Passed legislature, Enacted, Vetoed (amber), Dead. Bills only, so Adopted never appears. The card adds words no map holds:
+  - “Pending”: the tab and count for Introduced + Chamber passed + Passed legislature, drawn as three shades of one hue on the map, darkest last.
+  - “Introduced also counts bills in committee.”: the note under the legend, because LegiScan can't separate the two.
+  - “No matching bill”: the map legend for a state with none.
+  - “34 states match none” and “7 states enacted one this session”: the summary lines (“match none”, “enacted one this session”).
+  - “Show every state”, and “Group by” with the options Stage and State: the controls.
+  - “N more {stage}” and “N more in {State}”: the link that ends a list.
+  - “N more are not listed here.”: the closing line when the list is capped.
+  - The eyebrow names a search as a search (`State bills matching “stablecoin”`), never with a topic label, and a capped count shows as a lower bound (“2,000+”).
+- **evidence:** not rendered here. The deepspace session holds the card's renders.
+- **proposes:** a stage-count map beside the stamp map: “Pending” as the grouping word, “Chamber passed” as the aggregate for one chamber's passage, and the legend note's wording. The summary lines and list links go to a governance line on hosted-card copy, or stay card copy outside the spec.
+- **blocks:** nothing. The card ships with these words.
+
+### Words on the registrant card (show_registrant)
+- **kind:** spec silent
+- **found:** deepspace PR #3620, the `show_registrant` MCP card (a federal LDA registrant and its clients). Its words:
+  - “$X reported”: shown on a self-filer in place of a client count.
+  - “No spend yet”: a new client with no LD-2 filed yet.
+  - “$X in Q3”: a client row's latest-quarter spend.
+  - “Showing N of M.”: the line that ends a section.
+- **evidence:** not rendered here.
+- **proposes:** ratify as written, with two questions to rule on. (1) “No spend yet” claims there was no spend. With no LD-2 filed, the spend is unreported, not zero, so “No report yet” would say what the record holds. (2) Does “Q3” carry its year? The period-label rule in the hosted-card governance names the year (“2026 · Q1–Q3”), and on a card read in January, “Q3” alone is ambiguous.
+- **blocks:** nothing.
+
+### Is a count of events a crowd
+- **kind:** unowned default
+- **found:** Paper “Org page”, board 09 (day-of-action hub). The stat row sets the event count in `--ink-success` beside the people count; board 13 sets “local groups” in `--text-primary`. `registers.live.palette-rule` names co-signs, endorsements and tallies, not counts of events, groups or places.
+- **evidence:** design-reviewer computed styles on boards 09 and 13 at 1440 light.
+- **proposes:** “Momentum ink counts people. A count of events, groups or places beside a people count takes `--text-primary`.” Render 09's stat row both ways in both schemes.
+- **blocks:** nothing
+
+### A review queue's per-row decision
+- **kind:** spec silent
+- **found:** Paper “Org page”, board 12 (org admin). Each host row carries Decline, Ask and Approve; `components.row-action` covers one repeated action per row. The board now draws all three as quiet row actions, Approve at `--sans-semibold` in `--text-primary`, no plates.
+- **evidence:** board 12 at 1440 light; the plated version is in the board's history.
+- **proposes:** “In a review queue the decision is a row-action pair, Decline quiet and Approve at `--sans-semibold` primary ink; a third act is a row-action. No plates.” Render plated and unplated at 1440 and stacked at 390.
+- **blocks:** nothing
+
+### A time-boxed band that replaces a section: its heading rung
+- **kind:** spec silent
+- **found:** Paper “Org page”, board 09. The hub band takes Act now's place for the day, but its title is set near display scale under the org's masthead, not at `role-display-section`.
+- **evidence:** board 09 computed styles.
+- **proposes:** “A band that replaces a section takes `role-display-section`; one `display-hero` per page.” Render both rungs at 1440 and 390.
+- **blocks:** nothing
+
+### Status line or status stamp for a one-word state
+- **kind:** two readings
+- **found:** Paper “Org page”, board 10 (“Approved · on the map”) and boards 03 and 11 (“You're going…”) use a sentence-case `--ink-success` line with a check icon. The status stamp (`role-label-caps`) also claims states.
+- **evidence:** boards 03, 10, 11 at 1440 light.
+- **proposes:** “A one-word state is the stamp; a sentence confirming the viewer's own act is a success line in `--ink-success`.”
+- **blocks:** nothing
+
+### `--wash-yours` as the selected-row step
+- **kind:** spec silent
+- **found:** Paper “Org page”, board 09. The selected event row sits on `--wash-yours`, with a filled pin disc against outlined ones; selection is still carried by ink per `selection-is-ink`. The token is defined for the recruiting band.
+- **evidence:** board 09 computed styles.
+- **proposes:** ratify `--wash-yours` as the material step that confirms a selected row, or name a separate step.
+- **blocks:** nothing
+
+### An event map's base layer, and the locator
+- **kind:** spec silent
+- **found:** Paper “Org page”, board 09. The event map's streets, water and parks are literals with no tokens in either scheme; `motion` sanctions one locator, on the delivery map. Related to the open “Does the colour rule bind a third-party basemap” entry.
+- **evidence:** board 09 `get_jsx` of the map SVG.
+- **proposes:** “Event maps take a tokenised base in both schemes. Pins are static; the locator stays the delivery map's.” Render the base in dark.
+- **blocks:** the dark pass of board 09
+
+### A depicted SMS thread and the conversation voice
+- **kind:** spec silent
+- **found:** Paper “Org page”, board 11. The thread depicts a phone's SMS app: all sans, the user's bubble filled `--color-primary`. The voice rule (user bubble sans, reply serif) governs Amendment's own conversation.
+- **evidence:** board 11 at 1440 light.
+- **proposes:** “A depicted third-party channel (SMS, email) takes that channel's shape in system tokens; the conversation voice rule does not bind it. Green-free still binds.”
+- **blocks:** nothing
+
+### The reach glyph's ink
+- **kind:** spec silent
+- **found:** the word “reach” and its glyph (`BroadcastIcon`) were ratified at v2026.12.09. Still open: where the glyph takes ink. Proposed: in a balance or spend line it takes the line's ink (`--text-secondary`); on a report line (reach that has landed: “You earned 25 reach,” “Your boost sent this ask to 47 people”) the glyph alone takes `--ink-success` and the words stay `--text-primary`, as the check does on the shipped boost report. Never green on a rate or a promise. The unit never takes gold or violet.
+- **evidence:** Paper “Promote”, page “Reach”; `reach-glyph.png` in `/private/tmp/claude-501/-Users-jason-git-amendment-design/caae982a-93f6-40a7-9921-41b3e23b1a86/scratchpad/` (1440 only, not a `preview/` specimen).
+- **depends on:** “Green ink on an earning line”. Earn rates and the unit's exchange value belong to the fundraiser agent.
+- **blocks:** any reward or earn-moment surface
+
+### Homepage audience order: what is still open
+- **kind:** spec silent (`MESSAGING.md` Audiences, Headline)
+- **found:** the order, headline, lede and primary act were ratified at v2026.12.09 (Jason, 2026-11-23). Still open from the same proposal (Paper, Marketing Pages › “Data & Home — current” › “Home — 1440 · PROPOSAL data first (2026-11-23)”):
+  1. `messaging.tagline` and `<title>` following the hero. Candidate: “Cite the law. See who lobbied on it.”
+  2. `messaging.dataset.district-demand` (“What each district asked, beside how its member votes.”) and `messaging.from-january` (“Each member’s vote lands beside what their district asked.”). With no org pitch on the home until the org page relaunches, both wait on that page.
+  3. Positioning keeps one category, “a nonpartisan, permissioned civic network”. The board's eyebrow names the buyer instead. Does the category line leave the homepage, or is the category itself revisited?
+  4. Does the constituent co-sign row stay in the hero or move below the fold?
+  5. The hero ask row ends “From Resistbot.” Is creator attribution allowed under “Resistbot stays background, never a co-brand”?
+- **constraints for any copy that lands:** never claim investment advice or market prediction. Lobbying is complete from 2022 and partial back to 2013. Data-license and resale framing is federal-only.
+- **blocks:** voyager homepage rebuild; 390 and dark renders of the boards.
+
+### Finance as a variant of `legal-data`
+- **kind:** spec silent (`MESSAGING.md` Audiences, `messaging.benefit.legal-data`)
+- **found:** `MESSAGING.md` names no finance or investment-research reader. Two agent memos from 2026-11-23 disagree on timing. amendment-growth (`~/agents/amendment-growth/memos/amendment-finance-decisions-brief-2026-11-23.md`, option 1A) wants a finance line now, as a variant of `legal-data`, because the one finance prompt Amendment wins (ChatGPT ranks it #1) is “which companies are exposed to a bill and who lobbies on it”, the join `legal-data` already sells. Sales (the audience-order entry above, item 2) holds investment research as an empty slot until a live demo runs company → bills → stage → U.S. Code/C.F.R. Both agree: no fifth audience key, no investment-advice claim, lobbying stated from 2022.
+- **proposes:**
+  1. New `messaging.benefit.legal-data.finance`: “Which companies a bill touches, and who’s paying to move it.” It claims only the bill → companies join, which runs live today. It is used on `/data` and marketplace listings (Datarade), not as a homepage row.
+  2. The full chain (company → bills → stage → U.S. Code/C.F.R.) stays out of copy until sales runs the live demo. This keeps item 2 of the audience-order entry for chain claims only.
+  3. Finance becomes its own audience key on the first paid finance plan or licensee other than DeepVest.
+- **constraints for any copy that lands:** sell joins, never ticker depth. No ticker history before 2026-10. Lobbying “full 2022–2025”; federal bills are the 119th Congress only. Per-company lobbying counts name their basis: the graph’s `LOBBIED_BY` count runs below LD-2 filings that name the bill (H.R. 3633: Visa 11 in the graph, 38 by filing text; `~/agents/amendment-growth/memos/amendment-clarity-act-lobbying-table-2026-11-23.md`). Never investment advice or market prediction.
+- **open:** (1) a fund analyst may read “legal data” as a compliance product. Does `/data` need a finance-facing label for the variant, or does the line alone carry it? (2) Finance seat pricing (brief’s estimate against live Professional) belongs to the fundraiser agent, not here.
+- **decide with:** the audience-order entry above, in the same pass.
+
+### The footer theme switcher’s “System” option
+- **kind:** two readings
+- **found:** amendment.app’s global footer ships a three-way Light / System / Dark switcher that defaults to System. A first visit from a browser that prefers dark boots with `.dark` on `<html>`. `DESIGN.md` (Dark Mode: Paper Islands) says dark mode is “class-based, not system-preference-based” and that “the operator chooses the room’s lighting; we do not flip on them mid-session because the OS changed.” One reading forbids reading the OS preference at all, so the site boots light until the operator toggles. The other forbids only flipping mid-session, so an OS preference may seed the first visit’s class, and the tokens stay class-scoped either way. Production follows the second.
+- **evidence:** external design review of live amendment.app, 2026-12-09 (Gemini/Antigravity; renders in `~/.gemini/antigravity/brain/5fff2e2a-3d60-4056-828b-7f0c8478af7f/`): a fresh context with `colorScheme: 'dark'` gets `html.dark` on first load. Not re-measured in this repo.
+- **proposes:** rule which reading holds. If the first, voyager drops System and boots light. If the second, `DESIGN.md` names the three-state preference and says a System choice resolves to the class once, at load, never live.
+- **blocks:** nothing
+
+### A two-state map that counts no crowd (`/oversight/bills`, “Legislatures in session”)
+- **kind:** spec silent
+- **found:** the state view’s hex map fills in-session states with the momentum green under white labels and runs `hex-breathe` on each of them as an infinite loop. Out-of-session states fill with a neutral wash. Below desktop width the two-letter labels are hidden, which leaves each state `<a>` without an accessible name and with a hit box under the `a11y.targetSize` floor. Whether a state is in session is a category, not a counted crowd, so `color.action.fill-rule-which-green` and `registers.live.palette-rule` give it no green. `motion.rules` permits only the map locator, and no idle loop. No entry covers a categorical map, its inactive fill in dark mode, or what replaces it where the tiles fall under the floor.
+- **evidence:** the same external review, painted samples: white label on a green hex 2.28:1 (light, 1440); the “in session” dot on the bare aurora 1.98:1 (light); an inactive hex against the dark card 1.17:1 (390); 54 state links with an empty accessible name and a 23.3×26.9 hit box (390). Renders: `oversight-bills-1440-light-fold.png`, `oversight-bills-390-dark-fold.png`. Not re-measured in this repo.
+- **proposes:** a categorical map fills active states with `--ribbon-active` under `--canvas` ink and inactive states with `--ribbon-track`, stepped or ringed in dark so the tile clears the 3:1 non-text floor. No idle animation. Every state link carries an `aria-label` naming the state and its status. Below the width where tiles fall under the target floor, a list or picker stands in for the map. Render both schemes at 390 and 1440 and rule. The aurora dot is the open “A green mark on the bare aurora” entry; decide them together.
+- **blocks:** the `/oversight/bills` conformance pass
+
+### The home page without an organizations pitch: the hero's copy keys
+- **kind:** spec silent
+- **found:** the rule was ratified at v2026.12.09: until the org page relaunches (target after 2027-01-03), the home leads with `legal-data` plus the free follow-a-bill path. The new boards set the hero headline from the live “Track the law” column head, which no `messaging.*` entry holds, and it differs from the ratified `messaging.headline`.
+- **evidence:** Paper Marketing Pages, page “Home — no org pitch (2026-12-09)” (`app.paper.design/file/01M61ZPHHVGQ26KXYFQ3FAFBJZ/Pb4`), boards at 1440 and 390, both schemes, and the notes board.
+- **proposes:** once Jason approves the boards, the hero's headline and lede become entries (or replace `messaging.headline` and `messaging.lede`).
+- **blocks:** voyager citing keys on the rebuilt home
+
+### Card copy left on the canvas when its shell is removed
+- **kind:** unowned default
+- **found:** on the home board without the org pitch, the legal/AI card lost its shell and now sits on the canvas. Its heading is serif. Its lede is still sans in `--text-secondary`, the voice used inside a container. Hard rule 6 covers headings only.
+- **evidence:** Paper Marketing Pages `01M61ZPHHVGQ26KXYFQ3FAFBJZ/Pb4`, “Home — 1440 · no org pitch (2026-12-09)” › Readers › Copy (design-reviewer, 2026-12-09)
+- **proposes:** render the lede two ways, as `role-body-serif` and as `role-body-lead`, side by side, and rule.
+- **blocks:** the voyager home-page handoff (Readers section)
+
+### A closing band with one door at 1440
+- **kind:** unowned default
+- **found:** with the org door gone, one 460-wide door and its hairline sit in an 1152-wide Doors row. The right two-thirds are empty.
+- **evidence:** same board › Close
+- **proposes:** render two versions: the single door folded into one column under the head, and the slot kept as is. Then rule.
+- **blocks:** the voyager home-page handoff (Close)
+
+### Mixed eyebrow inks on one marketing page
+- **kind:** spec silent
+- **found:** the hero eyebrow is in neutral ink and the section eyebrows are in `--ink-success`. `registers.marketing-is-outside-the-table` allows both inks but doesn’t say whether one page has to pick one.
+- **evidence:** same board, hero vs. “What ties it together” and Readers
+- **proposes:** decide whether one marketing page uses a single eyebrow ink.
+- **blocks:** nothing
+
+### Home page, round 2: the network layer and the callout for individuals (`messaging.dataset.district-demand`, `messaging.from-january`, new `messaging.individuals`)
+- **kind:** spec silent → new copy on a decided surface
+- **found:** Jason’s second round, 2026-12-09, relayed by amendment-growth: cut “After November 3” (asks go to officeholders since 11-03; campaign framing returns for 2027–28 on campaign and election pages). Rebuild “Written by the network” so it carries the network point alone: district demand joined to the bill, the law, the lobbying, the official and the vote. Add a low-priority callout for the SEO-acquired individual, below the legal/AI offer, never competing with Connect the MCP, folding in the one free link.
+- **evidence:** Paper Marketing Pages `01M61ZPHHVGQ26KXYFQ3FAFBJZ/Pb4`, “Home — 1440 · no org pitch (2026-12-09)” › Three layers › Panel — the network, and › Close › For individuals (also on 1440 dark, 390, 390 dark).
+- **proposes (MESSAGING.md):** reuse the keys the audience-order entry above already proposed rather than add parallel ones:
+  1. `messaging.dataset.district-demand`, panel title: “The ask, next to the vote.” The section lede names the layer: “The third is what people want: asks and co-signs, counted by district and set beside how their officials vote.”
+  2. `messaging.from-january`: “From January 3, every roll call lands next to what the district asked.” The timeline it was written to replace is now cut.
+  3. New `messaging.individuals` (constituents’ one line, Headline item 116): “Here for your own district? See what your neighbors are asking, co-sign what you agree with, and hear when the bill or official you follow moves.” Link: “Follow a bill or an official, free.” It is the page’s only free path: the hero’s “Or follow one bill, free” and the Readers “Free for everyone” line are gone, so the hero carries only Connect the MCP and Search bills.
+- **open:**
+  1. The 2026-11-10 ruling bars co-sign maps and totals as homepage proof. The board drops the hex map and the 48,353 total, but shows one district’s count (56px, `--ink-success`) as the subject of the join. Does a single district count beside a vote sit inside that ruling?
+  2. The example is a placeholder join: Gabe Amo (D, RI-1) did vote Yea on H.R. 6644 (Amendment roll calls), but no ask on H.R. 6644 exists, so “RI-1 asked 1,204” and the ask text are invented. Live code must source a real ask, or the panel can’t ship.
+- **blocks:** the voyager home-page handoff (Three layers, Close)
+
+### The closing tagline on a page with no orgs and no campaigns (`messaging.tagline`)
+- **kind:** spec ahead of a newer decision
+- **found:** the close still reads “Ask together. Amend the law.” With the org door, the org hero column and the election timeline all cut, the only “ask together” left on the page is the individuals callout, and it sits below the close head. The boards keep the tagline unchanged, per Jason.
+- **evidence:** same board › Close
+- **proposes:** decide whether the home close keeps `messaging.tagline` or takes a close that the page now earns (the audience-order entry’s candidate, “Cite the law. See who lobbied on it.”, is one option). The tagline stays elsewhere either way.
+- **blocks:** nothing (the boards ship with the current tagline)
+
 ## Needs a person — cannot close from inside the toolchain
 
 Not a ratification queue. These do not resolve by deciding; they resolve by
@@ -1026,6 +1334,9 @@ they stop reading as actionable to the next session that opens this file.
 
 Moved out of this file on ratification; listed here for one cycle so the code side can see what landed.
 
+- **2026-12-09 (v2026.12.09)** — homepage order is `legal-data` first, with no `organizations` pitch until the org page relaunches; `messaging.headline` is “Current, cited U.S. law and who lobbied on it.” (`MESSAGING.md` Audiences, Headline).
+- **2026-12-09 (v2026.12.09)** — the reward unit is “reach”, glyph `BroadcastIcon` (`MESSAGING.md` Words); `messaging.plan-upgrade`.
+- **2026-12-09 (v2026.12.09)** — a card never holds a card (`components.card.never-holds-a-card`); a subscriber's upgrade holds the plate (`fill-rule-one-per-surface`); an apparatus page's title is `role-display-section`; `components.section-rail`.
 - **2026-11-09 (v2026.11.09.2)** — the site’s standalone description is `messaging.meta-description`; the boilerplate is unchanged.
 - **2026-11-09 (v2026.11.09)** — the spec binds every surface that renders Amendment, the deepspace MCP App widgets included; a depiction draws to the spec (Governance, “Scope”).
 - **2026-11-09 (v2026.11.09)** — a stamp's word and register come from one map per record kind (`rubber-stamp-status.vocabulary`); ribbon markers are the shipped step labels (`progress-ribbon.steps`).

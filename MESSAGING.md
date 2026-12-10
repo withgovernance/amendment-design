@@ -1,6 +1,6 @@
 # Amendment message architecture
 
-**Status: ratified at v2026.11.05, decided by Jason 2026-11-05; Audiences and Headline revised at v2026.12.09.** Each section shows what was **in use** (with its source), where sources **conflicted**, and the **decision**. Lines marked *draft to test* are approved for use until buyer evidence confirms or replaces them. Tactical sections with no decision line (dinner-party, elevator pitch, boilerplate, backgrounder) are drafts derived from the decided strategy. The file versions with `DESIGN.md`’s `spec-version`, and `/ratify` is its one writer.
+**Status: ratified at v2026.11.05, decided by Jason 2026-11-05; Audiences and Headline revised at v2026.12.09; the footer boilerplate decided at v2026.12.10.7.** Each section shows what was **in use** (with its source), where sources **conflicted**, and the **decision**. Lines marked *draft to test* are approved for use until buyer evidence confirms or replaces them. Tactical sections with no decision line (dinner-party, elevator pitch, boilerplate, backgrounder) are drafts derived from the decided strategy. The file versions with `DESIGN.md`’s `spec-version`, and `/ratify` is its one writer.
 
 Strategic sections decide; tactical sections derive from them.
 
@@ -163,6 +163,8 @@ One paragraph. Company name, verb, what it does, why it matters.
 - **In use (Product Hunt, October):** “Amendment is a nonpartisan, permissioned civic network. People choose the issues they follow. Candidates and groups ask permission to reach them, and a yes opens a two-way conversation. Amendment neither gives away nor sells its data.”
 - **Draft:** “Amendment is a nonpartisan, permissioned civic network. Voters co-sign asks to the candidates on their ballot, organizations bring their members and are counted in the districts where they live, and campaigns reach only the people who said yes. Every ask, answer and roll call lands on one public record, built on current law and bills from every U.S. legislature. Its name is the right it builds on: the First Amendment’s “right of the people peaceably to assemble, and to petition the Government for a redress of grievances.” Amendment never sells its members’ data. It is built by The Governance Company.”
 - **The name:** the boilerplate and backgrounder carry the First Amendment hook; quote its text from the record (`/us/const/amend/I`), never from memory.
+- **Decided (Jason, 2026-12-10):** `messaging.boilerplate.short`, the footer cut: “Amendment is a nonpartisan record of U.S. law. Every section of the U.S. Code and the C.F.R. traces to the bill that changed it, the roll calls that passed it and the companies that lobbied on it. Read it on the web, inside Claude or in your own product through our API. Amendment never sells its members’ data.” It leads with the record, following `messaging.headline`, and carries no ballot or candidate line, because Amendment isn’t running ballot features now. The category (Positioning) is unchanged; the footer just doesn’t name it.
+- **Open:** the long draft above still carries the ballot line (“Voters co-sign asks to the candidates on their ballot”). Refresh it before it’s used.
 
 ## Meta description
 

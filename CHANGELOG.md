@@ -8,6 +8,16 @@ keeping. See `DESIGN.md` → **Governance**.
 
 ---
 
+## 2026-12-10 (v2026.12.10.7) — The footer boilerplate leads with the record
+
+**Decided (Jason, 2026-12-10):** `messaging.boilerplate.short` is “Amendment is a nonpartisan record of U.S. law. Every section of the U.S. Code and the C.F.R. traces to the bill that changed it, the roll calls that passed it and the companies that lobbied on it. Read it on the web, inside Claude or in your own product through our API. Amendment never sells its members’ data.”
+
+**Why.** The footer had shipped the queued proposal, which led with voters co-signing asks to the candidates on their ballot. Amendment isn’t running ballot features now, and since 2026-11-23 the homepage has led with `legal-data`. A cut that kept the category name (“a nonpartisan, permissioned civic network”) was rejected, because without ballots nothing in the copy shows what “permissioned” means. The category itself stands as decided on 2026-11-05; only the footer stops naming it.
+
+**Retires** the ballot-era footer copy. **Conformance owed by voyager:** the footer (`components/global/Footer/index.tsx`) cites `messaging.boilerplate.short`.
+
+---
+
 ## 2026-12-10 (v2026.12.10.6) — Display rungs are fluid; the section rung scales on marketing only
 
 **Decided (Jason, 2026-12-10, from `preview/display-rungs.html`, the stylesheet's rungs vs fluid rungs, both schemes, 390 and 1440):** each display role takes one `clamp()` and no breakpoint steps. `role-display-hero` is 32px at 390 rising to 60px, the stylesheet's existing clamp, now written into the spec. `role-body-lead` is 18px rising to 20px. `role-display-section` is 28px at 390 rising to 40px at 1440 on a marketing page shell (`data-register="marketing"`), and stays a fixed 24px in the product.

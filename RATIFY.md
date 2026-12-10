@@ -731,14 +731,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** either `messaging.headline.legal-data` holds the old line, matching the organizations entry, and the benefit moves under it, or each audience page leads with its benefit and the organizations hero becomes a section line.
 - **blocks:** nothing
 
-### A short boilerplate for the site footer
-
-- **kind:** spec silent
-- **found:** the voyager footer (`components/global/Footer/index.tsx`) carried the old constituent-only copy, with the retired audience names “advocates” and “public affairs teams” and a hard-coded “52 legislatures”. `MESSAGING.md` holds a Boilerplate draft but no footer-length cut, so the build retypes one with a TODO.
-- **evidence:** the footer on every page, both schemes, 390 and 1440.
-- **proposes:** `messaging.boilerplate.short`: “Amendment is a nonpartisan, permissioned civic network. Voters co-sign asks to the candidates on their ballot, organizations bring their members, and campaigns reach only the people who said yes. Every ask, answer and roll call lands on one public record. Amendment never sells its members’ data.”
-- **blocks:** voyager citing a key rather than retyped copy in the footer
-
 ### A bill marquee on the home page carries record state
 
 - **kind:** two readings
@@ -1229,6 +1221,7 @@ they stop reading as actionable to the next session that opens this file.
 
 ## Recently ratified
 
+- v2026.12.10.7: `messaging.boilerplate.short`, the footer cut, leads with the record and carries no ballot line (MESSAGING.md Boilerplate).
 - v2026.12.10.6: display rungs are fluid, one clamp each; `role-display-section` scales (28px to 40px) only under `data-register="marketing"`, fixed 24px in the product.
 - v2026.12.10.5: `role-body-lead` takes `--sans-light` (`typography.body-lead`). Its sm step, a callout variant and its measure are still open.
 - v2026.12.10.4: every marketing eyebrow takes `--text-secondary` (`registers.marketing-is-outside-the-table`). Voyager turns off `EYEBROW_IN_SUCCESS_INK`.

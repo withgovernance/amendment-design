@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Type" name="Type — display rungs across widths" subtitle="Ratified v2026.12.10.6 (default, ?v=b): fluid rungs; the marketing block carries data-register=marketing so its section rung scales, the apparatus title stays 24px · ?v=a the earlier fixed section and lead · ?dark" viewport="1440x1300" -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amendment specimen — display rungs</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+/* typography display rungs (v2026.12.10.6): one clamp per role; the section rung
+   scales only under data-register="marketing". ?v=a shows the earlier fixed sizes. */
+html, body { margin: 0; }
+.wrap { box-sizing: border-box; max-width: var(--container-wide); margin: 0 auto; padding: var(--space-12) var(--space-4); position: relative; z-index: 1; }
+@media (min-width: 64rem) { .wrap { padding: var(--space-16) var(--space-8); } }
+h1, h2, p { margin: 0; }
+.tag { display: block; margin-bottom: var(--space-3); color: var(--text-secondary); }
+.role-body-lead { margin-top: var(--space-4); max-width: 34rem; text-wrap: pretty; }
+section + section { margin-top: var(--space-16); }
+.app { margin-top: var(--space-16); padding: var(--space-6); border-radius: var(--radius-lg); }
+.app p { margin-top: var(--space-2); color: var(--text-secondary); }
+[data-v="a"] .role-body-lead { font-size: 1.125rem; }
+.variant { position: fixed; top: 8px; right: 8px; z-index: 5; }
+</style>
+</head>
+<body class="amendment-app">
+<p class="variant role-caption" id="vlabel"></p>
+<div class="wrap" id="mk">
+  <section>
+    <span class="tag role-caption">Marketing · hero</span>
+    <h1 class="role-display-hero">Current, cited U.S. law and who lobbied on it.</h1>
+    <p class="role-body-lead">The U.S. Code, the C.F.R. and every bill in Congress. Each section traces to the bill that changed it, the roll calls that passed it and the companies that lobbied on it.</p>
+  </section>
+  <section>
+    <span class="tag role-caption">Marketing · section</span>
+    <h2 class="role-display-section">Where the data comes from</h2>
+    <p class="role-body-lead">Every record links to its official source, and every section of law to the bill that last changed it.</p>
+  </section>
+</div>
+<div class="wrap" style="padding-top:0">
+  <div class="app material-regular">
+    <span class="tag role-caption">Product · an apparatus page’s title (Settings)</span>
+    <h1 class="role-display-section">Settings</h1>
+    <p class="role-body">Your district, your notifications and your plan.</p>
+  </div>
+</div>
+<script>
+const q = new URLSearchParams(location.search);
+const v = (q.get('v') || 'b').toLowerCase();
+document.body.dataset.v = v;
+if (v === 'b') document.getElementById('mk').dataset.register = 'marketing';
+if (q.has('dark')) document.documentElement.classList.add('dark');
+document.getElementById('vlabel').textContent = v === 'b' ? 'B · ratified' : 'A · before';
+</script>
+</body>
+</html>

@@ -527,6 +527,9 @@
   line-height: 1.2;
   color: var(--text-primary);
 }
+/* typography.display-section marketing-size: the section rung scales only on a
+   marketing page shell; in the product it stays fixed (2026-12-10). */
+[data-register="marketing"] .role-display-section { font-size: clamp(1.75rem, 2.8vw, 2.5rem); }
 /* Minor display — the quieter serif rung: h3/h4 inside document content,
    sub-entries in a page outline. Ratified 2026-08-27, removed 2026-08-29 as
    a phantom, REINSTATED 2026-08-31: the removal conflated this with
@@ -548,7 +551,7 @@
 .role-body-lead {
   font-family: var(--font-sans);
   font-variation-settings: var(--sans-body);
-  font-size: 1.125rem;
+  font-size: clamp(1.125rem, 3.125vw, 1.25rem);   /* 18px at 390 → 20px from about 640 */
   /* typography.body-lead: --sans-light (2026-12-10). Extralight went hairline
      in secondary ink on the dark band at 390. */
   font-weight: var(--sans-light);  line-height: 1.5;

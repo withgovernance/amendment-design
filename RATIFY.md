@@ -208,7 +208,7 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **more evidence (voyager `/data`, 2026-11-03):** the `lead` helper renders 18px at both widths, where `body-lead` steps to 1.25rem at sm.
 - **update (2026-12-10, voyager PR 1036 `home-connection-map`):** this is now two readings, not only spec ahead. Voyager's `lead` constant (`components/home/lead.ts`, used on the home page, `/pricing`, `/data` and `/organizations`) rendered `body-lead`'s extralight at 18px in secondary ink, and the session reports it reads thin in Archivo. Its uncommitted stopgap sets `lead` to weight 400, secondary, 18px; that is a divergence from `typography.body-lead` until ruled. One home page had three intro styles: 200/secondary/18px, 400/secondary/16px and 400/primary/16px. Questions to rule from renders (Archivo, both schemes, 390 and 1440, 200 vs 400 and 18 vs 20 at sm):
   1. ~~the weight~~ ruled v2026.12.10.5: `--sans-light`, both schemes.
-  2. the sm step to 1.25rem: the spec names it, but the stylesheet's `.role-body-lead` is a fixed 1.125rem and the stylesheet has no width media queries. Rule this with “Display rungs at hero and section scale”.
+  2. ~~the sm step~~ ruled v2026.12.10.6: one clamp, 18px to 20px.
   3. a callout lead in `--text-primary` (“Here for your own district?”): a variant of the role, or `role-body` primary.
   4. measure and `text-wrap: pretty`: in the role or left to the caller. See “No sans intro role or counted sans measure”.
 
@@ -233,18 +233,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** pick one form for `role-designation` district codes everywhere, either padded or unpadded. Voyager proposes WA-03 so every surface matches.
 - **blocks:** nothing
 
-### Display rungs at hero and section scale
-- **kind:** spec silent
-- **found:** the spec says the hero heading “scales up with responsive modifiers” but names no steps. Voyager scales `role-display-hero` up at sm and lg, and takes section H2s from `role-display-section` up one step at lg.
-- **evidence:** resistbot/voyager#948, Pages/Home/Push and DistrictView. This overlaps “Section heading rung on a district page” above.
-- **proposes:** name the breakpoint steps for the hero and section display roles in DESIGN.md and the stylesheet, so a consumer doesn’t choose them
-- **blocks:** merge of #948
-- **update (2026-10-28, `/asks` index):** the `/asks` h1 steps 24px→30px with a hand-set responsive class instead of taking `role-display-hero`, which is fixed-size. The same missing breakpoint steps, at a third call site. Evidence: voyager-6e renders, both schemes, 390/1024/1440: `/private/tmp/claude-501/-Users-jason-git-voyager/de21042d-e7e6-4509-a94f-cec8582cb783/scratchpad/railC/` and `…/review/` (design-reviewer's pass, with `measure.json`).
-- **update (2026-10-28, MCP sales page):** a fourth call site, on the marketing register. Each section h2 is the serif display at 40px over 46px at 1440 and 28px over 34px at 390. `role-display-section` is 1.5rem, which reads as a card title under a 60px hero. Render both at both widths, light and dark. Evidence: Paper “MCP Sales” (`app.paper.design/file/01M61ZPHHVGQ26KXYFQ3FAFBJZ`), four boards: light and dark, 390 and 1440.
-- **update (2026-10-29, `/pricing`):** a fifth call site. The h1 takes bare `role-display-hero` and renders at 30px at 1440, because voyager’s role is a fixed 1.875rem; the stylesheet’s role is `clamp(2rem, 4.5vw, 3.75rem)`. Other voyager call sites hand-step it (`sm:text-5xl lg:text-6xl`, `max-lg:text-4xl lg:text-7xl`). Evidence: computed style on voyager `/pricing` at 1440, branch mcp-sales-page.
-- **merged (2026-12-09):** “Section heading rung on a district page” (the district page’s canvas section heading below the hero; voyager `/data` renders the section h2 at 24/36 against the board’s 28/40) and “A page-leading h1 on the section rung” (an h1 with nothing above it set in `role-display-section`: does the lead rung follow the h1 or the content). Rule all call sites once.
-
-- **update (2026-12-09, voyager #1036 home page):** a sixth call site. The home page's serif section heads (“The record only a network can build.”, the legal-and-AI head, “Ask together. Amend the law.”) need a size at 390 and at 1440 on the marketing register. The boards set them at 32px and 48px; `role-display-section` is 1.5rem. Flagged by the PR's design review.
 ### Designation for a covered race that isn’t a House seat
 - **kind:** spec silent
 - **found:** statehouse and statewide races have no “WA-3”-style code. Voyager falls back to `race.title`.
@@ -1241,6 +1229,7 @@ they stop reading as actionable to the next session that opens this file.
 
 ## Recently ratified
 
+- v2026.12.10.6: display rungs are fluid, one clamp each; `role-display-section` scales (28px to 40px) only under `data-register="marketing"`, fixed 24px in the product.
 - v2026.12.10.5: `role-body-lead` takes `--sans-light` (`typography.body-lead`). Its sm step, a callout variant and its measure are still open.
 - v2026.12.10.4: every marketing eyebrow takes `--text-secondary` (`registers.marketing-is-outside-the-table`). Voyager turns off `EYEBROW_IN_SUCCESS_INK`.
 - v2026.12.10.3: momentum ink counts people; counts of events, groups or places take `--text-primary` (`registers.live.palette-rule`). Green section eyebrows on marketing were already licensed.

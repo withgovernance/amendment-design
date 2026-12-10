@@ -8,6 +8,16 @@ keeping. See `DESIGN.md` → **Governance**.
 
 ---
 
+## 2026-12-10 (v2026.12.10.6) — Display rungs are fluid; the section rung scales on marketing only
+
+**Decided (Jason, 2026-12-10, from `preview/display-rungs.html`, the stylesheet's rungs vs fluid rungs, both schemes, 390 and 1440):** each display role takes one `clamp()` and no breakpoint steps. `role-display-hero` is 32px at 390 rising to 60px, the stylesheet's existing clamp, now written into the spec. `role-body-lead` is 18px rising to 20px. `role-display-section` is 28px at 390 rising to 40px at 1440 on a marketing page shell (`data-register="marketing"`), and stays a fixed 24px in the product.
+
+**Why.** Five call sites were hand-setting `sm:`/`lg:` sizes on these roles: the district page, `/asks`, the MCP sales page, `/pricing` and the `/data` section heads. Each was choosing its own steps, because the spec said "scales up with responsive modifiers" without naming any. Rendered, a fixed 24px section head under a 60px hero reads as a card title on a marketing page. Made fluid everywhere, though, the Settings title grows to 40px and breaks the 2026-12-09 ruling that an apparatus title doesn't outrank its page. So the scaling is scoped to the marketing register. A clamp keeps the stylesheet free of width media queries.
+
+**Retires** the spec's "30px mobile, scales up with responsive modifiers" for the hero, and hand-set responsive sizes on any display role. **Conformance owed by voyager:** the role utilities take these clamps; `/pricing`'s fixed 1.875rem hero, `/asks`'s 24→30px step and the `sm:text-5xl lg:text-6xl`-style overrides go; marketing layouts set `data-register="marketing"` on the page shell.
+
+---
+
 ## 2026-12-10 (v2026.12.10.5) — The lead paragraph takes `--sans-light`
 
 **Decided (Jason, 2026-12-10, from `preview/lead-weight.html` at extralight, light and normal, both schemes, 390 and 1440):** `typography.body-lead` takes `--sans-light`, and `.role-body-lead` follows. Dark takes the same weight.

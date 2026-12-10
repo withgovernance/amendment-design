@@ -3,7 +3,7 @@
 # PROVENANCE — check this before citing anything below.
 #
 # canonical-repo: withgovernance/amendment-design
-# spec-version:   v2026.12.10.5
+# spec-version:   v2026.12.10.6
 # authored-in:    Claude Design project 151c8ef0-0bee-488c-a286-bb4aeda9470b
 #
 # This file has TWO homes, which is the condition that produced every drift in
@@ -1493,15 +1493,22 @@ typography:
   # Either the missing seven get entries here or this block states that it
   # covers the text scale only and points at the stylesheet for the rest.
   roles:
+    # DISPLAY RUNGS ARE FLUID (RATIFIED 2026-12-10, decided by Jason from
+    # preview/display-rungs.html, both schemes, 390 and 1440): each role takes
+    # ONE clamp and no breakpoint steps, so a consumer never hand-sets sm:/lg:
+    # sizes on a role. The section rung scales only on marketing surfaces
+    # (the page shell carries data-register="marketing"); in the product it
+    # stays fixed, so an apparatus title does not outrank its page.
     display-hero:
       family: serif
-      size: 1.875rem        # 30px mobile, scales up with responsive modifiers
+      size: "clamp(2rem, 4.5vw, 3.75rem)"   # 32px at 390 → 60px from about 1333
       weight: 800
-      lineHeight: 1.15
+      lineHeight: 1.1
       tracking: "-0.01em"
     display-section:
       family: serif
-      size: 1.5rem          # 24px
+      size: 1.5rem          # 24px in the product
+      marketing-size: "clamp(1.75rem, 2.8vw, 2.5rem)"   # 28px at 390 → 40px at 1440
       weight: 800
       lineHeight: 1.2
     # SECOND HOME (RATIFIED 2026-12-09, decided by Jason 2026-11-11 on the
@@ -1525,7 +1532,7 @@ typography:
       lineHeight: 1.3
     body-lead:
       family: sans
-      size: 1.125rem        # 18px mobile → 1.25rem sm+
+      size: "clamp(1.125rem, 3.125vw, 1.25rem)"   # 18px at 390 → 20px from about 640
       weight: 300           # --sans-light. RATIFIED 2026-12-10, decided by Jason from
                             # preview/lead-weight.html: extralight went hairline in
                             # secondary ink on the dark band at 390; normal read as

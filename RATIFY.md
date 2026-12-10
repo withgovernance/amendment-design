@@ -1188,13 +1188,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **ruled (in part):** Jason, 2026-12-10 (relayed by the voyager #1036 session): the binary delivered/gathering tilegram ships by the close, and per-district co-sign counts are allowed there, scoped to the close; asks are already the subject of that section. The scale itself is still open.
 - **blocks:** a count scale needs a Deepspace aggregate of public co-signs or co-signers per House district; none exists publicly yet
 
-### A dot-per-person crowd row: a meter or a mark
-- **kind:** spec silent
-- **found:** design-reviewer, 2026-12-10. `preview/home-record.html`, station “Counted where you live”: one `--color-momentum-soft` dot per co-signer on `material-regular`. Meters and ribbons are exempt from the non-text floor; marks are held to 3:1.
-- **evidence:** light 2.49:1 at 390 and 1440, dark 7.3:1. The count printed beside it (“28 in WA-3”) measures 5.38:1 and carries the number.
-- **proposes:** rule whether a dot row is a meter (exempt, the printed count carries it) or a mark. If it's a mark, render the dots in `--ink-success` against `--color-momentum-soft` and compare.
-- **blocks:** nothing
-
 ### A green trend glyph beside a neutral phrase
 - **kind:** spec silent
 - **found:** design-reviewer, 2026-12-10. Ask cards in `preview/home-record.html` put a green `ph-trend-up` beside “Most co-signed” and “Active this week” in `--text-secondary`. The `BroadcastIcon` ruling makes a glyph green only on a report line; nothing covers a trend glyph. A rank or recency badge counts no crowd by itself.
@@ -1214,6 +1207,7 @@ they stop reading as actionable to the next session that opens this file.
 
 ## Recently ratified
 
+- v2026.12.10.9: a row of one dot per co-signer is a meter: `--color-momentum-soft`, exempt from 3:1, with the count printed beside it.
 - v2026.12.10.8: the `--ink-success` glass carve-out extends to `material-thin` or thicker (light binds at 4.74:1).
 - v2026.12.10.7: `messaging.boilerplate.short`, the footer cut, leads with the record and carries no ballot line (MESSAGING.md Boilerplate).
 - v2026.12.10.6: display rungs are fluid, one clamp each; `role-display-section` scales (28px to 40px) only under `data-register="marketing"`, fixed 24px in the product.

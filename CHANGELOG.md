@@ -8,6 +8,16 @@ keeping. See `DESIGN.md` → **Governance**.
 
 ---
 
+## 2026-12-10 (v2026.12.10.9) — A row of one dot per co-signer is a meter
+
+**Decided (Jason, 2026-12-10, from the row in `--color-momentum-soft` and in `--ink-success`, both schemes, 390):** a unit row is a meter under `color.climbing-is-slate-threshold-is-green`. Its dots take `--color-momentum-soft` and are exempt from the 3:1 non-text floor, provided the count is printed beside the row as text.
+
+**Why.** The design reviewer measured the dots at 2.49:1 on light `material-regular`, under the 3:1 that marks owe, and the spec didn't say which rule governs a row of dots. It encodes a quantity, like a bar or a map fill, and the printed count (“28 in WA-3”) carries the number at 5.38:1. Dots in `--ink-success` cleared 3:1, but in light they made a dark block heavier than the card's title and no longer matched delivered hexes or a meter at threshold.
+
+**Retires** nothing. A unit row with no printed count is a mark and owes 3:1.
+
+---
+
 ## 2026-12-10 (v2026.12.10.8) — Green ink holds on Live's thin glass
 
 **Decided (Jason, 2026-12-10):** the `--ink-success` carve-out in `color.green-ink-is-one-token` covers `material-thin` or thicker, not only `material-regular`. Green counts on a Live card (the Commons tally, a day's gain) need no plate.

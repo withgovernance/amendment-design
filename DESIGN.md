@@ -3,7 +3,7 @@
 # PROVENANCE — check this before citing anything below.
 #
 # canonical-repo: withgovernance/amendment-design
-# spec-version:   v2026.12.10.8
+# spec-version:   v2026.12.10.9
 # authored-in:    Claude Design project 151c8ef0-0bee-488c-a286-bb4aeda9470b
 #
 # This file has TWO homes, which is the condition that produced every drift in
@@ -697,6 +697,13 @@ color:
       (fill-rule's exemption covers them: they encode quantity, not
       affordance), and they are not held to text contrast; adjacent steps
       must separate from each other in both schemes.
+      A UNIT ROW IS A METER (RATIFIED 2026-12-10, decided by Jason from the
+      row in --color-momentum-soft and in --ink-success, both schemes): one
+      dot per co-signer is a bar counted in people. Its dots are
+      --color-momentum-soft, the delivered fill, exempt from the 3:1 non-text
+      floor like any meter, ONLY WITH THE COUNT PRINTED BESIDE IT AS TEXT,
+      which carries the number. --ink-success dots cleared 3:1 but in light
+      outweighed the card's title and broke the match with the map and meter.
       HEX TILEGRAM STATUS (delivery map, one hex per state or district):
       none --ribbon-track, under threshold --ribbon-completed, at threshold
       and waiting --ribbon-active, delivered --color-momentum-soft. The

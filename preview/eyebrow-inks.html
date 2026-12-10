@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Surfaces" name="Marketing — eyebrow inks on one page" subtitle="Ratified v2026.12.10.4: every marketing eyebrow takes --text-secondary (default, ?v=b) · ?v=a mixed and ?v=c all green are the rejected readings · ?dark" viewport="1440x900" -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amendment specimen — eyebrow inks</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+/* registers.marketing-is-outside-the-table: eyebrows take one ink, --text-secondary.
+   Copy is the home board's. ?v=a and ?v=c keep the rejected readings for comparison. */
+html, body { margin: 0; }
+.wrap { box-sizing: border-box; max-width: var(--container-wide); margin: 0 auto; padding: var(--space-12) var(--space-4); position: relative; z-index: 1; }
+@media (min-width: 64rem) { .wrap { padding: var(--space-16) var(--space-8); } }
+h1, h2, h3, p { margin: 0; }
+.eb { display: block; margin-bottom: var(--space-3); color: var(--text-secondary); }
+[data-v="a"] .eb.g, [data-v="c"] .eb { color: var(--ink-success); }
+.lead { color: var(--text-secondary); max-width: 34rem; margin-top: var(--space-4); }
+section + section { margin-top: var(--space-16); }
+.row { display: grid; gap: var(--space-6); margin-top: var(--space-8); }
+@media (min-width: 48rem) { .row { grid-template-columns: 1fr 1fr; } }
+.panel { padding: var(--space-6); border-radius: var(--radius-lg); }
+.panel p { color: var(--text-secondary); margin-top: var(--space-2); }
+.variant { position: fixed; top: 8px; right: 8px; z-index: 5; }
+</style>
+</head>
+<body class="amendment-app">
+<p class="variant role-metadata-sans" id="vlabel"></p>
+<div class="wrap">
+  <section>
+    <span class="eb role-label-caps">For legal and policy teams</span>
+    <h1 class="role-display-hero">Current, cited U.S. law and who lobbied on it.</h1>
+    <p class="lead role-body">The U.S. Code, the C.F.R. and every bill in Congress, each section traced to the bill that changed it.</p>
+  </section>
+  <section>
+    <span class="eb g role-label-caps">What ties it together</span>
+    <h2 class="role-display-section">One record, joined.</h2>
+    <div class="row">
+      <div class="panel material-regular">
+        <span class="eb role-label-caps">Public · kept joined</span>
+        <h3 class="role-ui-heading">Law, bills and roll calls</h3>
+        <p class="role-body">Every section traces to the bill that changed it and the vote that passed it.</p>
+      </div>
+      <div class="panel material-regular">
+        <span class="eb g role-label-caps">Written by the network</span>
+        <h3 class="role-ui-heading">What each district asked</h3>
+        <p class="role-body">Asks written by constituents, set beside how their member votes.</p>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+const q = new URLSearchParams(location.search);
+const v = (q.get('v') || 'b').toLowerCase();
+document.body.dataset.v = v;
+if (q.has('dark')) document.documentElement.classList.add('dark');
+document.getElementById('vlabel').textContent = { a: 'A · mixed, as on the boards', b: 'B · all secondary', c: 'C · all success' }[v];
+</script>
+</body>
+</html>

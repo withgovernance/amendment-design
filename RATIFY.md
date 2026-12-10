@@ -1048,13 +1048,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** render two versions: the single door folded into one column under the head, and the slot kept as is. Then rule.
 - **blocks:** the voyager home-page handoff (Close)
 
-### Mixed eyebrow inks on one marketing page
-- **kind:** spec silent
-- **found:** the hero eyebrow is in neutral ink and the section eyebrows are in `--ink-success`. `registers.marketing-is-outside-the-table` allows both inks but doesn’t say whether one page has to pick one.
-- **evidence:** same board, hero vs. “What ties it together” and Readers. Round 2 adds a third pairing inside one row: the network row’s panel eyebrows are secondary ink on the left (“Public · kept joined”) and `--ink-success` on the right (“Written by the network”).
-- **proposes:** decide whether one marketing page uses a single eyebrow ink.
-- **blocks:** nothing
-
 ### Home page, round 2: the network layer and the callout for individuals (`messaging.dataset.district-demand`, new `messaging.individuals`)
 - **kind:** spec silent → new copy on a decided surface
 - **found:** Jason’s second round, 2026-12-09, relayed by amendment-growth: cut “After November 3” (asks go to officeholders since 11-03; campaign framing returns for 2027–28 on campaign and election pages). Rebuild “Written by the network” so it carries the network point alone: district demand joined to the bill, the law, the lobbying, the official and the vote. Add a low-priority callout for the SEO-acquired individual, below the legal/AI offer, never competing with Connect the MCP, folding in the one free link.
@@ -1222,6 +1215,7 @@ they stop reading as actionable to the next session that opens this file.
 
 ## Recently ratified
 
+- v2026.12.10.4: every marketing eyebrow takes `--text-secondary` (`registers.marketing-is-outside-the-table`). Voyager turns off `EYEBROW_IN_SUCCESS_INK`.
 - v2026.12.10.3: momentum ink counts people; counts of events, groups or places take `--text-primary` (`registers.live.palette-rule`). Green section eyebrows on marketing were already licensed.
 - v2026.12.10.2: no green ink on a rate or a promise, even on marketing (`registers.marketing-is-outside-the-table`); earn lines take `--text-primary` semibold. The reach glyph takes its line’s ink and goes green only where reach has landed.
 - v2026.12.10.1: a candidate’s answer is not a green site; the on-the-record line has no leading dot (`registers.live.palette-rule`).

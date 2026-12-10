@@ -3,7 +3,7 @@
 # PROVENANCE — check this before citing anything below.
 #
 # canonical-repo: withgovernance/amendment-design
-# spec-version:   v2026.12.10.3
+# spec-version:   v2026.12.10.4
 # authored-in:    Claude Design project 151c8ef0-0bee-488c-a286-bb4aeda9470b
 #
 # This file has TWO homes, which is the condition that produced every drift in
@@ -3695,8 +3695,8 @@ registers:
     from the politician claim page as shipped and with neutral eyebrows and
     numerals, both schemes. MARKETING AND SALES SURFACES ARE NOT ROOMS: they
     persuade rather than keep a record, so no register below binds them —
-    not its motion and not its palette-rule. A sales page may set its
-    eyebrows, step numerals and selection rings in green ink. WHAT STILL
+    not its motion and not its palette-rule. A sales page may set its step
+    numerals and selection rings in green ink. WHAT STILL
     BINDS, because it is not a register rule: the fill rule
     (color.action.fill-rule — a filled green plate is a control, so an
     unpressable green disc behind a monogram is illegal on any surface), the
@@ -3707,12 +3707,19 @@ registers:
     on marketing motion.
     GREEN INK STILL MEANS "THIS HAPPENED" HERE (RATIFIED 2026-12-10, decided
     by Jason from the /organizations earn lines, both schemes, 390 and
-    1440). The licence covers green as an accent on structure: an eyebrow,
-    a step numeral, a selection ring. It does not cover green as a claim. A
+    1440). The licence covers green as an accent on structure: a step
+    numeral, a selection ring. It does not cover green as a claim. A
     rate, a promise or a projection reports nothing yet, so an earn line
     ("10% of every credit…") takes --text-primary at --sans-semibold, the
     same as the pay terms beside it. Contrast did not decide this, because
     both inks clear 4.5:1 on the band; meaning did.
+    EYEBROWS TAKE ONE INK, role-label-caps's own --text-secondary, on every
+    marketing page (RATIFIED 2026-12-10, decided by Jason from
+    preview/eyebrow-inks.html, both schemes, 390 and 1440). Rendered mixed,
+    a green eyebrow in one of two panels read as a claim that its panel was
+    the crowd's, and a green section eyebrow on the bare band is coloured
+    ink on the aurora (ink-needs-an-opaque-ground). One neutral ink removes
+    both failures and costs nothing an eyebrow needs to say.
   live:
     rooms: [reading-room, commons]
     material: material-thin

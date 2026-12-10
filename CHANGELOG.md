@@ -8,6 +8,16 @@ keeping. See `DESIGN.md` → **Governance**.
 
 ---
 
+## 2026-12-10 (v2026.12.10.4) — Eyebrows take one ink
+
+**Decided (Jason, 2026-12-10, from `preview/eyebrow-inks.html` mixed, all secondary and all green, both schemes, 390 and 1440):** every eyebrow on a marketing page takes `--text-secondary`, the ink `role-label-caps` defines. `registers.marketing-is-outside-the-table` drops eyebrows from its green licence; step numerals and selection rings keep it.
+
+**Why.** Two failures showed in the mixed render. In a two-panel row, a green eyebrow on one panel ("Written by the network") read as a report that that panel was the crowd's. A green section eyebrow on the bare band is coloured ink on the aurora, measured at 4.30:1 light on `/mcp`. "One ink per page, either" was rejected because a green page would need every eyebrow kept off the band. A single neutral ink can't make a claim and needs no ground check.
+
+**Supersedes** the 2026-10-17 licence for green eyebrows, and the closure of "Green ink on a marketing section divider" in v2026.12.10.3, which relied on that licence. **Conformance owed by voyager:** turn off `EYEBROW_IN_SUCCESS_INK` (`components/mcp/sales/McpSalesSections.tsx`) on `/mcp`, `/data` and `/organizations`. The home handoff boards' green eyebrows go neutral.
+
+---
+
 ## 2026-12-10 (v2026.12.10.3) — A crowd is people
 
 **Decided (Jason, 2026-12-10, from Paper "Org page" boards 09 and 13):** momentum ink counts people. A count of events, groups or places takes `--text-primary`, even beside a people count. `registers.live.palette-rule` says so.

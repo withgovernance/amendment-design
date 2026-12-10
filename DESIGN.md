@@ -3,7 +3,7 @@
 # PROVENANCE — check this before citing anything below.
 #
 # canonical-repo: withgovernance/amendment-design
-# spec-version:   v2026.12.10.1
+# spec-version:   v2026.12.10.2
 # authored-in:    Claude Design project 151c8ef0-0bee-488c-a286-bb4aeda9470b
 #
 # This file has TWO homes, which is the condition that produced every drift in
@@ -3705,6 +3705,14 @@ registers:
     carrying record state — a bill, a count, a receipt, a signature — takes
     that record's register for the record. motion.rules carries the bounds
     on marketing motion.
+    GREEN INK STILL MEANS "THIS HAPPENED" HERE (RATIFIED 2026-12-10, decided
+    by Jason from the /organizations earn lines, both schemes, 390 and
+    1440). The licence covers green as an accent on structure: an eyebrow,
+    a step numeral, a selection ring. It does not cover green as a claim. A
+    rate, a promise or a projection reports nothing yet, so an earn line
+    ("10% of every credit…") takes --text-primary at --sans-semibold, the
+    same as the pay terms beside it. Contrast did not decide this, because
+    both inks clear 4.5:1 on the band; meaning did.
   live:
     rooms: [reading-room, commons]
     material: material-thin
@@ -6125,8 +6133,12 @@ Weight register:
 
 **The reward unit's glyph is `BroadcastIcon`** (RATIFIED 2026-12-09,
 decided by Jason 2026-11-21): the signal going out, for “reach”
-(`MESSAGING.md` Words). It has no colour of its own; where it takes ink is
-still open in `RATIFY.md`.
+(`MESSAGING.md` Words). It has no colour of its own. In a balance, spend
+or rate line it takes the line's ink. On a report line, where reach has
+landed ("You earned 25 reach"), the glyph alone takes `--ink-success` and
+the words keep theirs. It is never green on a rate or a promise
+(`registers.marketing-is-outside-the-table`), and never gold or violet.
+RATIFIED 2026-12-10, decided by Jason with the earn-line ruling.
 
 Phosphor names use the `Icon` suffix (Phosphor v2.1+):
 `MagnifyingGlassIcon`, `EnvelopeIcon`, `CaretDownIcon`, `GearIcon`,

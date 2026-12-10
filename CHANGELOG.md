@@ -8,6 +8,16 @@ keeping. See `DESIGN.md` → **Governance**.
 
 ---
 
+## 2026-12-10 (v2026.12.10.2) — No green on a promise; the reach glyph's ink
+
+**Decided (Jason, 2026-12-10, from `preview/orgs-pay-earn.html` in both inks, both schemes, 390 and 1440):** an earn line is a rate on money nobody has earned yet, so it takes `--text-primary` semibold, not `--ink-success`. `registers.marketing-is-outside-the-table` now says its licence for green ink covers structural accents (eyebrows, step numerals, selection rings), not claims. The same ruling settles the reward glyph: `BroadcastIcon` takes its line's ink, and goes green alone only on a report line where reach has landed.
+
+**Why.** Green ink is a report: *this happened*. A rate reports nothing, and paying out in dollars still waits on counsel, so green on an earn line would assert an outcome that hasn't occurred. Contrast didn't decide it: on the full-bleed `material-thin` band green measured 4.98:1 light and 8.05:1 dark at 1440, and primary about 15:1. `/organizations` loses its one colour moment outside the CTA. That is the cost, and it was accepted.
+
+**Retires** green earn lines on `/organizations` and the org one-pager.
+
+---
+
 ## 2026-12-10 (v2026.12.10.1) — A candidate's answer is not a green site
 
 **Decided (Jason, 2026-12-10, from the Commons specimen's on-the-record line at 390 and 1440 in both schemes):** a candidate's answer counts no crowd, so the on-the-record ledger line takes no green. It is neutral ink with no leading mark. `registers.live.palette-rule` says so, and "candidate answered" is gone from the momentum lists in the colour section, the Commons surface and the brand prose.

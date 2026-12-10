@@ -689,14 +689,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** render the lede in serif and in `role-body` secondary, both schemes, and rule
 - **blocks:** nothing
 
-### Green ink on an earning line
-- **kind:** two readings
-- **found:** the “For organizations” one-pager (Paper “Flywheel”, page “One-pager”) sets its two earn lines in `--ink-success` semibold: “10% of every credit a campaign spends reaching a member you brought” and “30% of what supporters spend promoting the asks you publish.” `/organizations` copies them as the page's one colour moment. One reading: `registers.marketing-is-outside-the-table` lets marketing use green ink, and the fill rule only governs plates. The other: green ink is a report (*this happened*) scoped to where a crowd is counted (`color.action.fill-rule-which-green`, `registers.live.palette-rule`). An earn line is a rate on money nobody has earned yet, and paying it in dollars still awaits counsel, so the ink would report something that hasn't happened.
-- **evidence:** `preview/orgs-pay-earn.html`, `?v=a` (success ink) and `?v=b` (`--text-primary`), both schemes, 390 and 1440. Painted contrast on the full-bleed `material-thin` band, sampled beside the first earn line: A 4.98:1 light, 8.05:1 dark at 1440; 5.13:1 light, 8.54:1 dark at 390. B 14.81–15.24:1 light, 13.35–14.04:1 dark. Both clear 4.5:1, so contrast doesn't settle it.
-- **proposes:** rule whether green ink may mark a promised rate on a marketing surface. If not, earn lines take `--text-primary` semibold, the same weight as the pay terms, and the page has no colour moment outside the CTA.
-- **blocks:** the `/organizations` pay/earn band's earn ink; the one-pager follows whichever way it lands
-- **related:** the ground half of this is “Green ink on a glass card over the aurora”, since a full-bleed `material-thin` band is that case at page width.
-
 ### Is a full-bleed material band a container
 - **kind:** two readings
 - **found:** `/organizations` spec §4.5 sets the pay/earn column heads in `role-ui-heading`, which reads the full-bleed `material-thin` band as a container (hard rule 6). `/data` reads it as canvas: its bands carry serif `role-display-section` heads (`McpSalesSections.tsx`, `Section band`). By the second-card test, a sibling entry could join under “What you pay for”, so the heads are the page's outline. The design-reviewer's read: an edge-to-edge band with no frame is canvas.
@@ -1015,13 +1007,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** “A depicted third-party channel (SMS, email) takes that channel's shape in system tokens; the conversation voice rule does not bind it. Green-free still binds.”
 - **blocks:** nothing
 
-### The reach glyph's ink
-- **kind:** spec silent
-- **found:** the word “reach” and its glyph (`BroadcastIcon`) were ratified at v2026.12.09. Still open: where the glyph takes ink. Proposed: in a balance or spend line it takes the line's ink (`--text-secondary`); on a report line (reach that has landed: “You earned 25 reach,” “Your boost sent this ask to 47 people”) the glyph alone takes `--ink-success` and the words stay `--text-primary`, as the check does on the shipped boost report. Never green on a rate or a promise. The unit never takes gold or violet.
-- **evidence:** Paper “Promote”, page “Reach”; `reach-glyph.png` in `/private/tmp/claude-501/-Users-jason-git-amendment-design/caae982a-93f6-40a7-9921-41b3e23b1a86/scratchpad/` (1440 only, not a `preview/` specimen).
-- **depends on:** “Green ink on an earning line”. Earn rates and the unit's exchange value belong to the fundraiser agent.
-- **blocks:** any reward or earn-moment surface
-
 ### Homepage audience order: what is still open
 - **kind:** spec silent (`MESSAGING.md` Audiences, Headline)
 - **found:** the order, headline, lede and primary act were ratified at v2026.12.09 (Jason, 2026-11-23). Still open from the same proposal (Paper, Marketing Pages › “Data & Home — current” › “Home — 1440 · PROPOSAL data first (2026-11-23)”):
@@ -1253,6 +1238,7 @@ they stop reading as actionable to the next session that opens this file.
 
 ## Recently ratified
 
+- v2026.12.10.2: no green ink on a rate or a promise, even on marketing (`registers.marketing-is-outside-the-table`); earn lines take `--text-primary` semibold. The reach glyph takes its line’s ink and goes green only where reach has landed.
 - v2026.12.10.1: a candidate’s answer is not a green site; the on-the-record line has no leading dot (`registers.live.palette-rule`).
 - v2026.12.10: `--ink-success` on `material-regular` or thicker needs no plate in the aurora band (`color.green-ink-is-one-token`); light is the binding scheme. Entry points now state the exception.
 

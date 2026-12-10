@@ -206,6 +206,11 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** record it as a Known Divergence; voyager adds the utility
 - **blocks:** nothing
 - **more evidence (voyager `/data`, 2026-11-03):** the `lead` helper renders 18px at both widths, where `body-lead` steps to 1.25rem at sm.
+- **update (2026-12-10, voyager PR 1036 `home-connection-map`):** this is now two readings, not only spec ahead. Voyager's `lead` constant (`components/home/lead.ts`, used on the home page, `/pricing`, `/data` and `/organizations`) rendered `body-lead`'s extralight at 18px in secondary ink, and the session reports it reads thin in Archivo. Its uncommitted stopgap sets `lead` to weight 400, secondary, 18px; that is a divergence from `typography.body-lead` until ruled. One home page had three intro styles: 200/secondary/18px, 400/secondary/16px and 400/primary/16px. Questions to rule from renders (Archivo, both schemes, 390 and 1440, 200 vs 400 and 18 vs 20 at sm):
+  1. the weight: keep extralight, or move to `--sans-normal`. Dark can't differ: dark has no independent type metrics, only lighter-or-equal.
+  2. the sm step to 1.25rem: the spec names it, but the stylesheet's `.role-body-lead` is a fixed 1.125rem and the stylesheet has no width media queries. Rule this with “Display rungs at hero and section scale”.
+  3. a callout lead in `--text-primary` (“Here for your own district?”): a variant of the role, or `role-body` primary.
+  4. measure and `text-wrap: pretty`: in the role or left to the caller. See “No sans intro role or counted sans measure”.
 
 ### Columns inside a card: aligned rows, or independent stacks
 - **kind:** unowned default

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Type" name="Type — the lead paragraph's weight" subtitle="Ratified v2026.12.10.5: --sans-light (B). role-body-lead under a section heading, on the aurora, at --sans-extralight, --sans-light and --sans-normal · 18px, and 20px from sm (?step) · ?dark" viewport="1440x1100" -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amendment specimen — lead weight</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+/* RATIFY: “No role-body-lead utility in voyager” (2026-12-10 update, voyager PR 1036).
+   Every row is .role-body-lead; only the weight changes. ?step applies the spec's
+   1.25rem at sm, which the stylesheet's class doesn't yet. */
+html, body { margin: 0; }
+.wrap { box-sizing: border-box; max-width: var(--container-wide); margin: 0 auto; padding: var(--space-12) var(--space-4); position: relative; z-index: 1; display: grid; gap: var(--space-12); }
+@media (min-width: 64rem) { .wrap { padding: var(--space-16) var(--space-8); } }
+h2, p { margin: 0; }
+.tag { display: block; margin-bottom: var(--space-3); color: var(--text-secondary); }
+.role-body-lead { margin-top: var(--space-4); max-width: 34rem; text-wrap: pretty; }
+.w200 { font-weight: var(--sans-extralight); }
+.w300 { font-weight: var(--sans-light); }
+.w400 { font-weight: var(--sans-normal); }
+@media (min-width: 40rem) { .step .role-body-lead { font-size: 1.25rem; } }
+</style>
+</head>
+<body class="amendment-app">
+<div class="wrap" id="w">
+  <section><span class="tag role-caption">A · --sans-extralight (the spec today)</span>
+    <h2 class="role-display-section">Current, cited U.S. law and who lobbied on it.</h2>
+    <p class="role-body-lead w200">The U.S. Code, the C.F.R. and every bill in Congress. Each section traces to the bill that changed it, the roll calls that passed it and the companies that lobbied on it.</p></section>
+  <section><span class="tag role-caption">B · --sans-light</span>
+    <h2 class="role-display-section">Current, cited U.S. law and who lobbied on it.</h2>
+    <p class="role-body-lead w300">The U.S. Code, the C.F.R. and every bill in Congress. Each section traces to the bill that changed it, the roll calls that passed it and the companies that lobbied on it.</p></section>
+  <section><span class="tag role-caption">C · --sans-normal (voyager's stopgap)</span>
+    <h2 class="role-display-section">Current, cited U.S. law and who lobbied on it.</h2>
+    <p class="role-body-lead w400">The U.S. Code, the C.F.R. and every bill in Congress. Each section traces to the bill that changed it, the roll calls that passed it and the companies that lobbied on it.</p></section>
+</div>
+<script>
+const q = new URLSearchParams(location.search);
+if (q.has('dark')) document.documentElement.classList.add('dark');
+if (q.has('step')) document.getElementById('w').classList.add('step');
+</script>
+</body>
+</html>

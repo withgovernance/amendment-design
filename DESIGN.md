@@ -3,7 +3,7 @@
 # PROVENANCE — check this before citing anything below.
 #
 # canonical-repo: withgovernance/amendment-design
-# spec-version:   v2026.12.10.4
+# spec-version:   v2026.12.10.5
 # authored-in:    Claude Design project 151c8ef0-0bee-488c-a286-bb4aeda9470b
 #
 # This file has TWO homes, which is the condition that produced every drift in
@@ -1526,7 +1526,10 @@ typography:
     body-lead:
       family: sans
       size: 1.125rem        # 18px mobile → 1.25rem sm+
-      weight: 200           # extralight for marketing lead paragraphs
+      weight: 300           # --sans-light. RATIFIED 2026-12-10, decided by Jason from
+                            # preview/lead-weight.html: extralight went hairline in
+                            # secondary ink on the dark band at 390; normal read as
+                            # body set larger. Dark takes the same weight.
       lineHeight: 1.5
     body:
       family: sans

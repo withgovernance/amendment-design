@@ -207,7 +207,7 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **blocks:** nothing
 - **more evidence (voyager `/data`, 2026-11-03):** the `lead` helper renders 18px at both widths, where `body-lead` steps to 1.25rem at sm.
 - **update (2026-12-10, voyager PR 1036 `home-connection-map`):** this is now two readings, not only spec ahead. Voyager's `lead` constant (`components/home/lead.ts`, used on the home page, `/pricing`, `/data` and `/organizations`) rendered `body-lead`'s extralight at 18px in secondary ink, and the session reports it reads thin in Archivo. Its uncommitted stopgap sets `lead` to weight 400, secondary, 18px; that is a divergence from `typography.body-lead` until ruled. One home page had three intro styles: 200/secondary/18px, 400/secondary/16px and 400/primary/16px. Questions to rule from renders (Archivo, both schemes, 390 and 1440, 200 vs 400 and 18 vs 20 at sm):
-  1. the weight: keep extralight, or move to `--sans-normal`. Dark can't differ: dark has no independent type metrics, only lighter-or-equal.
+  1. ~~the weight~~ ruled v2026.12.10.5: `--sans-light`, both schemes.
   2. the sm step to 1.25rem: the spec names it, but the stylesheet's `.role-body-lead` is a fixed 1.125rem and the stylesheet has no width media queries. Rule this with “Display rungs at hero and section scale”.
   3. a callout lead in `--text-primary` (“Here for your own district?”): a variant of the role, or `role-body` primary.
   4. measure and `text-wrap: pretty`: in the role or left to the caller. See “No sans intro role or counted sans measure”.
@@ -1241,6 +1241,7 @@ they stop reading as actionable to the next session that opens this file.
 
 ## Recently ratified
 
+- v2026.12.10.5: `role-body-lead` takes `--sans-light` (`typography.body-lead`). Its sm step, a callout variant and its measure are still open.
 - v2026.12.10.4: every marketing eyebrow takes `--text-secondary` (`registers.marketing-is-outside-the-table`). Voyager turns off `EYEBROW_IN_SUCCESS_INK`.
 - v2026.12.10.3: momentum ink counts people; counts of events, groups or places take `--text-primary` (`registers.live.palette-rule`). Green section eyebrows on marketing were already licensed.
 - v2026.12.10.2: no green ink on a rate or a promise, even on marketing (`registers.marketing-is-outside-the-table`); earn lines take `--text-primary` semibold. The reach glyph takes its line’s ink and goes green only where reach has landed.

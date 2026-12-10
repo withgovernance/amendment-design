@@ -8,6 +8,16 @@ keeping. See `DESIGN.md` → **Governance**.
 
 ---
 
+## 2026-12-10 (v2026.12.10.5) — The lead paragraph takes `--sans-light`
+
+**Decided (Jason, 2026-12-10, from `preview/lead-weight.html` at extralight, light and normal, both schemes, 390 and 1440):** `typography.body-lead` takes `--sans-light`, and `.role-body-lead` follows. Dark takes the same weight.
+
+**Why.** Voyager PR 1036 found that the lead reads thin in Archivo, and that one home page had three intro styles because pages worked around it. Rendered, extralight in `--text-secondary` goes hairline on the dark band at 390. Normal differs from `role-body` only by size, so the lead stops reading as a lead. Light holds its strokes in both schemes and still reads as a lighter voice than body.
+
+**Retires** extralight for the lead paragraph. Still open on the queue entry: the 1.25rem step at sm (ruled with “Display rungs at hero and section scale”), a primary-ink callout lead, and whether the role carries its measure. **Conformance owed by voyager:** `lead` (`components/home/lead.ts`) becomes `role-body-lead` at `--sans-light`, replacing the 400 stopgap.
+
+---
+
 ## 2026-12-10 (v2026.12.10.4) — Eyebrows take one ink
 
 **Decided (Jason, 2026-12-10, from `preview/eyebrow-inks.html` mixed, all secondary and all green, both schemes, 390 and 1440):** every eyebrow on a marketing page takes `--text-secondary`, the ink `role-label-caps` defines. `registers.marketing-is-outside-the-table` drops eyebrows from its green licence; step numerals and selection rings keep it.

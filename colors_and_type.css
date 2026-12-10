@@ -549,10 +549,9 @@
   font-family: var(--font-sans);
   font-variation-settings: var(--sans-body);
   font-size: 1.125rem;
-  /* Was a raw 200 — below --sans-thin and off the scale entirely. Archivo at
-     extralight is finer than Readex was at the same number, so this sits at the
-     token and no lower. retired-ok: history */
-  font-weight: var(--sans-extralight);  line-height: 1.5;
+  /* typography.body-lead: --sans-light (2026-12-10). Extralight went hairline
+     in secondary ink on the dark band at 390. */
+  font-weight: var(--sans-light);  line-height: 1.5;
   color: var(--text-secondary);
 }
 .role-body {

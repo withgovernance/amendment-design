@@ -8,6 +8,16 @@ keeping. See `DESIGN.md` → **Governance**.
 
 ---
 
+## 2026-12-10 (v2026.12.10.1) — A candidate's answer is not a green site
+
+**Decided (Jason, 2026-12-10, from the Commons specimen's on-the-record line at 390 and 1440 in both schemes):** a candidate's answer counts no crowd, so the on-the-record ledger line takes no green. It is neutral ink with no leading mark. `registers.live.palette-rule` says so, and "candidate answered" is gone from the momentum lists in the colour section, the Commons surface and the brand prose.
+
+**Why.** The palette rule puts green where a crowd is counted, and an answer is one person's act. The dot also failed on the bare aurora: `--color-momentum` measured 2.32:1 in light against the 3:1 non-text floor. `--ink-success` (4.39:1) and `--text-secondary` (5.28:1) would both have passed, but the label and the date already mark the line, so the dot was decoration rather than information.
+
+**Retires** "candidate answered" as a momentum site and the leading dot on the on-the-record line. The Commons specimen drops the dot in this commit.
+
+---
+
 ## 2026-12-10 (v2026.12.10) — Green ink on card glass, with the light scheme binding
 
 **Decided (Jason, 2026-12-10, from probe renders at 390 and 1440 in both schemes):** `--ink-success` on `material-regular` or thicker needs no opaque plate, inside the aurora band or out. This keeps the carve-out `color.green-ink-is-one-token` made on 2026-10-17, and the entry points now state it.

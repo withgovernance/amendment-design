@@ -67,14 +67,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **update (2026-10-28, `/asks` rail):** a second unequal pad in one row. The `/asks` rail card pads 16px and the feed cards beside it 20px, and the rail sits outside any `@container/card`, so `--card-pad`'s step can't reach it. Say whether a rail card reads `--card-pad`, and whether cards sharing a row must share a pad. Evidence: voyager-6e renders, both schemes, 390/1024/1440: `/private/tmp/claude-501/-Users-jason-git-voyager/de21042d-e7e6-4509-a94f-cec8582cb783/scratchpad/railC/` and `…/review/` (design-reviewer's pass, with `measure.json`).
 - **update (2026-10-28, MCP sales page):** marketing feature cards. The two “Ways in” cards and the closing pilot card padded 32px and 56px; the review held them to `--card-pad` (the `--space-5` step at 1440, `--space-4` at 390), and that is what the boards now show. Say whether the marketing register gets a larger step for a feature card, or whether `--card-pad` binds there too. Evidence: Paper “MCP Sales” (`app.paper.design/file/01M61ZPHHVGQ26KXYFQ3FAFBJZ`), four boards: light and dark, 390 and 1440.
 
-### A green mark on the bare aurora (the "On the record" dot)
-- **kind:** unowned default
-- **found:** same review. The dot is `--color-momentum` as a non-text mark on the aurora: 2.49:1 in light against the 3:1 non-text floor, 5.9:1 dark. No token covers a green mark; `--ink-success` is for text. The Commons `palette-emphasis` lists candidate-answered as green, but a candidate's answer counts no crowd (`registers.live.palette-rule`).
-- **evidence:** contrast sampled from the 1440 renders, both schemes.
-- **proposes:** render the dot in `--ink-success`, in `--text-secondary`, and removed; settle whether candidate-answered is a green site.
-- **blocks:** nothing
-- **related measurement:** see the figures under “Green ink on a marketing section divider”.
-
 ### The avatar roll on dark glass
 - **kind:** spec silent
 - **found:** same review. On a dark `material-thin` card the overlapping avatar discs merge with the card and each other; the 20% black inset ring vanishes on dark glass. `plate-not-mark` was measured against the canvas, not glass. Also: indigo means "your trail", and these are other co-signers.
@@ -1231,6 +1223,7 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **evidence:** voyager #1036, hero; pair measured 198×48 each after a home-only fix
 - **proposes:** a `button-secondary` set beside a `button-cta` as a pair takes the cta's floor, and the pair shares a width; a lone secondary keeps 44. Move the home-only override into `Button` once ruled.
 - **blocks:** nothing (shipped as a home-only override)
+- **ruled:** Jason approved, 2026-12-10 (relayed by the voyager #1036 session). Write it at the next /ratify.
 
 ### A host-framed demo of a conversation on a marketing surface
 - **kind:** spec silent
@@ -1238,13 +1231,15 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **evidence:** voyager #1036, Readers story at 768/1024/1440, both schemes
 - **proposes:** a depiction of a conversation host takes the host’s published structural tokens inside one bounded window with a plain text label (no host logo or wordmark); Amendment’s status, action and chart colours stay ours. Host values live in one scoped block, each line naming its source token, and are exempt from the no-raw-hex rule.
 - **blocks:** nothing
+- **ruled:** Jason approved, 2026-12-10, as an exception wherever we illustrate a third-party UI: that party's published values, raw, in one scoped utility, each line citing its source (relayed by the voyager #1036 session; voyager's CLAUDE.md and `.claude/rules/components.md` already carry it). Write the spec side at the next /ratify.
 
 ### A choropleth on the district tilegram
 - **kind:** spec silent
 - **found:** the home close’s `DistrictTilegram` is binary (asks delivered / still gathering). Jason wants a per-district colour scale now that every seat has data; the spec has no sequential-scale rule.
 - **evidence:** voyager-8d per-district metrics, 2026-12-10 (119th Congress, 441 House offices)
-- **proposes:** a single-hue sequential scale of five steps from the primary ramp, by token, with a legend; never green (fill rule), never party red/blue; the metric is never a co-sign or member count.
-- **blocks:** the close map’s colour treatment
+- **proposes:** a single-hue sequential scale of five steps from the primary ramp, by token, with a legend; never green (fill rule), never party red/blue.
+- **ruled (in part):** Jason, 2026-12-10 (relayed by the voyager #1036 session): the binary delivered/gathering tilegram ships by the close, and per-district co-sign counts are allowed there, scoped to the close; asks are already the subject of that section. The scale itself is still open.
+- **blocks:** a count scale needs a Deepspace aggregate of public co-signs or co-signers per House district; none exists publicly yet
 
 ## Needs a person — cannot close from inside the toolchain
 
@@ -1258,6 +1253,7 @@ they stop reading as actionable to the next session that opens this file.
 
 ## Recently ratified
 
+- v2026.12.10.1: a candidate’s answer is not a green site; the on-the-record line has no leading dot (`registers.live.palette-rule`).
 - v2026.12.10: `--ink-success` on `material-regular` or thicker needs no plate in the aurora band (`color.green-ink-is-one-token`); light is the binding scheme. Entry points now state the exception.
 
 Moved out of this file on ratification; listed here for one cycle so the code side can see what landed.

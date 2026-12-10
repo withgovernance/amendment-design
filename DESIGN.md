@@ -3,7 +3,7 @@
 # PROVENANCE — check this before citing anything below.
 #
 # canonical-repo: withgovernance/amendment-design
-# spec-version:   v2026.12.10
+# spec-version:   v2026.12.10.1
 # authored-in:    Claude Design project 151c8ef0-0bee-488c-a286-bb4aeda9470b
 #
 # This file has TWO homes, which is the condition that produced every drift in
@@ -488,8 +488,8 @@ color:
       token change to fix a placement bug. Measure the ground before
       changing the ink.
   # -----------------------------------------------------------------------
-  # MOMENTUM — Emerald. The crowd's assent and accountability met: co-signs,
-  # endorsements, "candidate answered", counts climbing. Shares emerald with
+  # MOMENTUM — Emerald. The crowd's assent: co-signs, endorsements, counts
+  # climbing. Shares emerald with
   # semantic success ON PURPOSE — "a demand advancing" and "a bill enacted"
   # are the same meaning, learned once. Sanctioned as a BRAND accent ONLY on
   # the Commons surface; elsewhere emerald stays strictly semantic. Belongs
@@ -3719,6 +3719,11 @@ registers:
       the two rooms share a register. Green is a report here, never an
       affordance, per the fill rule — a co-signer count is a fact.
       A dialogue counts no crowd, so conversation views stay green-free.
+      NEITHER DOES A CANDIDATE'S ANSWER (RATIFIED 2026-12-10, decided by
+      Jason): the on-the-record line is neutral ink with no leading mark.
+      Its label and its date mark it. The green dot it carried measured
+      under the non-text floor in light on the bare aurora, and it put a
+      report colour on a fact no crowd produced.
   reading:
     rooms: [archive]
     material: material-regular
@@ -4583,13 +4588,13 @@ surfaces:
     palette-emphasis: >-
       TWO accents, not three. Midnight Indigo for your trail. Momentum green
       for everything else that matters here — your own intent AND the crowd's:
-      co-signs, endorsements, candidate-answered, counts climbing. They are one
+      co-signs, endorsements, counts climbing. They are one
       colour on purpose; signing IS joining. Fill carries the difference: a
       filled green plate means DO THIS, an unfilled green mark means THIS
       HAPPENED.
     skeuomorphic-accents:
       - "signature roll — co-signers accumulate as a roll of names/avatars (the petition-sheet artifact)"
-      - "on-the-record entry — a candidate response as a dated ledger line (position · bill · date)"
+      - "on-the-record entry — a candidate response as a dated ledger line (position · bill · date), in neutral ink with no leading mark (registers.live.palette-rule)"
       - "tally — live count in IBM Plex Mono tabular-nums; the one number meant to be watched, not read"
       - "district threshold meter — an accruing slate bar that turns emerald when a district reaches its threshold (color.action.climbing-is-slate-threshold-is-green)"
     motion-discipline: >-
@@ -5997,7 +6002,7 @@ page into something that looks pressable.
   ring, the page-load progress bar, the icon-button hover. It never
   carries brand meaning — it only confirms attention.
 - **Emerald** (`emerald-500/700`, `emerald-400` dark) is *the crowd* —
-  co-signs, endorsements, "candidate answered", and counts climbing. It
+  co-signs, endorsements and counts climbing. It
   is the Momentum Accent, and it is a **brand** color only on the Commons
   surface (asks, co-sign rolls, accountability). Everywhere else emerald
   stays strictly semantic (success). This is deliberate: "a demand
@@ -6662,7 +6667,7 @@ impulse, made plural and made public.
   *your trail* (where you've navigated, what you've selected). **Momentum
   green is your act and the crowd's alike** — putting your name to a
   demand and the count moving by one are the same event: the co-sign
-  plate, co-signs, endorsements, "candidate answered", and counts
+  plate, co-signs, endorsements and counts
   climbing. Green appears where a crowd is counted
   (`registers.live.palette-rule`), and per the fill rule it is a plate
   only on the act itself; everywhere else it is ink.

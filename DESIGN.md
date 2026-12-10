@@ -3,7 +3,7 @@
 # PROVENANCE — check this before citing anything below.
 #
 # canonical-repo: withgovernance/amendment-design
-# spec-version:   v2026.12.10.9
+# spec-version:   v2026.12.10.10
 # authored-in:    Claude Design project 151c8ef0-0bee-488c-a286-bb4aeda9470b
 #
 # This file has TWO homes, which is the condition that produced every drift in
@@ -6172,6 +6172,13 @@ landed ("You earned 25 reach"), the glyph alone takes `--ink-success` and
 the words keep theirs. It is never green on a rate or a promise
 (`registers.marketing-is-outside-the-table`), and never gold or violet.
 RATIFIED 2026-12-10, decided by Jason with the earn-line ruling.
+
+**A glyph takes its line's ink** (RATIFIED 2026-12-10, decided by Jason
+from a rank badge with its trend glyph green and in the badge's ink, both
+schemes). A rank or recency badge ("Most co-signed", "Active this week")
+reports a position, not a counted crowd, so its `TrendUpIcon` is
+`--text-secondary` with its words. A glyph is green only where its line
+reports a crowd or a landing, as above; a card's green stays on its count.
 
 Phosphor names use the `Icon` suffix (Phosphor v2.1+):
 `MagnifyingGlassIcon`, `EnvelopeIcon`, `CaretDownIcon`, `GearIcon`,

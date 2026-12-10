@@ -8,6 +8,16 @@ keeping. See `DESIGN.md` → **Governance**.
 
 ---
 
+## 2026-12-10 (v2026.12.10.10) — A glyph takes its line's ink
+
+**Decided (Jason, 2026-12-10, from an ask card's rank badge with the trend glyph in `--ink-success` and in the badge's `--text-secondary`, both schemes, 390):** the trend glyph on a rank or recency badge takes its line's ink. Generalised in the icon section: a glyph is green only where its line reports a crowd or a landing.
+
+**Why.** The design reviewer found a green `ph-trend-up` beside neutral badge text on ask cards, and nothing covered it. A green glyph gave the card two greens, one beside words that count nobody, which weakens the count's green and puts green on a rank rather than a crowd (`registers.live.palette-rule`, “a crowd is people”). The `BroadcastIcon` ruling already gave a glyph its line's ink; this states it for every glyph.
+
+**Retires** the green trend glyph on badges.
+
+---
+
 ## 2026-12-10 (v2026.12.10.9) — A row of one dot per co-signer is a meter
 
 **Decided (Jason, 2026-12-10, from the row in `--color-momentum-soft` and in `--ink-success`, both schemes, 390):** a unit row is a meter under `color.climbing-is-slate-threshold-is-green`. Its dots take `--color-momentum-soft` and are exempt from the 3:1 non-text floor, provided the count is printed beside the row as text.

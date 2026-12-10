@@ -514,7 +514,7 @@ $('billScroll').innerHTML = DATA.recentBills.map(b => '<a class="billcard materi
 $('asks').innerHTML = DATA.asks.map(a => '<article class="askcard material-regular"><div class="ac-in"><div class="ac-eyebrow"><span class="role-designation">' + a.level + '</span></div>' +
   '<h3 class="role-ui-heading"><a href="#">' + a.title + '</a></h3><p class="role-body desc">' + a.desc + '</p></div>' +
   '<div class="ac-foot"><div class="mom"><div class="stat"><span class="role-stat-card ink-n">' + f(a.count) + '</span><span class="role-metadata-sans sec">co-signs</span></div>' +
-  '<span class="badge role-metadata-sans sec"><i class="ph ph-trend-up ink-n" aria-hidden="true"></i>' + a.badge + '</span></div>' +
+  '<span class="badge role-metadata-sans sec"><i class="ph ph-trend-up" aria-hidden="true"></i>' + a.badge + '</span></div>' +
   '<span class="role-metadata-sans sec">Last signed ' + a.lastSigned + '</span>' +
   (a.title === mAsk[0] ? '<button class="btn2 material-regular">Co-sign</button>' : '<button class="role-action">Co-sign</button>') + '</div></article>').join('');
 

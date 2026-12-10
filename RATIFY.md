@@ -1188,13 +1188,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **ruled (in part):** Jason, 2026-12-10 (relayed by the voyager #1036 session): the binary delivered/gathering tilegram ships by the close, and per-district co-sign counts are allowed there, scoped to the close; asks are already the subject of that section. The scale itself is still open.
 - **blocks:** a count scale needs a Deepspace aggregate of public co-signs or co-signers per House district; none exists publicly yet
 
-### A green trend glyph beside a neutral phrase
-- **kind:** spec silent
-- **found:** design-reviewer, 2026-12-10. Ask cards in `preview/home-record.html` put a green `ph-trend-up` beside “Most co-signed” and “Active this week” in `--text-secondary`. The `BroadcastIcon` ruling makes a glyph green only on a report line; nothing covers a trend glyph. A rank or recency badge counts no crowd by itself.
-- **evidence:** not rendered: Phosphor loads from unpkg, which the headless renders blocked.
-- **proposes:** rule whether a trend glyph takes its line's ink. The proposal is that it does, because the badge reports a rank, not a counted crowd.
-- **blocks:** nothing
-
 ## Needs a person — cannot close from inside the toolchain
 
 Not a ratification queue. These do not resolve by deciding; they resolve by
@@ -1207,6 +1200,7 @@ they stop reading as actionable to the next session that opens this file.
 
 ## Recently ratified
 
+- v2026.12.10.10: a glyph takes its line's ink; a rank badge's trend glyph is `--text-secondary`.
 - v2026.12.10.9: a row of one dot per co-signer is a meter: `--color-momentum-soft`, exempt from 3:1, with the count printed beside it.
 - v2026.12.10.8: the `--ink-success` glass carve-out extends to `material-thin` or thicker (light binds at 4.74:1).
 - v2026.12.10.7: `messaging.boilerplate.short`, the footer cut, leads with the record and carries no ballot line (MESSAGING.md Boilerplate).

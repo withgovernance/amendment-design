@@ -215,13 +215,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **blocks:** nothing
 - **more evidence (voyager `/data`, 2026-11-03):** the `lead` helper renders 18px at both widths, where `body-lead` steps to 1.25rem at sm.
 
-### Green ink on a glass card over the aurora
-- **kind:** unowned default
-- **found:** `preview/home-record.html`, hero record card: "28 neighbors in WA-3 co-signed" in `--ink-success` on `material-regular`, which sits inside the aurora band. "Text may sit on the aurora; coloured ink may not." It doesn't say whether a translucent card counts as the opaque ground.
-- **evidence:** rendered at 390 and 1440 in both schemes. The card's fill is translucent, so the ink's ground varies with the band behind it.
-- **proposes:** either state that `material-regular` counts as an opaque ground for coloured ink, or have the card take an opaque ground when it sits in the band
-- **blocks:** the home record hero
-
 ### Columns inside a card: aligned rows, or independent stacks
 - **kind:** unowned default
 - **found:** the same card puts two candidates side by side at ≥34rem of container width. A missing statement is shorter than a quote, so the two "No answer yet" slots land at different heights.
@@ -254,6 +247,7 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **update (2026-10-29, `/pricing`):** a fifth call site. The h1 takes bare `role-display-hero` and renders at 30px at 1440, because voyager’s role is a fixed 1.875rem; the stylesheet’s role is `clamp(2rem, 4.5vw, 3.75rem)`. Other voyager call sites hand-step it (`sm:text-5xl lg:text-6xl`, `max-lg:text-4xl lg:text-7xl`). Evidence: computed style on voyager `/pricing` at 1440, branch mcp-sales-page.
 - **merged (2026-12-09):** “Section heading rung on a district page” (the district page’s canvas section heading below the hero; voyager `/data` renders the section h2 at 24/36 against the board’s 28/40) and “A page-leading h1 on the section rung” (an h1 with nothing above it set in `role-display-section`: does the lead rung follow the h1 or the content). Rule all call sites once.
 
+- **update (2026-12-09, voyager #1036 home page):** a sixth call site. The home page's serif section heads (“The record only a network can build.”, the legal-and-AI head, “Ask together. Amend the law.”) need a size at 390 and at 1440 on the marketing register. The boards set them at 32px and 48px; `role-display-section` is 1.5rem. Flagged by the PR's design review.
 ### Designation for a covered race that isn’t a House seat
 - **kind:** spec silent
 - **found:** statehouse and statewide races have no “WA-3”-style code. Voyager falls back to `race.title`.
@@ -269,6 +263,7 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **blocks:** the post-address district page and the home push
 - **update (2026-10-28, `/asks` rail):** the `/asks` index now has the same feed-plus-rail shell (voyager `asks-delivery-rail`, Jason's layout C: full-width header, then the feed and a 22rem rail starting together). Its width comes from `--breakpoint-lg` and below lg from `--breakpoint-md`, so breakpoints are doing a container token's job. A second call site for the same named container. Evidence: voyager-6e renders, both schemes, 390/1024/1440: `/private/tmp/claude-501/-Users-jason-git-voyager/de21042d-e7e6-4509-a94f-cec8582cb783/scratchpad/railC/` and `…/review/` (design-reviewer's pass, with `measure.json`).
 
+- **update (2026-12-09, voyager #1036 home page):** the marketing home page's columns (the hero copy beside its lede, the 1152px content column, the 1440 Readers split) have no container token either. The PR's design review flagged them. Rule marketing widths along with the Live ones.
 ### Which register the delivery ledger belongs to
 - **kind:** two readings
 - **found:** `/asks/delivered` renders on `--canvas-live` with the aurora. It is a dated record of packets already sent, which reads as Archive (the Reading register).
@@ -1039,7 +1034,7 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **kind:** spec silent (`MESSAGING.md` Audiences, Headline)
 - **found:** the order, headline, lede and primary act were ratified at v2026.12.09 (Jason, 2026-11-23). Still open from the same proposal (Paper, Marketing Pages › “Data & Home — current” › “Home — 1440 · PROPOSAL data first (2026-11-23)”):
   1. `messaging.tagline` and `<title>` following the hero. Candidate: “Cite the law. See who lobbied on it.”
-  2. `messaging.dataset.district-demand` (“What each district asked, beside how its member votes.”) and `messaging.from-january` (“Each member’s vote lands beside what their district asked.”). With no org pitch on the home until the org page relaunches, both wait on that page.
+  2. `messaging.dataset.district-demand` (“What each district asked, beside how its member votes.”) With no org pitch on the home until the org page relaunches, it waits on that page. (Jason cut `messaging.from-january` on 2026-12-09.)
   3. Positioning keeps one category, “a nonpartisan, permissioned civic network”. The board's eyebrow names the buyer instead. Does the category line leave the homepage, or is the category itself revisited?
   4. Does the constituent co-sign row stay in the hero or move below the fold?
   5. The hero ask row ends “From Resistbot.” Is creator attribution allowed under “Resistbot stays background, never a co-brand”?
@@ -1099,13 +1094,13 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** decide whether one marketing page uses a single eyebrow ink.
 - **blocks:** nothing
 
-### Home page, round 2: the network layer and the callout for individuals (`messaging.dataset.district-demand`, `messaging.from-january`, new `messaging.individuals`)
+### Home page, round 2: the network layer and the callout for individuals (`messaging.dataset.district-demand`, new `messaging.individuals`)
 - **kind:** spec silent → new copy on a decided surface
 - **found:** Jason’s second round, 2026-12-09, relayed by amendment-growth: cut “After November 3” (asks go to officeholders since 11-03; campaign framing returns for 2027–28 on campaign and election pages). Rebuild “Written by the network” so it carries the network point alone: district demand joined to the bill, the law, the lobbying, the official and the vote. Add a low-priority callout for the SEO-acquired individual, below the legal/AI offer, never competing with Connect the MCP, folding in the one free link.
 - **evidence:** Paper Marketing Pages `01M61ZPHHVGQ26KXYFQ3FAFBJZ/Pb4`, “Home — 1440 · no org pitch (2026-12-09)” › Three layers › Panel — the network, and › Close › For individuals (also on 1440 dark, 390, 390 dark).
 - **proposes (MESSAGING.md):** reuse the keys the audience-order entry above already proposed rather than add parallel ones:
   1. `messaging.dataset.district-demand`, panel title: “The ask, next to the vote.” The section lede names the layer: “The third is what people want: asks and co-signs, counted by district and set beside how their officials vote.”
-  2. `messaging.from-january`: “From January 3, every roll call lands next to what the district asked.” The timeline it was written to replace is now cut.
+  2. ~~`messaging.from-january`~~: cut by Jason, 2026-12-09, as copy that says nothing. No key is proposed; voyager removed `fromJanuary` from `lib/messaging.ts`.
   3. New `messaging.individuals` (constituents’ one line, Headline item 116): “Here for your own district? See what your neighbors are asking, co-sign what you agree with, and hear when the bill or official you follow moves.” Link: “Follow a bill or an official, free.” It is the page’s only free path: the hero’s “Or follow one bill, free” and the Readers “Free for everyone” line are gone, so the hero carries only Connect the MCP and Search bills.
 - **open:**
   1. The 2026-11-10 ruling bars co-sign maps and totals as homepage proof. The board drops the hex map and the 48,353 total, but shows one district’s count (56px, `--ink-success`) as the subject of the join. Does a single district count beside a vote sit inside that ruling?
@@ -1121,6 +1116,136 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** decide whether the home close keeps `messaging.tagline` or takes a close that the page now earns (the audience-order entry’s candidate, “Cite the law. See who lobbied on it.”, is one option). The tagline stays elsewhere either way.
 - **blocks:** nothing (the boards ship with the current tagline)
 
+### Home page, round 3: a connection map replaces the record card as the hero image (`messaging.hero-map.*`, new)
+- **kind:** spec silent → new component and copy on a decided surface
+- **found:** Jason, 2026-12-09, relayed by amendment-growth: a table can’t be the hero image, because the product’s value is the connections. Show one real bill as a small map of what it touches (law, money, people, demand), with one traceable path, and fold “The ask, next to the vote” into the hero so the page makes its point once.
+- **evidence:** Paper Marketing Pages `01M61ZPHHVGQ26KXYFQ3FAFBJZ/Pb4`, board “Hero map options — round 3 (2026-12-09)”: Option A — Bill at the center, Option B — Path through the record (recommended; 390 at “Option B — Path through the record · 390”), Option C — Columns, one kind of record each, Option D — The record as one sentence. Notes at “Hero map options — notes (2026-12-09)”.
+- **proposes (MESSAGING.md, for whichever option Jason picks):**
+  1. `messaging.hero-map.stops`, the labels for B’s six stops: “What the district asked”, “Their representative”, “How they voted”, “On the bill”, “Law it changed”, “Who lobbied on it”.
+  2. The hero map’s foot line holds only “Open H.R. 6644 →” (the bill’s page). Jason cut `messaging.from-january` on 2026-12-09.
+  3. Retire the round-2 panel title `messaging.dataset.district-demand` (“The ask, next to the vote.”) from the home page if the map ships. The Three layers section loses its network panel.
+- **open:**
+  1. Which option. The recommendation is B: one pass left to right; at 390 the same six stops become a vertical chain; and a flex layout with fixed slots can be filled for any bill.
+  2. How the traced path is drawn (unowned default). The boards draw it as a 2px rule in `--text-primary` with a matching ring on its stops, and every other link at 12% black. No token names a highlighted link. Does the path need a token, and does it ever take a hue? The green fill rule keeps green off it.
+  3. The demand stop is a placeholder. No bill yet has both a live ask and a House roll call (amendment-growth checked prod on 2026-12-09). Publishing one is organizer’s job. The map can’t ship until a real pair exists, or it ships without the demand stop.
+  4. Round 2’s open items 1 (one district count under the 11-10 ruling) and 4 (whether a constituent’s quoted ask is quoted human voice) now apply to the hero, not the panel.
+  5. The connector’s `show_bill` dossier view is an accordion list of relation counts, not a graph, so the hero can’t be a web version of it. Should the card gain this map, so both surfaces show the same component?
+- **blocks:** the voyager home-page handoff (Hero, Three layers)
+
+### Line illustration on marketing surfaces: is it in the system?
+- **kind:** spec silent → a new visual register
+- **found:** Jason, 2026-12-09, on round 3: Option A (bill at the center) is closest, but he asked for “something other than boxes with text inside” and pointed to isometric wireframe figures and a perspective-plane diagram. The spec's only illustration rules are Phosphor `weight="light"` for empty states, the illustrated avatar, and the identity-vs-mood rule for flags. It says nothing about a drawn diagram on a marketing page.
+- **evidence:** Paper Marketing Pages `01M61ZPHHVGQ26KXYFQ3FAFBJZ/Pb4`, “Option A3 — The record on a plane” (and “Option A2 — Isometric figures” from the second designer session). Objects stand in for each kind of record: a stack of layers for the U.S. Code, a fan of sheets for lobbying reports, a hemicycle of 390 dots for the roll call, rings with co-sign dots for a district. The traced path is a 2px ink stroke, other links are 1px at about 14% black, and every label sits outside its shape.
+- **open:**
+  1. Does marketing get a line-illustration register? If so, set its stroke weights (1px, 1.5px, 2px), inks (`--text-primary`, the hairline step, the grid step) and fill (an opaque near-white so a nearer shape hides the one behind it).
+  2. Is the hemicycle a diagram of the vote or a picture of seats? The dots are schematic (yeas on the left, nays on the right), not the chamber's seat map. Does the drawing need to say so, or should it be a plain 358/32 bar? On “Option A2 v3 — The sequence” it is now abstracted further, at Jason's request on 2026-12-09: an isometric chamber of four tiers, three tiers of chairs facing the dais, one chair per about ten members (35 yea, 3 nay), yea chairs in green as a counted crowd, nays hollow, the member ringed. Open: does a seat standing for several members need a key, or does the label's exact tally cover it? **Jason chose the dot hemicycle from “Option A2 v2” (2026-12-09)** over the chair chamber; the handoff boards draw it, so the open question is the first one: does a schematic yea/nay split need a key, or does the label's exact tally cover it?
+  3. Green on co-sign dots: Jason, 2026-12-09. Dots scattered on top of houses don't work, but green as people does: the district becomes denser housing (row houses, small apartment buildings), and a co-signer is a window filled with green. That keeps the green-fill rule's sense (a counted crowd, not a control); the share of lit windows is illustrative and the label carries the count. Study: “Figure studies”, row “District v2”.
+  3a. Motion — **Jason's ruling, 2026-12-09:** “the marketing page is not UI and the design system needs to stop complaining about marketing animation on the home page.” Proposed spec edit: scope the three-motion-surfaces rule (and DESIGN-HARD-RULES “Motion lives on exactly three surfaces”) to product UI, and state that marketing pages (the home page first) may animate illustration — windows filling in, a path drawing itself — outside that rule. Open for /ratify: what still binds marketing motion, if anything (reduced-motion fallback, no transform on controls, the CTA untouched). Voyager #1036 also asks: (a) does the one-time draw start when the map scrolls into view, or on load? The map sits partly below the fold at 390. (b) The animated figure carries record state (the vote, the enactment), which `motion.rules` doesn't cover. Rule whether animation of a depiction is allowed to reveal a record fact, or whether every label has to be present from the first frame. Voyager ships every label from the first frame, with only the drawing animating.
+  4. How the drawing is built in code: generated SVG from record data, or a fixed asset with live labels? DESIGN.md's procedural-only rule for the guilloche band (never scale a fixed drawing) may be the precedent.
+  5. The figure set, if the register is adopted. One object per kind of record: homes on a tile (district), fanned text versions (bill), a shelf of title volumes (U.S. Code), a loose-leaf binder with a tab (C.F.R.), a drawer of LD-2 reports (lobbying), a hemicycle (roll call). Rendered on “Figure studies — one object per kind of record” and in place on “Option A2 v2 — Isometric figures” at 1440 and 390.
+  6. A seventh stop, statute → regulation: the A2 v2 path is district → member → bill → 12 U.S.C. § 1701x, then forks to 24 C.F.R. part 214 (the Housing Counseling Program; § 214.1 cites § 1701x as its authority; one of 8 parts IMPLEMENTED_BY the section) and to Home Depot. The fork is deliberate: the company is linked to the bill and the section, not the regulation. If adopted, `messaging.hero-map.stops` gains “Rule that carries it out”.
+- **blocks:** the voyager home-page handoff (Hero)
+
+### Home page handoff boards: what the voyager build takes from them
+- **kind:** spec silent → a decided surface awaiting its rulings
+- **found:** Jason, 2026-12-09: “the congress version in Option A2 v2 — Isometric figures is good enough, let's go ahead and move on to the complete homepage build on wide and mobile to get ready to hand off to voyager.” The four handoff boards assemble the A2 v3 sequence (district → vote → bill → law → U.S. Code → C.F.R., with the lobbying drawer) as the hero image, with the A2 v2 dot hemicycle.
+- **evidence:** Paper Marketing Pages `01M61ZPHHVGQ26KXYFQ3FAFBJZ/Pb4`, “Home — 1440 · handoff (light)”, “Home — 1440 · handoff (dark)”, “Home — 390 · handoff (light)”, “Home — 390 · handoff (dark)”. Page order: nav, hero (copy, both acts, the map, its caption and the “Open H.R. 6644 →” foot line), What ties it together (the bill-to-law-and-money panel), Moving now (bill cards), For legal and AI teams, Ask together (individuals), as-of footer. At 390 the map turns into a vertical sequence with its labels to the right of each figure.
+- **decided on the boards (to confirm in /ratify):**
+  1. The hero map replaces the answer card as the hero image (round 3 above).
+  2. The network panel is gone, so the Three layers intro still names a third layer it no longer shows (“The third is what people want: asks and co-signs, counted by district…”). That line needs a copy decision: keep it as the bridge to the hero's district stop, or cut it.
+  3. The legal-and-AI pitch appears once, in For legal and AI teams; the duplicate door in the closing section is removed at both widths.
+  4. Motion per 3a above: the path draws itself in sequence order and the district's windows fill. Static at `prefers-reduced-motion`.
+- **open:**
+  1. The dark map takes white strokes and fills on the dark ground; the line-illustration register (above) has to name dark inks too.
+  2. The lobbying label says “Home Depot, 5 reports · through Q2 2026”, while the newest Rocket Companies report on record is Q3 2026. Re-read the drawer's window from the live record before the copy is frozen. The counts are placeholders, but the date window is a claim.
+  3. The demand stop is still a placeholder (round 3, open 3).
+- **blocks:** the voyager home-page handoff, until the round-3 and line-illustration entries are ratified
+- **conformance still open on the boards (design-reviewer, 2026-12-09):** a type pass mapping the off-scale literals (15, 13 and 17px stage lines, captions, panel lists, the Moving now count line) to `role-body`, `role-metadata-sans` and `role-caption`; ledes onto `role-lede` with its measure and `--serif-text`; display heads onto `--serif-display`; button labels onto `button-default.label`; the 390 law-and-money panel onto `radii.md` and `materials.one-ring`. The bill-to-law-and-money graph is one fixed SVG shared by both schemes. Its edges measure about 1.5:1 in both, under the non-text floor, so it needs a token-drawn rebuild (evidence for “Strokes in explanatory diagrams”). At 390 For legal and AI teams drops the Claude demo that 1440 shows: is that intended?
+
+### Where the aurora ends on a long marketing page
+- **kind:** two readings
+- **found:** the home handoff boards draw the aurora two ways. At 1440 it is the Hero frame's ground and stops at a hard horizontal edge where the hero ends. At 390 it is the page's ground and runs under every section, so the section eyebrows sit on the band. `.amendment-app::before` paints it as a fixed layer inset to the viewport, which matches neither.
+- **evidence:** Paper `01M61ZPHHVGQ26KXYFQ3FAFBJZ/Pb4`, the four “Home — … · handoff” boards: the 1440 hero/Three layers seam, and the 390 page ground (design-reviewer, 2026-12-09). The 390 eyebrows now take `--text-secondary` because of this.
+- **proposes:** render (a) the fixed viewport layer, (b) hero-only with the band fading out before the hero's edge, (c) page-long, at 1440 and 390 in both schemes. Measure `--text-secondary` and every coloured ink against its ground in each, then rule.
+- **blocks:** the voyager home-page handoff (the hero ground, and which section inks are legal)
+
+### Dark material on an aurora-free ground
+- **kind:** unowned default
+- **found:** below the hero, the dark boards paint bill cards, the graph panel, the Claude panel and the secondary plates in an opaque literal (#111726) with white rings at 10–20%. Over bare `--canvas-live`, dark `material-regular` lands on the ground's own colour, so a card would separate by its ring alone. The ring against the ground is about 1.27:1 by arithmetic.
+- **evidence:** the same dark boards, Moving now › Cards and Readers › Panel
+- **proposes:** render a dark bill card off the band as `material-regular`, as `material-thick` and as the boards' literal. Rule which tier a card takes off the band, or rule that the band continues under content (see the entry above).
+- **blocks:** the dark Moving now and Readers sections
+
+### The home hero's secondary act: Search bills or Data & API pricing
+- **kind:** two readings (copy)
+- **found:** MESSAGING.md makes Data & API pricing the homepage's secondary act. The handoff hero pairs Connect the MCP with “Search bills”, and Data & API pricing appears only in For legal and AI teams.
+- **evidence:** all four handoff boards, Hero and Readers › Act
+- **proposes:** rule which act is the hero secondary, then update `messaging.*` or the boards to match
+- **blocks:** the voyager hero acts
+
+### A statute citation breaking between § and its number
+- **kind:** spec silent
+- **found:** at 390 the Three layers panel breaks “42 U.S.C. §” from “12748”. Nothing protects a citation from breaking. The district code's U+2011 treatment lives only in RATIFY, not in DESIGN.md.
+- **evidence:** “Home — 390 · handoff (light/dark)”, Three layers › Panel — law and money
+- **proposes:** a no-break space after “§” and inside “U.S.C.” and “C.F.R.” citations, written beside a DESIGN.md rule for the district code's U+2011
+- **blocks:** nothing
+
+### A photo inside the hero map's line illustration
+- **kind:** spec silent
+- **found:** Jason, 2026-12-09: link every stop in the hero map to its Amendment page in place of the “Open H.R. 6644 →” foot line, and add the official's headshot at the Voted stop. The map is a monochrome line illustration. The spec's photography and avatar rules (`avatar` is the user's initials disc; the civic-entity avatar is vector, “no photographic rendering”) say nothing about an official's photo set beside drawn figures.
+- **evidence:** resistbot/voyager#1036, `components/home/record/hero-map/`. The headshot reuses PoliticianResultRow's source, with an initials fallback.
+- **proposes:** rule from the render, at 390 and 1440 in both schemes: whether a real photo may sit beside a line figure in a hero illustration, at what size, and whether it is ever treated (tint, duotone) or always shown as-is. Also confirm that a whole stop (figure plus label stack) as one link, with only the title underlined, is the link pattern for illustrated diagrams.
+- **blocks:** nothing; #1036 ships it for review
+
+### Where a measured text block sits in a wide container
+- **kind:** spec silent
+- **found:** Jason, 2026-12-09, on the home page: “I believe in limiting line length but there has to be balance … otherwise you end up with these weird gaps everywhere” (compare Stripe’s and Linear’s pages). `spacing.measure` limits the line and puts the measure on the element that holds the text, but says nothing about where that element sits in a `container.wide` shell. Left-aligned by default, a `measure.lede` or `measure.body` block leaves the other two thirds of an 80rem row empty. On the home page that happens in the hero (lede column bottom-aligned against a shorter headline, so the eyebrow floats), in “What ties it together” (left intro over a graph that fills about 60% of the row), and in the close.
+- **evidence:** Paper Marketing Pages `01M61ZPHHVGQ26KXYFQ3FAFBJZ/Pb4`, “Home — 1440 · handoff (light)” against “Study — 1440 · centred (light)”. Voyager #1036 at 640, 768, 900 and 1024: from `sm` to `lg` the left-aligned hero, close and phone-shape map leave 300–450px empty on the right; at 1024 the two-column hero strands the eyebrow; `py-28` sections add to about 224px gaps. Jason agreed to centring from `sm`, 2026-12-09.
+- **proposes:** a placement rule beside the measure: on a marketing surface at `sm` and up, a measured block never sits alone at the left of a wide row. It either centres on the container’s axis (hero, section intros, the close), or pairs with a sibling that fills the other column (heading left and prose right on one top line, or text beside a figure). Below `sm`, everything is one left-aligned column; centred multi-line prose on a phone is harder to read. A hero, intro or close stays one centred column at every width from `sm`, never splitting into a two-column row at `lg`, where the narrowest split wraps the headline to three lines and strands the eyebrow. Display sizes and section padding step in at `md` and `lg` rather than jumping once, and adjacent sections’ padding does not add. Centred headings take `text-wrap: balance` and centred ledes `text-wrap: pretty`, so no line ends on one word. Also: a centred intro lede may run past `measure.lede` up to a wider token (about 36–40rem in the study), since a centred block reads as a unit rather than a column. Rule from the study board.
+- **blocks:** the home page’s final layout (voyager #1036)
+
+### The map's stage labels have no role
+- **kind:** spec silent
+- **found:** voyager #1036 design review. Each hero-map stop is a stack: a numbered kicker (“2 · Voted · June 23, 2026”), a title line (“Gabe Amo (D, RI‑1) · Yea”) and a detail line. These are set in hand-picked sans sizes, because no role covers a label beside an illustration. The nearest roles are `role-metadata-sans` for the kicker and detail, and `role-ui-heading` for the title, which is apparatus, not illustration.
+- **evidence:** resistbot/voyager#1036, `components/home/record/hero-map/`; Paper “Home — 1440 · handoff” and “Home — 390 · handoff”, Map › Figure, stage labels
+- **proposes:** name a stage-label lockup (kicker, title, detail) in role names, as part of the line-illustration register, or map it onto existing roles. Render both at 390 and 1440.
+- **blocks:** nothing; #1036 ships the board sizes behind one constant
+
+### A bill designation's internal space (“H.R. 6644” vs “H.R.6644”)
+- **kind:** spec silent
+- **found:** voyager #1036. Record data carries “H.R.6644” in some fields and the boards print “H.R. 6644”. `role-designation` says nothing about the space between the chamber prefix and the number, or about whether it is a no-break space.
+- **evidence:** resistbot/voyager#1036 PR body, “Needs sign-off”
+- **proposes:** “H.R. 6644”, with a no-break space between prefix and number, normalised at display. Rule it beside the citation no-break entry above.
+- **blocks:** nothing
+
+### Nav label for the data page
+- **kind:** spec silent
+- **found:** the 1440 nav says “Data & AI”, the Readers link says “Data & API pricing”, and earlier boards say “Data & MCP”. No `messaging.*` entry holds nav labels.
+- **evidence:** “Home — 1440 · handoff”, Nav and Readers › Act
+- **proposes:** one name for the page, keyed in MESSAGING.md, used by both the nav and the link
+- **blocks:** nothing
+
+### A button-secondary paired with a button-cta
+- **kind:** spec silent
+- **found:** voyager #1036 hero. `a11y.targetSize.component-sizes` gives `button-cta` a 48px floor and `button-secondary` 44, so a side-by-side pair renders at two heights. Jason flagged the mismatch on the live preview.
+- **evidence:** voyager #1036, hero; pair measured 198×48 each after a home-only fix
+- **proposes:** a `button-secondary` set beside a `button-cta` as a pair takes the cta's floor, and the pair shares a width; a lone secondary keeps 44. Move the home-only override into `Button` once ruled.
+- **blocks:** nothing (shipped as a home-only override)
+
+### A host-framed demo of a conversation on a marketing surface
+- **kind:** spec silent
+- **found:** voyager #1036 legal band. Governance “Conversation hosts” binds a card *inside* a host; it says nothing of a marketing page *depicting* a host. Drawn in Amendment’s own tokens, the demo didn’t read as Claude. voyager now scopes a `host-claude` utility that remaps `--text-*`, `--border-subtle` and `--font-*` to Claude’s published style variables, which puts the host’s raw values in `globals.css`.
+- **evidence:** voyager #1036, Readers story at 768/1024/1440, both schemes
+- **proposes:** a depiction of a conversation host takes the host’s published structural tokens inside one bounded window with a plain text label (no host logo or wordmark); Amendment’s status, action and chart colours stay ours. Host values live in one scoped block, each line naming its source token, and are exempt from the no-raw-hex rule.
+- **blocks:** nothing
+
+### A choropleth on the district tilegram
+- **kind:** spec silent
+- **found:** the home close’s `DistrictTilegram` is binary (asks delivered / still gathering). Jason wants a per-district colour scale now that every seat has data; the spec has no sequential-scale rule.
+- **evidence:** voyager-8d per-district metrics, 2026-12-10 (119th Congress, 441 House offices)
+- **proposes:** a single-hue sequential scale of five steps from the primary ramp, by token, with a legend; never green (fill rule), never party red/blue; the metric is never a co-sign or member count.
+- **blocks:** the close map’s colour treatment
+
 ## Needs a person — cannot close from inside the toolchain
 
 Not a ratification queue. These do not resolve by deciding; they resolve by
@@ -1132,6 +1257,8 @@ they stop reading as actionable to the next session that opens this file.
 ---
 
 ## Recently ratified
+
+- v2026.12.10: `--ink-success` on `material-regular` or thicker needs no plate in the aurora band (`color.green-ink-is-one-token`); light is the binding scheme. Entry points now state the exception.
 
 Moved out of this file on ratification; listed here for one cycle so the code side can see what landed.
 

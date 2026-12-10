@@ -8,6 +8,18 @@ keeping. See `DESIGN.md` → **Governance**.
 
 ---
 
+## 2026-12-10 (v2026.12.10) — Green ink on card glass, with the light scheme binding
+
+**Decided (Jason, 2026-12-10, from probe renders at 390 and 1440 in both schemes):** `--ink-success` on `material-regular` or thicker needs no opaque plate, inside the aurora band or out. This keeps the carve-out `color.green-ink-is-one-token` made on 2026-10-17, and the entry points now state it.
+
+**Why.** The carve-out was in the spec, but `color.ink-needs-an-opaque-ground` never cited it, and README, SKILL, the hard rules and the repo instructions taught the unqualified rule (README added “not glass”). A builder reading them plated every green count on a card in the hero, and a RATIFY entry asked the question again. Re-measured with only the aurora behind the glass, worst pixel: light 5.27:1 at 1440 and 5.28:1 at 390, dark 6.58:1 and 6.74:1. The rule holds with margin. The binding scheme is light, not dark, and the old 6.86:1 dark figure doesn’t reproduce, so the key now carries the light figure.
+
+**Still true.** Every other coloured ink (danger, warning, a stamp) needs `--canvas` in the band. `material-thin` measured 4.73:1 at worst; a thinner material stays an open question rather than a pass.
+
+**Retires** the unqualified “coloured ink needs an opaque ground” in the entry points, and the dark-scheme worst-case figure in `color.green-ink-is-one-token`.
+
+---
+
 ## 2026-12-09 (v2026.12.09) — Home order, reach, and the Settings rulings
 
 Each of these was decided by Jason earlier and waited in `RATIFY.md` for a pass. Jason confirmed the two home decisions in this pass; they had reached the queue through other sessions.

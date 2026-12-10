@@ -12,7 +12,7 @@ Source of truth: `DESIGN.md`. This file is the short list every visual change is
 
 ## Look at the render and ask
 
-1. **Text on the aurora?** Neutral ink may sit on the band: the band is bounded so `--text-secondary` clears 4.5:1 at every point, both schemes (`a11y.contrast.band-is-bounded`). **Blend by removing the plate, never by lowering ink** — `--text-tertiary` over a gradient is an unmeasured contrast failure. **Coloured ink needs an opaque ground**; glass passes the gradient through and blur averages bright lobes in (`color.ink-needs-an-opaque-ground`). → violation
+1. **Text on the aurora?** Neutral ink may sit on the band: the band is bounded so `--text-secondary` clears 4.5:1 at every point, both schemes (`a11y.contrast.band-is-bounded`). **Blend by removing the plate, never by lowering ink** — `--text-tertiary` over a gradient is an unmeasured contrast failure. **Coloured ink needs an opaque ground**; glass passes the gradient through and blur averages bright lobes in (`color.ink-needs-an-opaque-ground`). The one exception is `--ink-success` on `material-regular` or thicker (`color.green-ink-is-one-token`). → violation
    - **Check a material against `colors_and_type.css`, not the app's own utility.** A specimen names which value it renders.
    - **A contrast number without a position is not a measurement.** The canvas is a gradient; quote where you sampled or don't quote the number (`color.ink-ground-is-a-placement`).
 2. **Is the green obeying the fill rule?** Three separate questions (`color.action.fill-rule`):

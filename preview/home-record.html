@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Surfaces" name="Surfaces — Home: the record" subtitle="Collective action first: a real race's record (faces, what they said, the crowd, the answer slot) · delivery hex tilegram · the record across Election Day, dashed where next" viewport="1440x4200" -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amendment specimen — home record</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<style>
+/* A page-width composition. Every value is a prod read frozen in DATA with its
+   source; the build binds each one live. ?dark sets the scheme on the shell.
+   Fill rule: one green plate per surface. The hero's plate is the card's
+   Co-sign; the race lookup is secondary, because the page sells the
+   collective act, not the ballot. */
+html, body { margin: 0; }
+.strip, .wrap { position: relative; z-index: 1; }
+.wrap { box-sizing: border-box; max-width: var(--container-wide); margin: 0 auto; padding: 0 var(--space-4); }
+@media (min-width: 64rem) { .wrap { padding: 0 var(--space-8); } }
+section { padding: var(--space-16) 0; }
+h1, h2, h3, h4, p { margin: 0; }
+h1, h2 { text-wrap: balance; }
+a { color: var(--text-primary); text-underline-offset: 2px; }
+.sec { color: var(--text-secondary); }
+.ink-n { color: var(--ink-success); }
+.lead { color: var(--text-secondary); max-width: 34rem; margin-top: var(--space-4); text-wrap: pretty; }
+.link44 { min-height: 44px; display: inline-flex; align-items: center; }
+.btn2 { box-sizing: border-box; min-height: 48px; padding: 0 var(--space-5); border-radius: var(--radius-md); border: 0; box-shadow: inset 0 0 0 1px var(--border-subtle); color: var(--text-primary); font-weight: var(--sans-semibold); display: inline-flex; align-items: center; justify-content: center; text-decoration: none; line-height: 1; }
+/* hover: one material step (regular to thick) and one shadow tier */
+.btn2:hover { background: rgb(255 255 255 / 95%); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-whisper); }
+.dark .btn2:hover, [data-theme="dark"] .btn2:hover { background: color-mix(in srgb, var(--canvas-live) 60%, transparent); }
+.btn2:focus-visible { outline: var(--focus-width) solid var(--focus-color); outline-offset: var(--focus-offset); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.strip { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 var(--space-4); border-bottom: 1px solid var(--border-subtle); text-align: center; }
+
+/* 1 · hero: the claim on the left, the record it describes on the right */
+.hero { display: grid; gap: var(--space-8); padding-top: var(--space-12); grid-template-areas: "claim" "rec" "rest"; }
+.hero .claim { grid-area: claim; } .hero .rec { grid-area: rec; } .hero .rest { grid-area: rest; }
+@media (min-width: 64rem) { .hero { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); grid-template-areas: "claim rec" "rest rec"; gap: 0 var(--space-12); align-content: center; padding-top: var(--space-16); } .hero .claim { align-self: end; } }
+.tally { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-8); }
+@media (min-width: 64rem) { .tally { margin-top: var(--space-8); } }
+.tally span { display: block; }
+/* the lookup ports voyager's AnonymousAddressLookup: field over button in one
+   material-thin panel, so the field's radius and the button's never sit edge to edge */
+.lookup { margin-top: var(--space-8); max-width: 28rem; display: grid; gap: var(--space-3); padding: var(--space-4); border-radius: var(--radius-md); }
+.lookup .btn2 { width: 100%; }
+/* components.input: the quiet recess, min-height for the target (a.targetSize) */
+.field { box-sizing: border-box; min-height: 48px; border-radius: var(--radius-sm); display: flex; align-items: center; padding: 0 var(--space-3); color: var(--text-tertiary); background: rgb(0 0 0 / 5%); box-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 0.05), inset 0 0 0 1px var(--border-subtle); }
+.dark .field, [data-theme="dark"] .field { background: rgb(255 255 255 / 6%); }
+
+/* the record card */
+.rec { container: rec / inline-size; border-radius: var(--radius-md); overflow: hidden; --card-pad: var(--space-4); }
+@container rec (min-width: 24rem) { .rec-in, .rec-foot { --card-pad: var(--space-5); } }
+.rec-in { padding: var(--card-pad); display: grid; gap: var(--space-4); }
+.eyebrow { display: flex; justify-content: space-between; gap: var(--space-3); min-height: var(--line-box-metadata-sans); }
+.title a { color: inherit; text-decoration: none; position: relative; }
+.title a::after { content: ""; position: absolute; left: 0; right: 0; top: -12px; bottom: -12px; }
+.title a:hover { text-decoration: underline; }
+
+/* the crowd as people: one dot per co-signer in the district */
+.crowd { display: flex; flex-wrap: wrap; gap: 6px; }
+.crowd i { width: 12px; height: 12px; border-radius: 9999px; background: var(--color-momentum-soft); }
+.crowd-l { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-2); }
+.crowd-l b { font-weight: var(--sans-semibold); }
+
+.cands { display: grid; gap: var(--space-4); border-top: 1px solid var(--border-subtle); padding-top: var(--space-4); }
+@container rec (min-width: 34rem) { .cands { grid-template-columns: 1fr 1fr; gap: var(--space-5); } }
+.cand { display: grid; gap: var(--space-3); align-content: start; }
+.who { display: flex; gap: var(--space-3); align-items: center; }
+.face { width: 56px; height: 56px; border-radius: 9999px; flex: none; object-fit: cover; background: var(--ribbon-track); }
+.initials { width: 56px; height: 56px; border-radius: 9999px; flex: none; display: grid; place-items: center; color: var(--color-white); font-weight: var(--sans-semibold); background: linear-gradient(var(--color-primary-light), var(--color-primary)); }
+.who .n { font-weight: var(--sans-semibold); display: block; }
+.said { display: grid; gap: var(--space-2); }
+/* components.card-placeholder: 16px inside a dense list */
+.slot { border: 2px dashed var(--border-dashed-empty); border-radius: var(--radius-md); padding: var(--space-4); text-align: center; display: grid; gap: var(--space-1); }
+/* the district module: one race's next packet, ranked. Built to sit on an ask or
+   politician page too, so nothing in it names the homepage */
+.ledger { list-style: none; margin: 0; padding: 0; }
+.ledger li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto; align-items: baseline; gap: var(--space-1) var(--space-3); padding: var(--space-3) 0; border-top: 1px solid var(--border-subtle); }
+.ledger li:last-child { border-bottom: 1px solid var(--border-subtle); }
+.ledger .rk { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.ledger .t a { color: inherit; text-decoration: none; position: relative; }
+.ledger .t a::after { content: ""; position: absolute; left: 0; right: 0; top: -12px; bottom: -12px; }
+.ledger .t a:hover { text-decoration: underline; }
+.ledger .n { color: var(--text-secondary); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ledger .mv { grid-column: 2 / -1; }
+/* AskCountMeter's plate: the recess, the tick meter, the phrase */
+.plate { display: grid; gap: var(--space-2); padding: var(--space-3); border-radius: var(--radius-md); background: rgb(0 0 0 / 4%); }
+.dark .plate, [data-theme="dark"] .plate { background: rgb(255 255 255 / 4%); }
+.plate .meterbar { height: 10px; border-radius: 2px; background: var(--ribbon-track); overflow: hidden; }
+.plate .meterbar i { display: block; height: 100%; background: var(--ribbon-active); } /* climbing is slate; green only at threshold (color.action.climbing-is-slate-threshold-is-green) */
+.plate .ph-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-1) var(--space-3); }
+.plate .acts { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2); }
+.plate .acts > * { flex: 1 1 12rem; }
+.plate .done { display: flex; align-items: center; gap: var(--space-2); }
+.cands.compact .cand { gap: var(--space-2); }
+.cands.compact .face, .cands.compact .initials { width: 40px; height: 40px; }
+.cands.compact .slot { padding: var(--space-3); }
+.slot .role-ui-heading { color: var(--text-secondary); } /* card-placeholder.recessed */
+.where { margin-top: var(--space-4); max-width: 28rem; display: grid; gap: var(--space-2); }
+.rec-foot { padding: var(--card-pad); border-top: 1px solid var(--border-subtle); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3) var(--space-4); }
+.rec-foot .acts { display: flex; align-items: center; gap: var(--space-5); }
+.role-action { min-height: 48px; }
+.role-action.secondary, .plate .btn2 { min-height: 48px; }
+
+/* 2 · the delivery hex tilegram (color.action.climbing-is-slate-threshold-is-green) */
+.mapband { display: grid; gap: var(--space-8); }
+@media (min-width: 64rem) { .mapband { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-12); align-items: start; } }
+.map { max-width: 40rem; container: map / inline-size; }
+.map svg { width: 100%; height: auto; display: block; }
+.map .h { fill: var(--ribbon-track); }
+.map .h.on { fill: var(--color-momentum-soft); }
+.map text { fill: var(--text-secondary); text-anchor: middle; dominant-baseline: central; }
+.map text.on { fill: var(--color-primary-dark); }
+/* below 40rem a state label would fall under the 12px floor: the hexes carry the picture, the svg label carries the names */
+@container map (max-width: 34rem) { .map text { display: none; } }
+.legend { display: flex; gap: var(--space-6); flex-wrap: wrap; margin-top: var(--space-4); justify-content: center; }
+.legend span { display: inline-flex; align-items: center; gap: var(--space-2); }
+.legend i { width: 14px; height: 14px; border-radius: 3px; background: var(--ribbon-track); }
+.legend i.on { background: var(--color-momentum-soft); }
+.bigs { display: flex; gap: var(--space-8); flex-wrap: wrap; margin-top: var(--space-6); }
+.bigs span { display: block; }
+
+/* 3 · the record across Election Day */
+.tl { list-style: none; margin: var(--space-10, 2.5rem) 0 0; padding: 0; display: grid; gap: 0; }
+.tl li { position: relative; padding: 0 0 var(--space-8) var(--space-8); }
+.tl li::before { content: ""; position: absolute; left: 7px; top: 18px; bottom: -2px; width: 2px; background: var(--ribbon-completed); }
+.tl li.future::before { background: none; border-left: 2px dashed var(--border-dashed-empty); width: 0; }
+.tl li:last-child::before { display: none; }
+.tl .dot { position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border-radius: 9999px; background: var(--ribbon-completed); }
+.tl .now .dot { background: var(--ribbon-active); }
+.tl .future .dot { background: var(--canvas); box-shadow: inset 0 0 0 2px var(--border-dashed-empty); }
+.tl .when { display: block; }
+.tl h3 { margin-top: var(--space-1); }
+.tl p { margin-top: var(--space-1); color: var(--text-secondary); max-width: 30rem; }
+.tl .faces { display: flex; gap: var(--space-2); margin-top: var(--space-3); align-items: center; }
+.tl .faces .face, .tl .faces .initials { width: 40px; height: 40px; }
+.tl .faces .who-next { width: 40px; height: 40px; border-radius: 9999px; border: 2px dashed var(--border-dashed-empty); box-sizing: border-box; display: grid; place-items: center; color: var(--text-secondary); font-weight: var(--sans-semibold); }
+.next-tag { color: var(--text-secondary); }
+.tl p a { position: relative; white-space: nowrap; }
+.tl p a::after { content: ""; position: absolute; left: 0; right: 0; top: -12px; bottom: -12px; }
+@media (min-width: 64rem) {
+  .tl { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .tl li { padding: var(--space-8) var(--space-6) 0 0; }
+  .tl li::before { left: 18px; right: -2px; top: 7px; bottom: auto; width: auto; height: 2px; }
+  .tl li.future::before { border-left: 0; border-top: 2px dashed var(--border-dashed-empty); height: 0; width: auto; }
+  .tl .dot { top: 0; }
+}
+
+
+/* 3b · said and voted: the in-office half of the record, live today for incumbents */
+.did { display: grid; gap: var(--space-8); }
+@media (min-width: 64rem) { .did { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-12); align-items: start; } }
+.sv { container: sv / inline-size; border-radius: var(--radius-md); overflow: hidden; --card-pad: var(--space-4); }
+@container sv (min-width: 24rem) { .sv-in { --card-pad: var(--space-5); } }
+.sv-in { padding: var(--card-pad); display: grid; gap: var(--space-4); }
+.pair { display: grid; gap: var(--space-3); }
+@container sv (min-width: 34rem) { .pair { grid-template-columns: 1fr 1fr; } }
+.pair > div { border-top: 1px solid var(--border-subtle); padding-top: var(--space-3); display: grid; gap: var(--space-1); align-content: start; }
+.vote { display: flex; align-items: baseline; gap: var(--space-2); flex-wrap: wrap; }
+.vote b { font-weight: var(--sans-semibold); }
+.vote a { position: relative; }
+.vote a::after { content: ""; position: absolute; left: 0; right: 0; top: -10px; bottom: -10px; }
+/* grid items default to min-width: auto; the scroller and the nowrap chips would widen their tracks */
+.bills, .st, .door { min-width: 0; }
+.st, .peek, .pk-list { grid-template-columns: minmax(0, 1fr); }
+.bills .role-stat-display { display: block; }
+.bills > p { margin-top: var(--space-2); color: var(--text-secondary); max-width: 26rem; }
+/* PR 943's coverage pair: two stats split by a hairline */
+.bills .stats { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-6); margin-top: var(--space-6); }
+.bills .stats > div { text-align: center; }
+.bills .stats .rule { width: 1px; height: 3rem; background: var(--border-subtle); }
+/* PR 943's recent-bill scroller, static: voyager's BillCard, scrolled by hand */
+.scroller { display: flex; gap: var(--space-4); overflow-x: auto; padding: var(--space-4) var(--space-4); margin: var(--space-4) calc(-1 * var(--space-4)) 0; scroll-snap-type: x proximity; scroll-padding-inline: var(--space-4); }
+.billcard { box-sizing: border-box; flex: 0 0 15rem; height: 16rem; border-radius: var(--radius-md); padding: var(--space-4); display: flex; flex-direction: column; text-decoration: none; color: inherit; scroll-snap-align: start; }
+.billcard .code { margin-bottom: var(--space-1); }
+.billcard .steps { display: flex; gap: var(--space-1); }
+.billcard .steps i { flex: 1; height: 8px; border-radius: 9999px; background: var(--ribbon-track); }
+.billcard .steps i.done { background: var(--ribbon-completed); }
+.billcard .steps i.now { background: var(--ribbon-active); }
+.billcard .txt { margin-top: var(--space-2); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.billcard .when { margin-top: auto; padding-top: var(--space-2); }
+
+/* 5 · the professional doors: each one an inquiry, never a plate */
+.doors { display: grid; gap: var(--space-4); margin-top: var(--space-8); }
+@media (min-width: 64rem) { .doors { grid-template-columns: repeat(3, 1fr); } }
+.door { border-radius: var(--radius-md); padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-4); }
+.door > p { color: var(--text-secondary); }
+/* the peek: a window onto what this customer sees, on an opaque ground so its ink may be coloured */
+.peek { flex: 1; align-content: start; display: grid; gap: var(--space-3); padding: var(--space-4); border-radius: var(--radius-sm); background: var(--canvas); box-shadow: inset 0 0 0 1px var(--border-subtle); }
+.pk-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.pk-list li { display: flex; align-items: baseline; gap: var(--space-3); }
+.pk-list .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bars li { display: grid; grid-template-columns: 4rem 1fr 2rem; align-items: center; gap: var(--space-3); }
+.bars .bar { height: 8px; border-radius: 9999px; background: var(--ribbon-track); overflow: hidden; }
+.bars .bar i { display: block; height: 100%; border-radius: 9999px; background: var(--color-momentum-soft); }
+.bars .role-designation { white-space: nowrap; }
+.bars b, .pk-list b { font-weight: var(--sans-semibold); text-align: right; }
+.roll { display: flex; height: 8px; gap: 2px; }
+.roll i { border-radius: 9999px; background: var(--ribbon-completed); }
+.roll i + i { background: var(--ribbon-track); }
+.roll-l { display: flex; justify-content: space-between; }
+.door .acts { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); }
+.door .acts a { font-weight: var(--sans-semibold); }
+
+/* 4 · how it works: one loop, clockwise. Stacked below 64rem, a ring above it.
+   Static: motion lives on two surfaces only, and this is neither. */
+.wheel { position: relative; margin-top: var(--space-8); }
+.ring, .hub { display: none; }
+.stations { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-8); }
+.st { position: relative; box-sizing: border-box; border-radius: var(--radius-md); padding: var(--space-5); display: grid; gap: var(--space-2); align-content: start; }
+.st .ic { font-size: 1.5rem; line-height: 1; color: var(--text-primary); }
+.st > p { color: var(--text-secondary); }
+.st .art { margin-top: var(--space-2); }
+.st:not(:last-child)::after { content: ""; position: absolute; left: var(--space-8); top: 100%; height: var(--space-8); border-left: 2px solid var(--ribbon-completed); }
+.st .crowd { gap: 4px; } .st .crowd i { width: 8px; height: 8px; }
+.st .chip { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mini-slot { border: 2px dashed var(--border-dashed-empty); border-radius: var(--radius-md); padding: var(--space-3); text-align: center; }
+.again { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-6); color: var(--text-secondary); }
+.again .ph { font-size: 1.25rem; }
+@media (min-width: 72rem) {
+  .wheel { aspect-ratio: 1000 / 640; }
+  .ring { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ring path { fill: none; stroke: var(--ribbon-completed); stroke-width: 3; stroke-linecap: round; }
+  .ring marker path { fill: var(--ribbon-completed); stroke: none; }
+  .hub { display: grid; justify-items: center; text-align: center; position: absolute; left: 50%; top: 50%; translate: -50% -50%; max-width: 14rem; text-wrap: balance; }
+  .stations { display: block; }
+  .st { position: absolute; width: 19rem; }
+  .st:not(:last-child)::after { display: none; }
+  .st1 { left: 50%; top: 0; translate: -50% 0; }
+  .st2 { right: 0; top: 50%; translate: 0 -50%; }
+  .st3 { left: 50%; bottom: 0; translate: -50% 0; }
+  .st4 { left: 0; top: 50%; translate: 0 -50%; }
+  .again { display: none; }
+}
+
+/* 5 · live asks */
+.asks { margin-top: var(--space-8); display: grid; gap: var(--space-4); }
+@media (min-width: 64rem) { .asks { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.askcard { --card-pad: var(--space-4); border-radius: var(--radius-md); overflow: hidden; display: flex; flex-direction: column; }
+.ac-in { padding: var(--card-pad); display: flex; flex-direction: column; gap: var(--space-3); flex: 1; }
+.ac-eyebrow { display: flex; align-items: center; min-height: var(--line-box-metadata-sans); }
+.ac-foot { margin-top: auto; padding: var(--card-pad); border-top: 1px solid var(--border-subtle); display: grid; gap: var(--space-3); }
+@media (min-width: 40rem) { .askcard { --card-pad: var(--space-5); } }
+.askcard h3 a { color: inherit; text-decoration: none; position: relative; }
+.askcard h3 a::after { content: ""; position: absolute; left: 0; right: 0; top: -13px; bottom: -13px; }
+.askcard h3 a:hover { text-decoration: underline; }
+.askcard .desc { color: var(--text-secondary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.mom { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-3); }
+.mom .stat span { display: block; }
+.mom .badge { display: inline-flex; align-items: center; gap: var(--space-1); }
+.ac-foot .role-action, .ac-foot .btn2 { justify-self: start; }
+.center { text-align: center; }
+.after { margin-top: var(--space-6); display: flex; justify-content: flex-start; gap: var(--space-6); flex-wrap: wrap; align-items: center; }
+</style>
+</head>
+<body class="amendment-app">
+<div class="strip role-body"><span>Election Day is November 3: <span id="days"></span> days. <a class="link44" href="#">Find where you vote →</a></span></div>
+
+<div class="wrap">
+  <!-- 1 · hero -->
+  <section class="hero">
+    <div class="claim">
+      <h1 class="role-display-hero">Your neighbors are putting 2026 candidates on the record.</h1>
+      <p class="lead role-body-lead">Co-sign what you want from the people asking for your vote. Amendment counts you where you live and sends the count to their campaigns. Each answer, and each silence, gives the next neighbor a reason to sign.</p>
+    </div>
+    <div class="rest">
+      <div class="tally">
+        <div><span class="role-stat-display" id="tCos"></span><span class="role-metadata-sans sec">co-signs</span></div>
+        <div><span class="role-stat-display" id="tRace"></span><span class="role-metadata-sans sec">races where campaigns got the count</span></div>
+      </div>
+      <form class="lookup material-regular" onsubmit="return false">
+        <label class="role-field-label" for="addr">Home address</label>
+        <div class="field role-body" id="addr" role="combobox" aria-expanded="false">1200 Main St, Vancouver WA</div>
+        <button class="btn2 material-regular" style="width:100%">See what your district is asking</button>
+        <span class="role-caption sec" id="scope"></span>
+      </form>
+      <div class="where" id="where" hidden></div>
+    </div>
+
+    <article class="rec material-regular" aria-labelledby="recH">
+      <div class="rec-in">
+        <div class="eyebrow"><span class="role-designation" id="code"></span><span class="role-metadata-sans sec" id="office"></span></div>
+        <div>
+          <h2 class="role-ui-heading" id="recH"></h2>
+          <p class="role-metadata-sans sec" id="nextSend" style="margin-top:var(--space-1)"></p>
+        </div>
+        <ol class="ledger" id="ledger"></ol>
+        <div class="plate" id="plate"></div>
+        <div class="cands compact" id="cands"></div>
+      </div>
+      <div class="rec-foot">
+        <a class="role-body link44" href="#">See this race</a>
+        <span class="role-metadata-sans sec" id="reach"></span>
+      </div>
+    </article>
+  </section>
+
+  <!-- 2 · the tilegram -->
+  <section class="mapband">
+    <div>
+      <h2 class="role-display-section">This is already happening.</h2>
+      <p class="lead role-body-lead" id="mapLead"></p>
+    </div>
+    <div><div class="map" id="map"></div><div class="legend role-metadata-sans sec"><span><i class="on"></i>Co-signs sent to campaigns</span><span><i></i>Not yet</span></div></div>
+  </section>
+
+  <!-- 3 · the record across Election Day -->
+  <section>
+    <h2 class="role-display-section">The record doesn’t end on Election Day.</h2>
+    <p class="lead role-body-lead">The candidates hear from you now, while they need your vote. Whoever wins takes the record into office with them.</p>
+    <ol class="tl" id="tl"></ol>
+  </section>
+
+  <!-- 3b · said and voted, and the bills behind it -->
+  <section class="did">
+    <div>
+      <h2 class="role-display-section">What they said, and how they voted.</h2>
+      <p class="lead role-body-lead">For an incumbent, the record in office already exists. Amendment sets a candidate’s own words beside their roll-call votes.</p>
+      <article class="sv material-regular" style="margin-top:var(--space-8)">
+        <div class="sv-in">
+          <div class="who" id="svWho"></div>
+          <div class="pair">
+            <div><span class="role-metadata-sans sec">Said</span><span class="role-body" id="svSaid"></span><span class="role-caption" id="svSaidSrc"></span></div>
+            <div><span class="role-metadata-sans sec">Voted</span><span class="vote role-body"><b id="svVote"></b><a href="#" id="svBill"></a></span><span class="role-caption" id="svRoll"></span></div>
+          </div>
+          <span class="role-metadata-sans sec" id="svCount"></span>
+        </div>
+      </article>
+    </div>
+    <div class="bills">
+      <h2 class="role-display-section">The bills behind the vote.</h2>
+      <p class="role-body-lead">Read bills from Congress, all 50 states and D.C., see roll-call votes where we have them, and any asks voters attached to them. Free, no login.</p>
+      <div class="stats">
+        <div><span class="role-stat-display" id="bLeg"></span><span class="role-caption sec">Legislatures</span></div>
+        <span class="rule" aria-hidden="true"></span>
+        <div><span class="role-stat-display" id="bCount"></span><span class="role-caption sec">Bills tracked</span></div>
+      </div>
+      <div class="scroller" id="billScroll" tabindex="0" aria-label="Bills with recent action"></div>
+      <p class="role-body"><a class="link44" href="#">Search bills →</a></p>
+    </div>
+  </section>
+
+  <!-- 4 · how it works -->
+  <section>
+    <h2 class="role-display-section">One letter gets filed. A district doesn’t.</h2>
+    <p class="lead role-body-lead">Every co-sign goes around the same loop, and the loop is how a district gets heard.</p>
+    <div class="wheel">
+      <svg class="ring" viewBox="0 0 1000 640" aria-hidden="true">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <path id="arcs"/>
+      </svg>
+      <div class="hub"><span class="role-stat-display" id="hubN"></span><span class="role-metadata-sans sec">races where campaigns got the count</span></div>
+      <ol class="stations">
+        <li class="st st1 material-regular"><i class="ph ph-pen-nib ic" aria-hidden="true"></i><h3 class="role-ui-heading">You co-sign</h3><p class="role-body">Back an ask in plain words, or write your own.</p><div class="art"><span class="chip role-metadata-sans" id="stAsk"></span></div></li>
+        <li class="st st2 material-regular"><i class="ph ph-users-three ic" aria-hidden="true"></i><h3 class="role-ui-heading">Counted where you live</h3><p class="role-body">Your co-sign joins your neighbors’ in your district and your state.</p><div class="art" style="display:grid;gap:var(--space-2)"><div class="crowd" id="stCrowd"></div><span class="role-metadata-sans"><b class="ink-n" id="stCrowdL"></b></span></div></li>
+        <li class="st st3 material-regular"><i class="ph ph-paper-plane-tilt ic" aria-hidden="true"></i><h3 class="role-ui-heading">Sent to the campaigns</h3><p class="role-body">Once enough sign, campaigns that haven’t claimed their page get the race’s top asks every three days, with the count.</p><div class="art"><span class="role-metadata-sans sec" id="stSent"></span></div></li>
+        <li class="st st4 material-regular"><i class="ph ph-stamp ic" aria-hidden="true"></i><h3 class="role-ui-heading">On the record</h3><p class="role-body">Any answer is dated and public. So is silence. Share it, and the next neighbor signs.</p><div class="art"><div class="mini-slot role-metadata-sans sec">No answer yet</div></div></li>
+      </ol>
+      <p class="again role-metadata-sans"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i>Then around again, with the next neighbor.</p>
+    </div>
+  </section>
+
+  <!-- 5 · the professional doors -->
+  <section>
+    <h2 class="role-display-section">Work on the record for a living?</h2>
+    <div class="doors">
+      <div class="door material-regular"><h3 class="role-ui-heading">Campaigns</h3><p class="role-body">See what voters in your race are asking, and answer on the record before they vote.</p>
+        <div class="peek"><span class="role-metadata-sans sec" id="pkCampL"></span><div class="mini-slot role-metadata-sans sec">Your answer appears here, dated.</div></div><div class="acts role-body"><a class="link44" href="#">Claim your campaign page →</a><a class="link44" href="#">Talk to us</a></div></div>
+      <div class="door material-regular"><h3 class="role-ui-heading">Organizations</h3><p class="role-body">Publish asks for your members, take positions on bills and races, and see the count district by district.</p>
+        <div class="peek"><span class="role-metadata-sans sec" id="pkOrgL"></span><ol class="pk-list bars" id="pkOrg"></ol></div><div class="acts role-body"><a class="link44" href="#">Talk to us →</a></div></div>
+      <div class="door material-regular"><h3 class="role-ui-heading">Public affairs</h3><p class="role-body">Bills from Congress and every statehouse, roll-call votes where we have them, plus federal lobbying filings tied to the congressional bills they name, for your team and your AI agents. We set it up with you.</p>
+        <div class="peek" id="pkPa"></div><div class="acts role-body"><a class="link44" href="#">Talk to us →</a></div></div>
+    </div>
+  </section>
+
+  <!-- 5 · live asks -->
+  <section>
+    <h2 class="role-display-section">What voters are asking 2026 candidates</h2>
+    <div class="asks" id="asks"></div>
+    <div class="after"><a class="btn2 material-regular" href="#">See all asks</a><a class="role-body link44" href="#">Write your own →</a></div>
+  </section>
+</div>
+
+<script>
+/* Prod reads 2026-10-20 (Deepspace GraphQL; Sanity candidateStatement via
+   voyager-db). Frozen for the specimen; the build binds every value live. */
+const DATA = {
+  days: 14,
+  cosigns: 37318,                                       // metrics ASK_SIGNATURE, all-time
+  racesSent: 113, racesMapped: 88,                      // asks.deliveryTotals; mapped = Senate 28 + House 27 + statewide 33 (territories, DC, sub-state boards off the map)
+  askCampaigns: 164, askRaces: 55,                      // this ask: asks.byId.deliveryTotals
+  scope: "No sign-in. Your polling place, early voting and drop boxes where your state publishes them, plus your races for Congress, governor, and statewide offices and courts. Nothing is saved.",  // votingLocationsForAddress; resolveBallotForState
+  code: "WA-3", office: "U.S. House · Nov 3",
+  ask: "Rein In ICE and Restore Independent Detention Oversight", topic: "immigration",
+  district: 28, nationwide: 3528, sentAt: "Oct 19",
+  candidates: [
+    { name: "Marie Gluesenkamp Perez", meta: "Democrat · Incumbent", initials: "MG",
+      photo: "https://media.library.amendment.app/politicians/bd4d7fe8-4980-4801-80fc-c9c63baed043/62ced07c1876.jpg",
+      said: null },
+    { name: "John Braun", meta: "Republican", initials: "JB", photo: null,
+      said: { quote: "I’ll complete high-priority barriers, hire and equip more agents, deploy proven technology, tighten asylum loopholes, and go after cartel supply chains.",
+              source: "votebraun.com/issues", seen: "Oct 7" } }
+  ],
+  // US House districts sent a packet Oct 16–19 (asks.deliveries), by state
+  house: { CA: 4, CO: 3, IL: 1, ME: 2, MI: 1, MN: 1, NC: 2, OH: 3, OR: 1, PA: 4, TX: 2, UT: 1, WA: 2 },
+  // Senate (28) and governor or statewide office (CA FL IA NY PA TX) sends. The
+  // sub-state boards and courts are left off: their counts read nationwide (scope bug).
+  statewide: ['AL','AR','CO','FL','GA','IA','ID','IL','KS','KY','LA','MA','ME','MI','MN','NC','NE','NH','NJ','NM','OH','OK','OR','SC','TN','TX','VA','WV','CA','NY','PA'],
+  firstSend: "Oct 16",
+  incumbent: { said: "Supports banning members of Congress from trading individual stocks", saidSrc: "marieforcongress.com/issues · first seen Oct 7",   // candidateStatement summary
+    vote: "Yea", bill: "Stop Insider Trading Act (H.R. 7008)", roll: "On passage · Jul 22, 2026 · Passed", votes: 662 },          // politician.votes
+  bills: 914274, legislatures: 52,
+  // bills, current session, by latest activity, Oct 20; step is BILL_STEPS: 0 prefiled, 1 introduced, 2 chamber passed, 3 final passage, 4 complete
+  recentBills: [
+    ["US", "S. 5685", 1, "Requires disclosure of financial regulators’ supervisory records relating to Jeffrey Epstein.", "Oct 15, 2026"],
+    ["PA", "HB 1652", 2, "Further provides for the Newborn Child Screening and Follow-up Program.", "Oct 19, 2026"],
+    ["NJ", "A 5711", 0, "Prohibits a defendant from asserting the autonomous behavior of artificial intelligence as a defense in certain civil actions and criminal prosecutions.", "Oct 20, 2026"],
+    ["DC", "B26-0871", 1, "Elevator Reliability and Maintenance Amendment Act of 2026.", "Oct 20, 2026"],
+    ["PA", "HB 1123", 2, "Further provides for casualty insurance coverage of colorectal cancer screening.", "Oct 19, 2026"],
+    ["NJ", "A 5707", 0, "“Clean Water and Safe Communities Bond Act”: authorizes $5 billion in bonds.", "Oct 20, 2026"],
+    ["PA", "SB 1403", 1, "Further provides for emergency medical services receiving facilities and for transportation coverage.", "Oct 19, 2026"]
+  ],                       // bill_stats BILL_COUNT_BY_JURISDICTION 'all'; 50 states, DC, Congress
+  // asks.topBySignatures(3) at 14:35 UTC: AskSummaryCard fields; lastSigned is lib/dates lastSignedLabel
+  asks: [
+    { level: "US", title: "Rein In ICE and Restore Independent Detention Oversight", count: 3528, badge: "Most co-signed", lastSigned: "today",
+      desc: "Cut the funding behind ICE’s lawless detention and enforcement abuses and restore the independent detention ombudsman meant to hold the agency accountable. No agency should run on a blank check with no oversight while people are detained without due process." },
+    { level: "US", title: "Release the Epstein Files in Full", count: 2360, badge: "Active this week", lastSigned: "yesterday",
+      desc: "The government holds the investigative files on Jeffrey Epstein’s trafficking of children: who paid, who flew, who knew, and which prosecutors decided back in 2008 that a plea deal was enough." },
+    { level: "US", title: "Protect America’s Public Lands and the Boundary Waters", count: 2138, badge: "Active this week", lastSigned: "today",
+      desc: "Permanently protect America’s public lands, national forests, and the Boundary Waters from mining, logging, and fire-sale giveaways. These places belong to all of us, and once a watershed or old-growth forest is sold off or drilled, no future Congress can give it back." }
+  ],
+  // asks.sends(isoCode: WA): WA-3's last send, Oct 19 16:00 UTC, and the one before, Oct 16. Next send = last + 3 days.
+  nextSend: "Oct 22", lastSends: "Oct 16 and Oct 19",
+  prevPacket: { "Rein In ICE and Restore Independent Detention Oversight": 28, "Protect America’s Public Lands and the Boundary Waters": 24, "Release the Epstein Files in Full": 21, "Fund the Postal Service and Block Any Privatization": 17, "Ban Presidential Self-Dealing and Close Corruption Loopholes": 17 },
+  // a public building stands in for the visitor's address
+  sampleAddress: "1300 Franklin St, Vancouver, WA 98660",
+  packet: [["Rein In ICE and Restore Independent Detention Oversight", 28], ["Protect America’s Public Lands and the Boundary Waters", 24], ["Release the Epstein Files in Full", 22], ["Impeach and Remove Pete Hegseth", 18], ["Fund the Postal Service and Block Any Privatization", 18]],
+  // asks.byId.sends for the ICE ask, Oct 19, House districts by signers
+  byDistrict: [["WA-3", 28], ["CA-2", 25], ["CA-19", 25], ["CA-3", 22], ["MI-6", 22]],
+  // H.R. 7008: House clerk roll 280; find_companies_by_bill lobbied_on, 14 client groups
+  hr7008: { bill: "H.R. 7008", title: "Stop Insider Trading Act", yea: 232, nay: 198, date: "Jul 22", clients: 14, named: ["Campaign Legal Center", "Heritage Action for America", "Public Citizen"] }
+};
+if (new URLSearchParams(location.search).has('dark')) document.documentElement.classList.add('dark');
+const f = n => n.toLocaleString('en-US'), $ = id => document.getElementById(id);
+$('days').textContent = DATA.days;
+$('tCos').textContent = f(DATA.cosigns); $('tRace').textContent = f(DATA.racesSent);
+$('scope').textContent = DATA.scope;
+const Q = new URLSearchParams(location.search), looked = Q.has('addr'), signed = Q.has('signed');
+const pl = (n, one) => f(n) + ' ' + one + (n === 1 ? '' : 's');
+$('code').textContent = DATA.code;
+if (looked) $('code').insertAdjacentHTML('beforebegin', '<span class="role-metadata-sans sec" style="margin-right:var(--space-2)">Your district</span>'); $('office').textContent = DATA.office;
+$('recH').textContent = 'What ' + DATA.code + '’s campaigns see next';
+$('nextSend').textContent = 'Next send ' + DATA.nextSend + ', ranked by co-signers in ' + DATA.code + '.';
+// the meter's ask: the nearest one under the top spot. Its gap line shows only when there is a gap
+const lead1 = DATA.packet[0][1], mi = DATA.packet.findIndex(r => r[1] < lead1), mAsk = DATA.packet[mi];
+const mCount = mAsk[1] + (signed ? 1 : 0), gap = lead1 - mCount;
+$('ledger').innerHTML = DATA.packet.map((r, i) => {
+  const c = r[1] + (signed && i === mi ? 1 : 0), was = DATA.prevPacket[r[0]];
+  const mv = !looked ? '' : was == null ? 'New in the top five since ' + DATA.lastSends.split(' and ')[0] : c > was ? '+' + (c - was) + ' since ' + DATA.lastSends.split(' and ')[0] : '';
+  return '<li><span class="rk role-metadata-sans">' + (i + 1) + '</span><span class="t role-body"><a href="#">' + r[0] + '</a></span><span class="n role-metadata-sans">' + pl(c, 'co-signer') + '</span>' +
+    (mv ? '<span class="mv role-metadata-sans sec">' + mv + '</span>' : '') + '</li>'; }).join('');
+$('plate').innerHTML = '<span class="role-designation">' + DATA.code + '</span>' +
+  '<span class="role-body">' + mAsk[0] + '</span>' +
+  '<meter class="sr" min="0" max="' + lead1 + '" value="' + mCount + '"></meter><div class="meterbar" aria-hidden="true"><i style="width:' + (100 * mCount / lead1).toFixed(0) + '%"></i></div>' +
+  '<p class="ph-row"><span class="role-ui-heading">' + pl(mCount, 'co-signer') + '</span>' + (gap > 0 ? '<span class="role-metadata-sans sec">' + pl(gap, 'co-sign') + ' from the top spot</span>' : '') + '</p>' +
+  '<div class="acts">' + (signed
+    ? '<span class="done role-metadata-sans"><i class="ph ph-check-circle ink-n" aria-hidden="true"></i>You co-signed</span><button class="role-action">Send to a neighbor in ' + DATA.code + '</button>'
+    : '<button class="role-action">Co-sign</button><button class="btn2 material-regular">Send to a neighbor in ' + DATA.code + '</button>') + '</div>';
+$('reach').textContent = 'Sent to both campaigns ' + DATA.lastSends;
+if (looked) {
+  $('addr').textContent = DATA.sampleAddress; $('addr').style.color = 'var(--text-primary)';
+  $('where').hidden = false;
+  $('where').innerHTML = '<h3 class="role-ui-heading">Where you vote</h3><div class="slot"><p class="role-body sec">Polling place, early voting and drop boxes for this address, then your races.</p></div>';
+}
+const face = c => c.photo ? '<img class="face" alt="" src="' + c.photo + '">' : '<span class="initials role-ui-heading" aria-hidden="true">' + c.initials + '</span>';
+$('cands').innerHTML = DATA.candidates.map(c => '<div class="cand"><div class="who">' + face(c) + '<div><span class="n role-body">' + c.name + '</span><span class="role-metadata-sans sec">' + c.meta + '</span></div></div>' +
+  '<div class="slot"><p class="role-ui-heading">No answer yet</p><p class="role-metadata-sans sec">Answers to these asks appear here, dated.</p></div></div>').join('');
+
+/* tilegram: HexStateMap's grid (voyager components/maps/HexStateMap.tsx), pointy-top */
+const G = [["AK",0,-1],["ME",0,10],["VT",1,8],["NH",1,9],["WA",2,0],["MT",2,1],["ND",2,2],["MN",2,3],["WI",2,4],["MI",2,6],["NY",2,8],["MA",2,9],["RI",2,10],["ID",3,0],["WY",3,1],["SD",3,2],["IA",3,3],["IL",3,4],["IN",3,5],["OH",3,6],["PA",3,7],["NJ",3,8],["CT",3,9],["OR",4,0],["NV",4,1],["CO",4,2],["NE",4,3],["MO",4,4],["KY",4,5],["WV",4,6],["DC",4,7],["MD",4,8],["DE",4,9],["CA",5,0],["UT",5,1],["NM",5,2],["KS",5,3],["AR",5,4],["TN",5,5],["SC",5,6],["NC",5,7],["VA",5,8],["AZ",6,2],["OK",6,3],["LA",6,4],["MS",6,5],["AL",6,6],["GA",6,7],["TX",7,3],["FL",7,6],["HI",8,-1]];
+const S = 30, W = Math.sqrt(3) * S, on = new Set([...Object.keys(DATA.house), ...DATA.statewide]);
+const pos = G.map(([id, r, c]) => ({ id, x: c * W + (r % 2 ? W / 2 : 0), y: r * S * 1.5 }));
+const xs = pos.map(p => p.x), ys = pos.map(p => p.y), pad = S * 1.1;
+const vb = [Math.min(...xs) - pad, Math.min(...ys) - pad, Math.max(...xs) - Math.min(...xs) + 2 * pad, Math.max(...ys) - Math.min(...ys) + 2 * pad];
+const hex = (x, y) => [...Array(6)].map((_, i) => { const a = Math.PI / 3 * i, s = S * 0.92; return (x + s * Math.sin(a)).toFixed(1) + ',' + (y + s * Math.cos(a)).toFixed(1); }).join(' ');
+$('map').innerHTML = '<svg viewBox="' + vb.join(' ') + '" role="img" aria-label="States where co-signs have been sent to campaigns: ' + [...on].join(', ') + '">' +
+  pos.map(p => '<polygon class="h' + (on.has(p.id) ? ' on' : '') + '" points="' + hex(p.x, p.y) + '"/><text class="role-metadata-sans' + (on.has(p.id) ? ' on' : '') + '" x="' + p.x + '" y="' + p.y + '">' + p.id + '</text>').join('') + '</svg>';
+const nHouse = Object.values(DATA.house).reduce((a, b) => a + b, 0);
+$('mapLead').textContent = 'Voters’ co-signs have gone to campaigns in ' + f(DATA.racesSent) + ' races so far. The ' + DATA.racesMapped + ' shown here span ' + on.size + ' states, from the Senate and statewide offices to ' + nHouse + ' U.S. House districts.';
+
+/* the timeline: solid where it happened, dashed where it is next */
+const [mgp, braun] = DATA.candidates;
+const T = [
+  ['', DATA.firstSend, 'Counts reach campaigns', 'Campaigns that haven’t claimed a page get their race’s top asks, with how many signed.'],
+  ['', DATA.sentAt, 'WA-3’s count reaches both campaigns', DATA.district + ' neighbors, one ask, two candidates.', [face(mgp), face(braun)]],
+  ['now', 'Today', 'Answers go on the record', 'Any candidate can answer, dated and public. Until one does, the record shows that too.'],
+  ['future', 'Nov 3', 'Election Day', 'Your vote picks one of them. <a href="#">Find where you vote</a>'],
+  ['future', 'Jan 3, 2027', 'The record goes into office', 'Their votes join the record. <span class="next-tag">Next:</span> each vote set beside the asks they answered, and the ones they didn’t.', ['<span class="who-next" aria-hidden="true">?</span>']]
+];
+$('tl').innerHTML = T.map(t => '<li class="' + t[0] + '"><span class="dot"></span><span class="when role-metadata-sans sec">' + t[1] + '</span><h3 class="role-ui-heading">' + t[2] + '</h3><p class="role-body">' + t[3] + '</p>' + (t[4] ? '<div class="faces">' + t[4].join('') + '</div>' : '') + '</li>').join('');
+
+const I = DATA.incumbent;
+$('svWho').innerHTML = face(mgp) + '<div><span class="n role-body">' + mgp.name + '</span><span class="role-metadata-sans sec">' + mgp.meta + ' · ' + DATA.code + '</span></div>';
+$('svSaid').textContent = I.said; $('svSaidSrc').textContent = I.saidSrc;
+$('svVote').textContent = I.vote; $('svBill').textContent = I.bill; $('svRoll').textContent = I.roll;
+$('svCount').textContent = f(I.votes) + ' House votes on her record.';
+$('bCount').textContent = f(DATA.bills); $('bLeg').textContent = DATA.legislatures;
+$('billScroll').innerHTML = DATA.recentBills.map(b => '<a class="billcard material-thin" href="#"><span class="role-designation">' + b[0] + '</span><span class="role-designation code">' + b[1] + '</span>' +
+  '<span class="steps" aria-hidden="true">' + [0, 1, 2, 3, 4].map(i => '<i class="' + (i < b[2] ? 'done' : i === b[2] ? 'now' : '') + '"></i>').join('') + '</span>' +
+  '<span class="txt role-metadata-sans">' + b[3] + '</span><span class="when role-caption sec">' + b[4] + '</span></a>').join('');
+// one Co-sign plate per card; the ask the hero card already plates takes button-secondary
+$('asks').innerHTML = DATA.asks.map(a => '<article class="askcard material-regular"><div class="ac-in"><div class="ac-eyebrow"><span class="role-designation">' + a.level + '</span></div>' +
+  '<h3 class="role-ui-heading"><a href="#">' + a.title + '</a></h3><p class="role-body desc">' + a.desc + '</p></div>' +
+  '<div class="ac-foot"><div class="mom"><div class="stat"><span class="role-stat-card ink-n">' + f(a.count) + '</span><span class="role-metadata-sans sec">co-signs</span></div>' +
+  '<span class="badge role-metadata-sans sec"><i class="ph ph-trend-up ink-n" aria-hidden="true"></i>' + a.badge + '</span></div>' +
+  '<span class="role-metadata-sans sec">Last signed ' + a.lastSigned + '</span>' +
+  (a.title === mAsk[0] ? '<button class="btn2 material-regular">Co-sign</button>' : '<button class="role-action">Co-sign</button>') + '</div></article>').join('');
+
+/* the loop */
+$('hubN').textContent = f(DATA.racesSent);
+$('stAsk').innerHTML = '<span class="role-designation">US</span> ' + DATA.ask;
+$('stCrowd').innerHTML = '<i></i>'.repeat(DATA.district);
+$('stCrowdL').textContent = DATA.district + ' in ' + DATA.code;
+$('stSent').textContent = DATA.code + ' · Oct 16 and ' + DATA.sentAt + ' · to both campaigns';
+const E = (t) => { const a = t * Math.PI / 180; return [(500 + 400 * Math.cos(a)).toFixed(1), (320 - 240 * Math.sin(a)).toFixed(1)]; };
+$('arcs').outerHTML = [[60, 30], [-30, -60], [-120, -150], [150, 120]].map(([a, b]) => { const [x1, y1] = E(a), [x2, y2] = E(b);
+  return '<path d="M' + x1 + ' ' + y1 + ' A400 240 0 0 1 ' + x2 + ' ' + y2 + '" marker-end="url(#ah)"/>'; }).join('');
+
+/* the doors' peeks */
+$('pkCampL').textContent = DATA.packet.length + ' asks from voters in ' + DATA.code + ' are waiting on an answer from both campaigns.';
+$('pkOrgL').textContent = 'Rein In ICE, by House district, ' + DATA.sentAt;
+const maxD = DATA.byDistrict[0][1];
+$('pkOrg').innerHTML = DATA.byDistrict.map(r => '<li><span class="role-designation">' + r[0] + '</span><span class="bar"><i style="width:' + (100 * r[1] / maxD).toFixed(0) + '%"></i></span><b class="role-metadata-sans">' + r[1] + '</b></li>').join('');
+const H = DATA.hr7008;
+$('pkPa').innerHTML = '<span class="role-metadata-sans"><span class="role-designation">' + H.bill + '</span> ' + H.title + '</span>' +
+  '<div style="display:grid;gap:var(--space-1)"><div class="roll"><i style="flex:' + H.yea + '"></i><i style="flex:' + H.nay + '"></i></div><div class="roll-l role-caption sec"><span>Yea ' + H.yea + '</span><span>Nay ' + H.nay + '</span></div></div>' +
+  '<span class="role-metadata-sans sec">Passed the House ' + H.date + '. Named in lobbying reports by ' + H.clients + ' clients, including ' + H.named.slice(0, -1).join(', ') + ' and ' + H.named.slice(-1) + '.</span>';
+</script>
+</body>
+</html>

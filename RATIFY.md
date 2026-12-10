@@ -1203,6 +1203,27 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **ruled (in part):** Jason, 2026-12-10 (relayed by the voyager #1036 session): the binary delivered/gathering tilegram ships by the close, and per-district co-sign counts are allowed there, scoped to the close; asks are already the subject of that section. The scale itself is still open.
 - **blocks:** a count scale needs a Deepspace aggregate of public co-signs or co-signers per House district; none exists publicly yet
 
+### Live green ink on `material-thin`
+- **kind:** two readings
+- **found:** design-reviewer, 2026-12-10. The register table gives Live `material-thin`, and the palette rule puts green counts there. `color.green-ink-is-one-token` excuses only `--ink-success` on `material-regular` or thicker, and says a thinner material reopens the question. The Commons tally and “+38 today” sit on thin.
+- **evidence:** `preview/surface-commons.html`, top-right of the card near the top of the band, worst pixel: light 4.89:1 at 390 and 4.94:1 at 1440, dark 7.40:1 and 7.56:1. The 2026-12-10 sweep (glass over the aurora only) measured `material-thin` at 4.73:1 worst, light 1440, top-left lobe.
+- **proposes:** either extend the carve-out to `material-thin` with the light scheme binding (4.73:1 clears 4.5:1 by a thin margin), or move Live ask cards to `material-regular`. Render a Live ask card on both materials at the brightest light lobe and rule.
+- **blocks:** nothing shipped; any Live surface putting a count on thin glass
+
+### A dot-per-person crowd row: a meter or a mark
+- **kind:** spec silent
+- **found:** design-reviewer, 2026-12-10. `preview/home-record.html`, station “Counted where you live”: one `--color-momentum-soft` dot per co-signer on `material-regular`. Meters and ribbons are exempt from the non-text floor; marks are held to 3:1.
+- **evidence:** light 2.49:1 at 390 and 1440, dark 7.3:1. The count printed beside it (“28 in WA-3”) measures 5.38:1 and carries the number.
+- **proposes:** rule whether a dot row is a meter (exempt, the printed count carries it) or a mark. If it's a mark, render the dots in `--ink-success` against `--color-momentum-soft` and compare.
+- **blocks:** nothing
+
+### A green trend glyph beside a neutral phrase
+- **kind:** spec silent
+- **found:** design-reviewer, 2026-12-10. Ask cards in `preview/home-record.html` put a green `ph-trend-up` beside “Most co-signed” and “Active this week” in `--text-secondary`. The `BroadcastIcon` ruling makes a glyph green only on a report line; nothing covers a trend glyph. A rank or recency badge counts no crowd by itself.
+- **evidence:** not rendered: Phosphor loads from unpkg, which the headless renders blocked.
+- **proposes:** rule whether a trend glyph takes its line's ink. The proposal is that it does, because the badge reports a rank, not a counted crowd.
+- **blocks:** nothing
+
 ## Needs a person — cannot close from inside the toolchain
 
 Not a ratification queue. These do not resolve by deciding; they resolve by

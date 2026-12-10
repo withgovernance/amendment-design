@@ -8,6 +8,16 @@ keeping. See `DESIGN.md` → **Governance**.
 
 ---
 
+## 2026-12-10 (v2026.12.10.3) — A crowd is people
+
+**Decided (Jason, 2026-12-10, from Paper "Org page" boards 09 and 13):** momentum ink counts people. A count of events, groups or places takes `--text-primary`, even beside a people count. `registers.live.palette-rule` says so.
+
+**Why.** The palette rule puts green where a crowd is counted, and a crowd is people. Letting green spread to anything a crowd produced (events, groups, places) would make every stat row green and drain the report colour of meaning. The boards already disagreed with each other, with events green on 09 and groups neutral on 13. This picks 13.
+
+**Also closed:** "Green ink on a marketing section divider". `registers.marketing-is-outside-the-table` has licensed green eyebrows on sales pages since 2026-10-17, and v2026.12.10.2 restated the licence. Whether one page may mix eyebrow inks is a separate open entry.
+
+---
+
 ## 2026-12-10 (v2026.12.10.2) — No green on a promise; the reach glyph's ink
 
 **Decided (Jason, 2026-12-10, from `preview/orgs-pay-earn.html` in both inks, both schemes, 390 and 1440):** an earn line is a rate on money nobody has earned yet, so it takes `--text-primary` semibold, not `--ink-success`. `registers.marketing-is-outside-the-table` now says its licence for green ink covers structural accents (eyebrows, step numerals, selection rings), not claims. The same ruling settles the reward glyph: `BroadcastIcon` takes its line's ink, and goes green alone only on a report line where reach has landed.

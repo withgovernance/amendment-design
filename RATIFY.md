@@ -359,15 +359,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **blocks:** nothing
 
 
-### Green ink on a marketing section divider
-- **kind:** two readings
-- **found:** every section eyebrow on the MCP sales page except “Where the data comes from” is set in `--ink-success`, while `role-label-caps` is defined in `--text-secondary`. One reading: `registers.marketing-is-outside-the-table` licenses green ink. The other: the fill rule still binds marketing, and green ink is a report, which an eyebrow isn't.
-- **evidence:** Paper “MCP Sales”, four boards, every section head.
-- **proposes:** render a section head in both inks, both schemes, then rule
-- **blocks:** nothing
-- **measured (design-reviewer, element-paint contrast, voyager `/mcp` 2026-10-28 and `/data` 2026-11-03, 1440):** band eyebrows in `--ink-success` on `material-thin` 5.09–5.11:1 light, 8.35–8.54:1 dark. On the bare aurora, the hero eyebrow measured 4.30:1 light on `/mcp` (ships in `--text-secondary`) and 4.72–4.93:1 light, 7.86–8.75:1 dark on `/data`; the “4/4” score 4.83:1 light.
-- **also (2026-11-04, `/organizations`):** the org page's spec follows `/data`: band eyebrows take voyager's `EYEBROW_IN_SUCCESS_INK` switch (`components/mcp/sales/McpSalesSections.tsx`, currently on), the hero eyebrow stays in `--text-secondary`. One ruling covers both pages; the switch is the only edit either needs.
-
 ### A sentence-case qualifier opposite a card heading
 - **kind:** spec silent
 - **found:** the Alerts inbox card's header sets “Inbox” on the left and “Bills you follow” opposite it in `role-metadata-sans`. Hard rule 7 makes a labelled status opposite a heading a rail in `role-label-caps`, and `chrome-sites-are-closed` allows that role only on the divider and the status stamp. The qualifier is neither a count nor a status.
@@ -958,13 +949,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** ratify as written, with two questions to rule on. (1) “No spend yet” claims there was no spend. With no LD-2 filed, the spend is unreported, not zero, so “No report yet” would say what the record holds. (2) Does “Q3” carry its year? The period-label rule in the hosted-card governance names the year (“2026 · Q1–Q3”), and on a card read in January, “Q3” alone is ambiguous.
 - **blocks:** nothing.
 
-### Is a count of events a crowd
-- **kind:** unowned default
-- **found:** Paper “Org page”, board 09 (day-of-action hub). The stat row sets the event count in `--ink-success` beside the people count; board 13 sets “local groups” in `--text-primary`. `registers.live.palette-rule` names co-signs, endorsements and tallies, not counts of events, groups or places.
-- **evidence:** design-reviewer computed styles on boards 09 and 13 at 1440 light.
-- **proposes:** “Momentum ink counts people. A count of events, groups or places beside a people count takes `--text-primary`.” Render 09's stat row both ways in both schemes.
-- **blocks:** nothing
-
 ### A review queue's per-row decision
 - **kind:** spec silent
 - **found:** Paper “Org page”, board 12 (org admin). Each host row carries Decline, Ask and Approve; `components.row-action` covers one repeated action per row. The board now draws all three as quiet row actions, Approve at `--sans-semibold` in `--text-primary`, no plates.
@@ -1238,6 +1222,7 @@ they stop reading as actionable to the next session that opens this file.
 
 ## Recently ratified
 
+- v2026.12.10.3: momentum ink counts people; counts of events, groups or places take `--text-primary` (`registers.live.palette-rule`). Green section eyebrows on marketing were already licensed.
 - v2026.12.10.2: no green ink on a rate or a promise, even on marketing (`registers.marketing-is-outside-the-table`); earn lines take `--text-primary` semibold. The reach glyph takes its line’s ink and goes green only where reach has landed.
 - v2026.12.10.1: a candidate’s answer is not a green site; the on-the-record line has no leading dot (`registers.live.palette-rule`).
 - v2026.12.10: `--ink-success` on `material-regular` or thicker needs no plate in the aurora band (`color.green-ink-is-one-token`); light is the binding scheme. Entry points now state the exception.

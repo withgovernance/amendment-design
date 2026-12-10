@@ -3,7 +3,7 @@
 # PROVENANCE — check this before citing anything below.
 #
 # canonical-repo: withgovernance/amendment-design
-# spec-version:   v2026.12.10.2
+# spec-version:   v2026.12.10.3
 # authored-in:    Claude Design project 151c8ef0-0bee-488c-a286-bb4aeda9470b
 #
 # This file has TWO homes, which is the condition that produced every drift in
@@ -3732,6 +3732,10 @@ registers:
       Its label and its date mark it. The green dot it carried measured
       under the non-text floor in light on the bare aurora, and it put a
       report colour on a fact no crowd produced.
+      A CROWD IS PEOPLE (RATIFIED 2026-12-10, decided by Jason from the org
+      day-of-action hub boards). Momentum ink counts people: co-signers,
+      endorsers, members who acted. A count of events, groups or places,
+      even beside a people count, takes --text-primary.
   reading:
     rooms: [archive]
     material: material-regular

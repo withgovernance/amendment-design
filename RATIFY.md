@@ -1188,13 +1188,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **ruled (in part):** Jason, 2026-12-10 (relayed by the voyager #1036 session): the binary delivered/gathering tilegram ships by the close, and per-district co-sign counts are allowed there, scoped to the close; asks are already the subject of that section. The scale itself is still open.
 - **blocks:** a count scale needs a Deepspace aggregate of public co-signs or co-signers per House district; none exists publicly yet
 
-### Live green ink on `material-thin`
-- **kind:** two readings
-- **found:** design-reviewer, 2026-12-10. The register table gives Live `material-thin`, and the palette rule puts green counts there. `color.green-ink-is-one-token` excuses only `--ink-success` on `material-regular` or thicker, and says a thinner material reopens the question. The Commons tally and “+38 today” sit on thin.
-- **evidence:** `preview/surface-commons.html`, top-right of the card near the top of the band, worst pixel: light 4.89:1 at 390 and 4.94:1 at 1440, dark 7.40:1 and 7.56:1. The 2026-12-10 sweep (glass over the aurora only) measured `material-thin` at 4.73:1 worst, light 1440, top-left lobe.
-- **proposes:** either extend the carve-out to `material-thin` with the light scheme binding (4.73:1 clears 4.5:1 by a thin margin), or move Live ask cards to `material-regular`. Render a Live ask card on both materials at the brightest light lobe and rule.
-- **blocks:** nothing shipped; any Live surface putting a count on thin glass
-
 ### A dot-per-person crowd row: a meter or a mark
 - **kind:** spec silent
 - **found:** design-reviewer, 2026-12-10. `preview/home-record.html`, station “Counted where you live”: one `--color-momentum-soft` dot per co-signer on `material-regular`. Meters and ribbons are exempt from the non-text floor; marks are held to 3:1.
@@ -1221,6 +1214,7 @@ they stop reading as actionable to the next session that opens this file.
 
 ## Recently ratified
 
+- v2026.12.10.8: the `--ink-success` glass carve-out extends to `material-thin` or thicker (light binds at 4.74:1).
 - v2026.12.10.7: `messaging.boilerplate.short`, the footer cut, leads with the record and carries no ballot line (MESSAGING.md Boilerplate).
 - v2026.12.10.6: display rungs are fluid, one clamp each; `role-display-section` scales (28px to 40px) only under `data-register="marketing"`, fixed 24px in the product.
 - v2026.12.10.5: `role-body-lead` takes `--sans-light` (`typography.body-lead`). Its sm step, a callout variant and its measure are still open.

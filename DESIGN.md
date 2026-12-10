@@ -3,7 +3,7 @@
 # PROVENANCE — check this before citing anything below.
 #
 # canonical-repo: withgovernance/amendment-design
-# spec-version:   v2026.12.10.7
+# spec-version:   v2026.12.10.8
 # authored-in:    Claude Design project 151c8ef0-0bee-488c-a286-bb4aeda9470b
 #
 # This file has TWO homes, which is the condition that produced every drift in
@@ -91,16 +91,21 @@ color:
     Two steps lighter was rejected: near the titles' luminance and saturated,
     it made counts the loudest thing on a card and haloed on dark.
     Consumers set green ink with the token and never write the switch.
-    CARD GLASS IS A SUFFICIENT GROUND FOR IT: on material-regular or thicker,
+    CARD GLASS IS A SUFFICIENT GROUND FOR IT: on material-thin or thicker,
     --ink-success needs no plate under a card's count or report line, inside
     the aurora band or out. RE-MEASURED 2026-12-10 (re-confirmed by Jason) on
     material-regular cards across the band, page content hidden so only the
     aurora sits behind the glass, worst pixel: LIGHT is the binding scheme,
     5.27:1 at the top-left lobe at 1440 and 5.28:1 at 390; dark 6.58:1 and
     6.74:1. The 2026-10-17 figure (6.86:1, dark named as the worst case)
-    does not reproduce. The carve-out is this
-    one token: every other coloured ink still needs --canvas in the band.
-    A thinner material re-opens the question.
+    does not reproduce. EXTENDED TO material-thin 2026-12-10 (decided by
+    Jason), so Live keeps its thin glass and green on its tallies: measured
+    the same way on a dense grid across the band, LIGHT binds at 4.74:1 at
+    1440 and 4.78:1 at 390; dark 5.95:1 and 6.11:1. The margin over 4.5:1 is
+    narrow, so ANY change to the aurora band or to material-thin's opacity
+    re-measures this before it ships. The carve-out is this one token: every
+    other coloured ink still needs --canvas in the band. A material thinner
+    than material-thin re-opens the question.
   ink-ground-is-a-placement: >-
     RATIFIED 2026-08-28. ON THE LIVE CANVAS, CONTRAST IS A FUNCTION OF WHERE
     THE ELEMENT SITS, NOT OF THE TOKEN PAIR. The canvas carries the aurora,
@@ -294,7 +299,7 @@ color:
       semantic hue as text — status, error, success, a stamp, a count —
       needs an opaque plate, and inside the aurora band it needs one
       regardless of scheme. ONE EXCEPTION, measured: --ink-success on
-      material-regular or thicker (green-ink-is-one-token).
+      material-thin or thicker (green-ink-is-one-token).
       This is trap 3 collecting: the rule had no specimen, so it was wrong
       somewhere, and it was wrong exactly where it was most confidently
       cited.

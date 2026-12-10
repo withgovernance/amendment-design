@@ -8,6 +8,16 @@ keeping. See `DESIGN.md` → **Governance**.
 
 ---
 
+## 2026-12-10 (v2026.12.10.8) — Green ink holds on Live's thin glass
+
+**Decided (Jason, 2026-12-10):** the `--ink-success` carve-out in `color.green-ink-is-one-token` covers `material-thin` or thicker, not only `material-regular`. Green counts on a Live card (the Commons tally, a day's gain) need no plate.
+
+**Why.** The Live register's material is `material-thin`, and its palette rule puts green counts there, so the regular-only carve-out left every Live tally out of rule. Measured on a dense grid across the aurora band with page content hidden, worst pixel: light binds at 4.74:1 at 1440 and 4.78:1 at 390; dark 5.95:1 and 6.11:1. Every point clears 4.5:1. Moving Live cards to `material-regular` would have cost Live the lighter glass that marks it apart from reading surfaces; neutral counts would have cost the crowd its green.
+
+**Retires** "material-regular or thicker" as the bound. The margin is narrow, so a change to the aurora band or to `material-thin`'s opacity re-measures this rule before it ships.
+
+---
+
 ## 2026-12-10 (v2026.12.10.7) — The footer boilerplate leads with the record
 
 **Decided (Jason, 2026-12-10):** `messaging.boilerplate.short` is “Amendment is a nonpartisan record of U.S. law. Every section of the U.S. Code and the C.F.R. traces to the bill that changed it, the roll calls that passed it and the companies that lobbied on it. Read it on the web, inside Claude or in your own product through our API. Amendment never sells its members’ data.”

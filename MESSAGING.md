@@ -1,6 +1,6 @@
 # Amendment message architecture
 
-**Status: ratified at v2026.11.05, decided by Jason 2026-11-05; Audiences and Headline revised at v2026.12.09; the footer boilerplate decided at v2026.12.10.7.** Each section shows what was **in use** (with its source), where sources **conflicted**, and the **decision**. Lines marked *draft to test* are approved for use until buyer evidence confirms or replaces them. Tactical sections with no decision line (dinner-party, elevator pitch, boilerplate, backgrounder) are drafts derived from the decided strategy. The file versions with `DESIGN.md`’s `spec-version`, and `/ratify` is its one writer.
+**Status: ratified at v2026.11.05, decided by Jason 2026-11-05; Audiences and Headline revised at v2026.12.09; the footer boilerplate decided at v2026.12.10.7; the lede revised at v2026.12.12.** Each section shows what was **in use** (with its source), where sources **conflicted**, and the **decision**. Lines marked *draft to test* are approved for use until buyer evidence confirms or replaces them. Tactical sections with no decision line (dinner-party, elevator pitch, boilerplate, backgrounder) are drafts derived from the decided strategy. The file versions with `DESIGN.md`’s `spec-version`, and `/ratify` is its one writer.
 
 Strategic sections decide; tactical sections derive from them.
 
@@ -117,6 +117,7 @@ Internal, unifies the team: what we do, for whom, how, and the value.
 - **Superseded 2026-11-23** (was decided 2026-11-05): “What you asked for, what they promised, how they voted. One record.”
 - **Decided (Jason, 2026-11-23), replacing the 2026-11-05 headline and order:** `messaging.headline`: “Current, cited U.S. law and who lobbied on it.” `messaging.lede`: “The U.S. Code, the C.F.R. and every bill in Congress. Each section traces to the bill that changed it, the roll calls that passed it and the companies that lobbied on it. Inside Claude or your product, through the MCP or the API.” The homepage’s primary act is connecting the MCP; Data & API pricing is the secondary. Constituents keep one line and mostly arrive through ask pages and the bot (`messaging.value.constituents`).
 - **Decided (Jason, 2026-12-09):** the homepage leads with `legal-data` plus the free follow-a-bill path, with no `organizations` pitch until the organizations page relaunches (see Audiences).
+- **Decided (Jason, 2026-12-10):** `messaging.lede` names state codes: “The U.S. Code, the C.F.R., most state codes and every bill in Congress. Each federal section traces to the bill that changed it, the roll calls that passed it and the companies that lobbied on it. Inside Claude or your product, through the MCP or the API.” Prod holds parsed state codes for every state but Tennessee, some partial; drop “most” when they are complete. The traces sentence says federal because lobbying data is federal LDA.
 - **Open:** the tagline and `<title>` following the hero (candidate “Cite the law. See who lobbied on it.”); the copy for the 2026-12-09 boards; whether the category line stays on the homepage. Tracked in `RATIFY.md`.
 
 ## Benefits

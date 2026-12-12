@@ -8,6 +8,16 @@ keeping. See `DESIGN.md` → **Governance**.
 
 ---
 
+## 2026-12-12 (v2026.12.12) — The lede names state codes
+
+**Decided (Jason, 2026-12-10):** `messaging.lede` is “The U.S. Code, the C.F.R., most state codes and every bill in Congress. Each federal section traces to the bill that changed it, the roll calls that passed it and the companies that lobbied on it. Inside Claude or your product, through the MCP or the API.”
+
+**Why.** Production holds parsed state codes for every state but Tennessee, some partial, and the lede named only federal law. “Most” stays until the state codes are complete. The traces sentence says “federal” because the lobbying data is federal LDA filings, so a state section has no lobbying trace to show.
+
+**Retires** the 2026-11-23 lede. **Conformance owed by voyager:** the home hero cites `messaging.lede`.
+
+---
+
 ## 2026-12-10 (v2026.12.10.10) — A glyph takes its line's ink
 
 **Decided (Jason, 2026-12-10, from an ask card's rank badge with the trend glyph in `--ink-success` and in the badge's `--text-secondary`, both schemes, 390):** the trend glyph on a rank or recency badge takes its line's ink. Generalised in the icon section: a glyph is green only where its line reports a crowd or a landing.

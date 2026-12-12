@@ -3,7 +3,7 @@
 # PROVENANCE — check this before citing anything below.
 #
 # canonical-repo: withgovernance/amendment-design
-# spec-version:   v2026.12.12
+# spec-version:   v2026.12.12.1
 # authored-in:    Claude Design project 151c8ef0-0bee-488c-a286-bb4aeda9470b
 #
 # This file has TWO homes, which is the condition that produced every drift in
@@ -1550,6 +1550,14 @@ typography:
                             # secondary ink on the dark band at 390; normal read as
                             # body set larger. Dark takes the same weight.
       lineHeight: 1.5
+      measure: measure.lead  # in the role, with text-wrap: pretty (2026-12-12)
+      callout: >-
+        A CALLOUT TO A SECOND AUDIENCE under the lead ("Here for your own
+        district? Follow a bill...") is role-body-lead in --text-primary:
+        the same size and weight, the ink step alone marks the turn to
+        another reader. Not role-body: at body size under the lead it read
+        as fine print. RATIFIED 2026-12-12, decided by Jason from both,
+        both schemes, 390 and 1440.
     body:
       family: sans
       size: 1rem
@@ -1796,6 +1804,17 @@ spacing:
       fix: a number at the top of a realistic band is an ANNOTATION problem;
       an unreachable number would have been a WIDTH problem. The width is
       fine, here and at 28rem.
+    lead:  "max-width: min(34rem, 100%)"           # role-body-lead carries it; see below
+    lead-is-in-the-role: >-
+      RATIFIED 2026-12-12, decided by Jason from preview/lead-callout.html
+      with and without the measure, both schemes, 390 and 1440. THE LEAD'S
+      MEASURE IS PART OF THE ROLE: role-body-lead carries measure.lead and
+      text-wrap: pretty, so no page chooses the lead's line. MEASURED with
+      the homepage lede and a section lead in Archivo light: first line 59
+      and 64 characters at 1440 (the clamp's top size), 38 and 47 at 390,
+      where the container binds first. Uncapped, the same lede ran 138 at
+      1440. A centred layout adds margin-inline: auto; it never widens the
+      measure. Re-derive the rem if the lead's size or face changes.
     print: "6.5in"                                # paper takes its measure from the margin, not a count
     # OPEN — SANS BODY COPY HAS NO COUNTED MEASURE. `body` above (28rem) was
     # counted in NEWSREADER. Grading sans copy against a serif count

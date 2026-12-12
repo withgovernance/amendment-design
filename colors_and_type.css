@@ -556,6 +556,9 @@
      in secondary ink on the dark band at 390. */
   font-weight: var(--sans-light);  line-height: 1.5;
   color: var(--text-secondary);
+  /* spacing.measure.lead-is-in-the-role (2026-12-12): 59–64 characters at 1440. */
+  max-width: min(34rem, 100%);
+  text-wrap: pretty;
 }
 .role-body {
   font-family: var(--font-sans);

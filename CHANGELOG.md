@@ -8,6 +8,18 @@ keeping. See `DESIGN.md` → **Governance**.
 
 ---
 
+## 2026-12-12 (v2026.12.12.1) — The lead carries its measure; a callout is the lead in primary ink
+
+**Decided (Jason, 2026-12-12, from `preview/lead-callout.html`, both schemes, 390 and 1440):**
+- `role-body-lead` carries `measure.lead` (34rem) and `text-wrap: pretty`. A centred layout adds `margin-inline: auto`.
+- A callout to a second audience under the lead is `role-body-lead` in `--text-primary`.
+
+**Why.** Voyager left the lead's line to each page, and `/asks` ended up uncapped between sm and lg. Uncapped, the homepage lede ran 138 characters at 1440; at 34rem it runs 59 to 64, and the container binds first at 390. The callout at body size under an 18–20px lead read as fine print and gave the hero three sizes in a row; at the lead's size, the ink step alone marks the turn to a different reader.
+
+**Retires** hand-set measures on the lead and the open questions on the `role-body-lead` entry. **Conformance owed by voyager:** the `lead` helper (`components/home/lead.ts`) becomes `role-body-lead`, a utility carrying the clamp, `--sans-light`, `--text-secondary`, the measure and `text-wrap: pretty`; callouts take it with `--text-primary`.
+
+---
+
 ## 2026-12-12 (v2026.12.12) — The lede names state codes
 
 **Decided (Jason, 2026-12-10):** `messaging.lede` is “The U.S. Code, the C.F.R., most state codes and every bill in Congress. Each federal section traces to the bill that changed it, the roll calls that passed it and the companies that lobbied on it. Inside Claude or your product, through the MCP or the API.”

@@ -199,19 +199,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** hoist a casing key into DESIGN.md (sentence case outside proper nouns) and a title separator rule. Render the tab title and an OG card at truncation width with " - ", " · " and ": ". Candidate: "Amendment: Your demands, on the record".
 - **blocks:** nothing
 
-### No role-body-lead utility in voyager
-- **kind:** spec ahead
-- **found:** voyager #943 hero sub. DESIGN.md defines `body-lead` for marketing lead paragraphs, but voyager has no `role-body-lead`, so the hero sub hand-types its type.
-- **evidence:** computed style on the hero sub at 4c67998a
-- **proposes:** record it as a Known Divergence; voyager adds the utility
-- **blocks:** nothing
-- **more evidence (voyager `/data`, 2026-11-03):** the `lead` helper renders 18px at both widths, where `body-lead` steps to 1.25rem at sm.
-- **update (2026-12-10, voyager PR 1036 `home-connection-map`):** this is now two readings, not only spec ahead. Voyager's `lead` constant (`components/home/lead.ts`, used on the home page, `/pricing`, `/data` and `/organizations`) rendered `body-lead`'s extralight at 18px in secondary ink, and the session reports it reads thin in Archivo. Its uncommitted stopgap sets `lead` to weight 400, secondary, 18px; that is a divergence from `typography.body-lead` until ruled. One home page had three intro styles: 200/secondary/18px, 400/secondary/16px and 400/primary/16px. Questions to rule from renders (Archivo, both schemes, 390 and 1440, 200 vs 400 and 18 vs 20 at sm):
-  1. ~~the weight~~ ruled v2026.12.10.5: `--sans-light`, both schemes.
-  2. ~~the sm step~~ ruled v2026.12.10.6: one clamp, 18px to 20px.
-  3. a callout lead in `--text-primary` (“Here for your own district?”): a variant of the role, or `role-body` primary.
-  4. measure and `text-wrap: pretty`: in the role or left to the caller. See “No sans intro role or counted sans measure”.
-
 ### Columns inside a card: aligned rows, or independent stacks
 - **kind:** unowned default
 - **found:** the same card puts two candidates side by side at ≥34rem of container width. A missing statement is shorter than a quote, so the two "No answer yet" slots land at different heights.
@@ -306,6 +293,7 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **found:** voyager `asks-delivery-rail`, the `/asks` index lede: `--text-secondary` at `text-sm`, hand-typed, capped at `--measure-body` from lg up and uncapped between sm and lg. `body-lead` is serif marketing copy, and the measure tokens count serif lines. Nothing names a sans page intro or its line.
 - **evidence:** voyager-6e renders, both schemes, 390/1024/1440: `/private/tmp/claude-501/-Users-jason-git-voyager/de21042d-e7e6-4509-a94f-cec8582cb783/scratchpad/railC/` and `…/review/` (design-reviewer's pass, with `measure.json`). Related: “No role-body-lead utility in voyager” and “Hero lede measure beside a side panel”.
 - **proposes:** a sans intro role (or a ruling that a page intro under a sans h1 takes `role-body` in secondary ink), plus a measure for it at every width
+- **narrowed (v2026.12.12.1):** `body-lead` is sans and carries `measure.lead`, so a marketing intro is settled. Still open: a product page intro under a sans h1, such as the `/asks` lede at `text-sm`.
 - **blocks:** nothing
 
 ### The wordmark's weight at chrome size
@@ -1187,6 +1175,28 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** a single-hue sequential scale of five steps from the primary ramp, by token, with a legend; never green (fill rule), never party red/blue.
 - **ruled (in part):** Jason, 2026-12-10 (relayed by the voyager #1036 session): the binary delivered/gathering tilegram ships by the close, and per-district co-sign counts are allowed there, scoped to the close; asks are already the subject of that section. The scale itself is still open.
 - **blocks:** a count scale needs a Deepspace aggregate of public co-signs or co-signers per House district; none exists publicly yet
+- **ruled (Jason, 2026-12-11):** the home close keeps a district map. Asks still exist in the product and the map is the page's nod to them. Constituent demand joined to the record is the part that scales: a page for organizations and constituents follows once letter delivery exists, and a full org offering after that. The map is the close's subject, not hero proof, so the 2026-11-10 co-sign ruling doesn't remove it. Still open: the close's copy never mentions the map, and the legend's “Still gathering” state barely shows (design-reviewer, 2026-12-11); see also “The closing tagline on a page with no orgs and no campaigns”. A close line that says who receives the asks must follow delivery as it stands (Jason, 2026-12-11): asks go to the incoming officials-elect now, and to sitting officials after January 1, 2027. Word it so it stays true across that switch, or swap it by date.
+
+### The home's “What ties it together” section names the join, not a network
+- **kind:** spec silent → a decided copy key awaiting /ratify
+- **found:** the live section (voyager `components/home/record/RecordHomeSections.tsx`, `RecordHomeSections` ~190–210) heads “The record only a network can build.” over a lede that names “two layers” it never identifies and a third (asks and co-signs by district) that nothing in the section draws. The fan below shows two layers, law and lobbying money, joined through one bill. The heading claims what makes the record network-only (permission, districts: Positioning, “What only we have”), which the home page has chosen not to pitch (Audiences, 2026-12-09; the 2026-11-10 co-sign ruling). This closes “Home page handoff boards”, decided item 2: the third-layer line is cut.
+- **evidence:** amendment.app at 1440 and 390, both schemes, 2026-12-11 (design-reviewer pass). Three options were rendered in prose: A name the join, B draw the third layer, C cut the section.
+- **decided (Jason, 2026-12-11): option A.** Proposed `messaging.home.joined`:
+  - eyebrow: “The record, joined”
+  - heading: “Every bill, tied to the law it changed and the money behind it.”
+  - lede: “Statutes, bills and lobbying filings are public, but they’re kept in separate places. We join them, so one bill shows every section of code it amended and every company that lobbied on it.”
+  The fan stays. Its sub-label “Public · kept joined” and the sub-heading “One bill, the law it changed, the money behind it” go, because the section head now says both. The fan's labelled nodes, its caption's “among them” names and the 390 list name the same sections and companies, and include the hero map's (12 U.S.C. § 1701x, Home Depot) so the hero path reads as one strand of the full set.
+- **open for /ratify:** confirm the key name and copy into MESSAGING.md (Headline section or a Home section), and drop the network/third-layer lede from the handoff boards' record. The reversed fan (one code section → every bill that amended it) was offered as a stronger variant and not chosen.
+- **blocks:** nothing; voyager ships the copy now with a TODO citing the key, per Jason's decision
+
+### The home hero's eyebrow speaks to the buyer, not the category
+- **kind:** spec silent → a decided copy key awaiting /ratify
+- **found:** the hero eyebrow renders `messaging.category` (“A nonpartisan, permissioned civic network”) above `messaging.headline`. The category is right for the long term, but it means nothing yet to the `legal-data` buyer the homepage serves first, nothing in the hero shows a network, and at 390 it wraps to two lines.
+- **evidence:** live hero with four candidates swapped in, 1440 and 390, light (A also dark), 2026-12-11: A “A nonpartisan record of U.S. law”, B “Legal data for AI teams”, C no eyebrow, D “U.S. law and lobbying, over MCP”.
+- **decided (Jason, 2026-12-11), then revised the same day in the voyager `home-joined-copy` session after a buyer-reader comparison:** `messaging.home.eyebrow` is “Legal data with the money attached”. A (“A nonpartisan record of U.S. law”) was the first pick; “An MCP server for U.S. law” was declined because Amendment holds more than law. The category (Positioning, decided 2026-11-05) is unchanged; the homepage doesn't name it. This closes Headline's open item “whether the category line stays on the homepage”.
+- **open for /ratify:** `messaging.boilerplate.short` still opens “Amendment is a nonpartisan record of U.S. law”, the wording the eyebrow moved away from. Keep the footer as decided 2026-12-10, or reopen it.
+- **open for /ratify (also):** write the key into MESSAGING.md (Headline) and strike the open item.
+- **blocks:** nothing; voyager ships it in the `home-joined-copy` PR with a TODO citing the key
 
 ## Needs a person — cannot close from inside the toolchain
 
@@ -1200,6 +1210,8 @@ they stop reading as actionable to the next session that opens this file.
 
 ## Recently ratified
 
+- v2026.12.12.1: `role-body-lead` carries `measure.lead` (34rem) and `text-wrap: pretty`; a callout under the lead is the lead in `--text-primary`.
+- v2026.12.12: `messaging.lede` names most state codes (MESSAGING.md Headline).
 - v2026.12.10.10: a glyph takes its line's ink; a rank badge's trend glyph is `--text-secondary`.
 - v2026.12.10.9: a row of one dot per co-signer is a meter: `--color-momentum-soft`, exempt from 3:1, with the count printed beside it.
 - v2026.12.10.8: the `--ink-success` glass carve-out extends to `material-thin` or thicker (light binds at 4.74:1).

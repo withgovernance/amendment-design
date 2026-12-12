@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Type" name="Type — lead callout and measure" subtitle="Ratified v2026.12.12.1 (default, ?v=a): the callout is role-body-lead in --text-primary; the role carries measure.lead · ?v=b the rejected role-body callout · ?wide drops the measure · ?dark" viewport="1440x1100" -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amendment specimen — lead callout and measure</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+/* typography.body-lead callout and spacing.measure.lead-is-in-the-role (v2026.12.12.1).
+   ?wide overrides the role’s measure to show the uncapped line. */
+body { margin: 0; }
+.wrap { box-sizing: border-box; max-width: var(--container-wide); margin: 0 auto; padding: var(--space-12) var(--space-4); position: relative; z-index: 1; }
+@media (min-width: 64rem) { .wrap { padding: var(--space-16) var(--space-8); } }
+h1, h2, p { margin: 0; }
+.tag { display: block; margin-bottom: var(--space-3); color: var(--text-secondary); }
+.lead { margin-top: var(--space-4); }
+[data-wide] .lead { max-width: none; }
+section + section { margin-top: var(--space-16); }
+.callout { margin-top: var(--space-8); color: var(--text-primary); }
+[data-wide] .callout { max-width: none; }
+.callout a { color: inherit; text-underline-offset: 0.2em; }
+.variant { position: fixed; top: 8px; right: 8px; z-index: 5; }
+</style>
+</head>
+<body class="amendment-app">
+<p class="variant role-caption" id="vlabel"></p>
+<div class="wrap" data-register="marketing">
+  <section>
+    <span class="tag role-caption">Marketing · hero, lead, then a callout to a second audience</span>
+    <h1 class="role-display-hero">Current, cited U.S. law and who lobbied on it.</h1>
+    <p class="role-body-lead lead">The U.S. Code, the C.F.R., most state codes and every bill in Congress. Each federal section traces to the bill that changed it, the roll calls that passed it and the companies that lobbied on it.</p>
+    <p class="callout" id="callout">Here for your own district? <a href="#">Follow a bill</a> and we’ll tell you when it moves, free.</p>
+  </section>
+  <section>
+    <span class="tag role-caption">Marketing · section, lead, callout</span>
+    <h2 class="role-display-section">Where the data comes from</h2>
+    <p class="role-body-lead lead">Every record links to its official source, and every section of law to the bill that last changed it.</p>
+    <p class="callout" id="callout2">Building on it? <a href="#">Read the API docs</a>.</p>
+  </section>
+</div>
+<script>
+const q = new URLSearchParams(location.search);
+const v = (q.get('v') || 'a').toLowerCase();
+for (const id of ['callout', 'callout2']) document.getElementById(id).classList.add(v === 'b' ? 'role-body' : 'role-body-lead');
+if (q.has('wide')) document.body.dataset.wide = '';
+if (q.has('dark')) document.documentElement.classList.add('dark');
+document.getElementById('vlabel').textContent = (v === 'b' ? 'B · role-body, primary' : 'A · role-body-lead, primary') + (q.has('wide') ? ' · no measure' : '');
+</script>
+</body>
+</html>

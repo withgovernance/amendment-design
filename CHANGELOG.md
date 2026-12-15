@@ -8,6 +8,16 @@ keeping. See `DESIGN.md` → **Governance**.
 
 ---
 
+## 2026-12-14 (v2026.12.14.3) — The lede under a canvas heading is the lead
+
+**Decided (Jason):** the paragraph under a `role-display-hero` or `role-display-section` on the canvas is `role-body-lead`, in every section (`typography.roles.body-lead.use`). A lede inside a container keeps `role-body`. When a card loses its shell, its lede moves to the lead along with its heading's move to serif.
+
+**Why:** rendered on `preview/home-grounds.html` (`?lede=lead|serif`) at 390 and 1440 in both schemes. At 1440, `role-body-serif` reads small under a serif section heading, and it would have given the hero one lede style and every section below it another. The spec defined the lead's size, weight and measure but never said where it applies.
+
+**Retires:** the sans `--text-secondary` container voice for a lede on the canvas.
+
+---
+
 ## 2026-12-14 (v2026.12.14.2) — The aurora is the page's ground
 
 **Decided (Jason):** the aurora is one fixed layer inset to the viewport, behind the whole page, marketing included (`the-aurora-is-the-page-ground`). It doesn't stop with the hero, fade out, or stretch over the page as it scrolls.

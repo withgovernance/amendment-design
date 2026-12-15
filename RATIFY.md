@@ -796,13 +796,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** once Jason approves the boards, the hero's headline and lede become entries (or replace `messaging.headline` and `messaging.lede`).
 - **blocks:** voyager citing keys on the rebuilt home
 
-### Card copy left on the canvas when its shell is removed
-- **kind:** unowned default
-- **found:** on the home board without the org pitch, the legal/AI card lost its shell and now sits on the canvas. Its heading is serif. Its lede is still sans in `--text-secondary`, the voice used inside a container. Hard rule 6 covers headings only.
-- **evidence:** Paper Marketing Pages `01M61ZPHHVGQ26KXYFQ3FAFBJZ/Pb4`, “Home — 1440 · no org pitch (2026-12-09)” › Readers › Copy (design-reviewer, 2026-12-09)
-- **proposes:** render the lede two ways, as `role-body-serif` and as `role-body-lead`, side by side, and rule.
-- **blocks:** the voyager home-page handoff (Readers section)
-
 ### Home page, round 2: the network layer and the callout for individuals (`messaging.dataset.district-demand`, new `messaging.individuals`)
 - **kind:** spec silent → new copy on a decided surface
 - **found:** Jason’s second round, 2026-12-09, relayed by amendment-growth: cut “After November 3” (asks go to officeholders since 11-03; campaign framing returns for 2027–28 on campaign and election pages). Rebuild “Written by the network” so it carries the network point alone: district demand joined to the bill, the law, the lobbying, the official and the vote. Add a low-priority callout for the SEO-acquired individual, below the legal/AI offer, never competing with Connect the MCP, folding in the one free link.
@@ -1091,6 +1084,7 @@ they stop reading as actionable to the next session that opens this file.
 
 ## Recently ratified
 
+- v2026.12.14.3: `typography.roles.body-lead.use`. The lede under any canvas heading is role-body-lead; a lede inside a container is role-body.
 - v2026.12.14.2: `the-aurora-is-the-page-ground`. The aurora is one fixed viewport layer behind the whole page; cards off the hero take `material-regular`. Closes the dark-material entry.
 - v2026.12.14.1: write-ups of decided entries: `profilesSocialVideo`; a secondary beside a CTA takes 48; a depicted third-party UI takes that party's values; `messaging.home.eyebrow` and `messaging.home.joined`. Closed as settled: law stamp vocabulary, hosted vote bars, depicted chat frame, sample-question chips. Routed to voyager: the momentum badge's caps, the hero secondary act. 19 entries parked.
 - v2026.12.14: interface versus explanation. `registers.explanation-is-outside-the-table` replaces the marketing entry; explanation motion is free in kind within four bounds; the bill marquee drifts, the /data carousel advances only on a click, and explainer loops keep their own values.

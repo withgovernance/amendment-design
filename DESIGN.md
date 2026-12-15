@@ -3,7 +3,7 @@
 # PROVENANCE — check this before citing anything below.
 #
 # canonical-repo: withgovernance/amendment-design
-# spec-version:   v2026.12.14.2
+# spec-version:   v2026.12.14.3
 # authored-in:    Claude Design project 151c8ef0-0bee-488c-a286-bb4aeda9470b
 #
 # This file has TWO homes, which is the condition that produced every drift in
@@ -1551,6 +1551,13 @@ typography:
                             # body set larger. Dark takes the same weight.
       lineHeight: 1.5
       measure: measure.lead  # in the role, with text-wrap: pretty (2026-12-12)
+      use: >-
+        THE LEDE UNDER A CANVAS HEADING (RATIFIED 2026-12-14, Jason). The
+        paragraph that introduces a role-display-hero or role-display-section
+        on the canvas is role-body-lead, in the hero and in every section
+        below it. A lede inside a container (a card, a panel) takes
+        role-body. When a card's shell is removed, its lede becomes
+        role-body-lead along with its heading's move to serif.
       callout: >-
         A CALLOUT TO A SECOND AUDIENCE under the lead ("Here for your own
         district? Follow a bill...") is role-body-lead in --text-primary:

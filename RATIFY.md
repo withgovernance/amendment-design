@@ -495,13 +495,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** render the lede in serif and in `role-body` secondary, both schemes, and rule
 - **blocks:** nothing
 
-### Is a full-bleed material band a container
-- **kind:** two readings
-- **found:** `/organizations` spec §4.5 sets the pay/earn column heads in `role-ui-heading`, which reads the full-bleed `material-thin` band as a container (hard rule 6). `/data` reads it as canvas: its bands carry serif `role-display-section` heads (`McpSalesSections.tsx`, `Section band`). By the second-card test, a sibling entry could join under “What you pay for”, so the heads are the page's outline. The design-reviewer's read: an edge-to-edge band with no frame is canvas.
-- **evidence:** `preview/orgs-pay-earn.html` default (serif `role-display-section`) against `?h=sans` (`role-ui-heading`), both schemes, 390 and 1440.
-- **proposes:** state that a full-bleed band with no inset ring is canvas for heading placement, so its heads are serif at the rung of their outline depth.
-- **blocks:** nothing; the specimen draws serif
-
 ### Monogram initials have no role or token
 - **kind:** unowned default
 - **found:** the org card's monogram (initials in a square tile on `--wash-yours`, with a `--border-subtle` ring) has hand-picked size, ink and fill. `components.avatar.initials` rules that initials take no uppercase role and centre optically, but names no size, type or ground for an organization's square tile, as opposed to a person's disc. The invite board in Paper “MCP Sales” draws the same tile by hand.
@@ -1077,6 +1070,7 @@ they stop reading as actionable to the next session that opens this file.
 
 ## Recently ratified
 
+- v2026.12.15.2: `serif-belongs-to-the-canvas`. A full-bleed band with no inset ring is canvas; its heads are serif.
 - v2026.12.15.1: `typography.roles.display-section.wrap`. Section headings take `text-wrap: balance`, as the hero does.
 - v2026.12.15: `spacing.rhythm.section-y-is-one-gap`. Section-y is 64 / 96 (md) / 128 (lg), one gap between sections, never doubled. Adds `--space-24`.
 - v2026.12.14.4: `spacing.measure.placement`. From `sm` a measured block centres or pairs; hero, intros and close are one centred column; no wider centred measure.

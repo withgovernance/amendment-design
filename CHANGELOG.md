@@ -8,6 +8,14 @@ keeping. See `DESIGN.md` → **Governance**.
 
 ---
 
+## 2026-12-15 (v2026.12.15.2) — A full-bleed band is canvas
+
+**Decided (Jason):** a material band that runs edge to edge with no inset ring is canvas for heading placement, so its heads are serif at the rung of their outline depth (`typography.serif-belongs-to-the-canvas`). An inset or ringed band is a container.
+
+**Why:** rendered on `preview/orgs-pay-earn.html`, default against `?h=sans`, at 1440. Set as `role-ui-heading`, the pay/earn column heads matched the bold run-ins under them and the columns lost their heads. `/data`'s bands already ship serif heads; `/organizations` spec §4.5 conforms.
+
+---
+
 ## 2026-12-15 (v2026.12.15.1) — Section headings balance
 
 **Decided (Jason):** `role-display-section` takes `text-wrap: balance`, as `role-display-hero` already does (`typography.roles.display-section.wrap`).

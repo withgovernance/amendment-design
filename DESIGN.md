@@ -3,7 +3,7 @@
 # PROVENANCE — check this before citing anything below.
 #
 # canonical-repo: withgovernance/amendment-design
-# spec-version:   v2026.12.15.1
+# spec-version:   v2026.12.15.2
 # authored-in:    Claude Design project 151c8ef0-0bee-488c-a286-bb4aeda9470b
 #
 # This file has TWO homes, which is the condition that produced every drift in
@@ -837,6 +837,13 @@ typography:
       contents, reads as odd, because the card is furniture and its header
       labels the furniture.
       THE ONE CARVE-OUT, so the rule does not strip the product of its voice:
+      A FULL-BLEED BAND IS CANVAS (RATIFIED 2026-12-15, Jason). A material
+      band that runs edge to edge with no inset ring is not a container for
+      this rule: its heads are serif, at the display rung of their outline
+      depth, as `/data`'s bands ship. A band inset from the edge or ringed
+      is a container. Measured on preview/orgs-pay-earn.html (`?h=sans`):
+      as role-ui-heading the column heads shrank to the size of the bold
+      run-ins under them, and the columns lost their heads.
       A CONTAINER WHOSE CONTENT IS THE DOCUMENT IS NOT FURNITURE. A bill
       page, statutory text, the Receipt, a quoted excerpt — those are the
       record, their content is serif, and their headings stay serif. THE

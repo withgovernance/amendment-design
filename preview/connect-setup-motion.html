@@ -108,6 +108,8 @@ ol, ul { padding: 0; list-style: none; }
 .legend { display: flex; flex-direction: column; gap: var(--space-3); padding-top: var(--space-5); }
 .legend li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: var(--space-2); color: var(--text-secondary); }
 .legend li b { color: var(--text-primary); font-weight: var(--sans-semibold); }
+/* The disc centres on the first line's capitals, not its line box: measured, the capitals' centre sits 0.5px above it. */
+.legend li > .pin { align-self: start; margin-top: -0.5px; }
 .legend .n { font-family: var(--font-mono); font-size: 0.75rem; width: 1.25rem; height: 1.25rem; border-radius: 50%; display: grid; place-items: center;
   box-shadow: inset 0 0 0 1px var(--border-subtle); color: var(--text-primary); margin-top: 2px; }
 .pin { display: inline-grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 50%; font-family: var(--font-sans); font-weight: var(--sans-semibold); font-size: 0.75rem;
@@ -148,17 +150,19 @@ section.more-sec { padding-top: var(--space-16); }
 .limit { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-2); }
 .limit p { color: var(--text-secondary); }
 
-.trouble { overflow: hidden; }
+.trouble { overflow: hidden; max-width: 42rem; margin-inline: auto; }  /* the card takes the text's measure, the section head's width, so it holds no empty half */
 .trouble details + details { border-top: 1px solid var(--border-subtle); }
 .trouble summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: var(--space-4);
   min-height: 3.5rem; padding: var(--space-3) var(--space-5); font-weight: var(--sans-semibold); }
 .trouble summary::-webkit-details-marker { display: none; }
-.trouble summary:hover { background: rgb(0 0 0 / 3%); }
-.dark .trouble summary:hover { background: rgb(255 255 255 / 4%); }
+/* Hover tints the item as one unit: closed, that is the question; open, the question and its answer together,
+   so the answer never starts at the edge of a band. .is-hover stands in for :hover in renders. */
+.trouble details:has(summary:hover), .trouble details.is-hover { background: rgb(0 0 0 / 3%); }
+.dark .trouble details:has(summary:hover), .dark .trouble details.is-hover { background: rgb(255 255 255 / 4%); }
 .trouble summary .caret { margin-left: auto; color: var(--text-secondary); font-size: 16px; flex-shrink: 0; transition: rotate 200ms var(--ease-standard); }
 .trouble details[open] .caret { rotate: 180deg; }
 @media (prefers-reduced-motion: reduce) { .trouble summary .caret { transition: none; } }
-.trouble .fix { padding: 0 var(--space-5) var(--space-5); color: var(--text-secondary); max-width: 42rem; }
+.trouble .fix { padding: 0 var(--space-5) var(--space-5); color: var(--text-secondary); }
 
 .support { padding-top: var(--space-16); color: var(--text-secondary); }
 a.link-text, .link-text { color: var(--text-primary); text-decoration: underline; text-decoration-color: var(--text-tertiary); text-underline-offset: 4px; }
@@ -221,8 +225,10 @@ a.link-text, .link-text { color: var(--text-primary); text-decoration: underline
 .wstep.is-active .num { background: var(--text-primary); color: var(--canvas); box-shadow: none; }
 .wstep.is-done .num { color: var(--text-secondary); }
 .wstep .wbody { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
-.wstep .wbody > .seek + .more { margin-top: calc(-1 * var(--space-3)); }
-.seek { all: unset; box-sizing: border-box; cursor: pointer; display: block; min-height: 2rem; padding-top: 4px; font-weight: var(--sans-normal); color: var(--text-primary); border-radius: var(--radius-sm); }
+.wstep .wbody > .seek + .more { margin-top: calc(-1 * var(--space-3) - 4px); }  /* hangs from the title's line, past its bottom padding */
+/* A button centres its content in its box, so the title fills the 2rem row exactly (4px + one 24px line + 4px):
+   any slack would drop a one-line title below the numeral. */
+.seek { all: unset; box-sizing: border-box; cursor: pointer; display: block; min-height: 2rem; padding-block: 4px; font-weight: var(--sans-normal); color: var(--text-primary); border-radius: var(--radius-sm); }
 .wstep.is-active .seek { font-weight: var(--sans-semibold); }
 .seek:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
 
@@ -240,12 +246,13 @@ a.link-text, .link-text { color: var(--text-primary); text-decoration: underline
 .walk.open .win-wrap { padding: 0; }
 
 /* ---- depicted hosts. Values are each host's own; this repo owns no host token.
-   Claude: voyager's host-claude utility. ChatGPT: approximated, unverified —
-   read @openai/apps-sdk-ui variables-primitive.css before ship. ---- */
+   The windows abstract how each host works, not exact replicas: their colours only need to read as that host.
+   Claude: voyager's host-claude utility. ChatGPT: near its app (one ground for sidebar and thread, black in dark).
+   --host-sel is the selected row. ---- */
 .h-claude { --host-ground: #f5f4ed; --host-side: #efeee6; --host-raised: #ffffff; --host-text-primary: #141413; --host-text-secondary: #3d3d3a; --host-text-tertiary: #73726c; --host-border: rgb(31 30 29 / 15%); }
 .dark .h-claude { --host-ground: #262624; --host-side: #1f1e1d; --host-raised: #30302e; --host-text-primary: #faf9f5; --host-text-secondary: #c2c0b6; --host-text-tertiary: #9c9a92; --host-border: rgb(222 220 209 / 15%); }
-.h-gpt { --host-ground: #ffffff; --host-side: #f9f9f9; --host-raised: #ffffff; --host-text-primary: #0d0d0d; --host-text-secondary: #5d5d5d; --host-text-tertiary: #8f8f8f; --host-border: rgb(0 0 0 / 10%); }
-.dark .h-gpt { --host-ground: #212121; --host-side: #181818; --host-raised: #303030; --host-text-primary: #ececec; --host-text-secondary: #b4b4b4; --host-text-tertiary: #8f8f8f; --host-border: rgb(255 255 255 / 12%); }
+.h-gpt { --host-ground: #fcfcfc; --host-side: #fcfcfc; --host-sel: #efefef; --host-raised: #ffffff; --host-text-primary: #0d0d0d; --host-text-secondary: #5d5d5d; --host-text-tertiary: #7a7a7a; --host-border: rgb(0 0 0 / 10%); }
+.dark .h-gpt { --host-ground: #000000; --host-side: #000000; --host-sel: #1a1a1a; --host-raised: #1b1b1b; --host-text-primary: #ffffff; --host-text-secondary: #c9c9c9; --host-text-tertiary: #8f8f8f; --host-border: rgb(255 255 255 / 12%); }
 
 .win { container-type: inline-size; position: relative; display: flex; flex-direction: column; height: 26rem; border: 1px solid var(--host-border); border-radius: 0.75rem; overflow: hidden;
   background: var(--host-ground); color: var(--host-text-primary); font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; box-shadow: var(--shadow-floating, none); }
@@ -258,7 +265,7 @@ a.link-text, .link-text { color: var(--text-primary); text-decoration: underline
 .side { position: relative; width: 11rem; flex-shrink: 0; background: var(--host-side); border-right: 1px solid var(--host-border); display: flex; flex-direction: column; gap: 2px; padding: 10px 8px; box-sizing: border-box; }
 .si { display: flex; align-items: center; gap: 10px; min-height: 34px; padding: 0 10px; border-radius: 8px; font-size: 14px; color: var(--host-text-secondary); }
 .si i { font-size: 18px; flex-shrink: 0; }
-.si.sel { background: var(--host-border); color: var(--host-text-primary); }
+.si.sel { background: var(--host-sel, var(--host-border)); color: var(--host-text-primary); }
 .side .sp { flex: 1; }
 .ava { width: 24px; height: 24px; border-radius: 50%; background: var(--host-text-primary); color: var(--host-ground); display: grid; place-items: center; font-size: 12px; font-weight: 600; flex-shrink: 0; }
 .wmain { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 20px; gap: 14px; box-sizing: border-box; }
@@ -397,7 +404,7 @@ a.link-text, .link-text { color: var(--text-primary); text-decoration: underline
     <div class="rail">
       <div class="rail-head">
         <h2 class="role-ui-heading" id="rail-h">Add it in Claude</h2>
-        <button class="playbtn role-metadata-sans" type="button" aria-pressed="false"><i class="ph ph-pause" aria-hidden="true"></i><span>Pause</span></button>
+        <button class="playbtn role-metadata-sans" type="button"><i class="ph ph-pause" aria-hidden="true"></i><span>Pause</span></button>
       </div>
 
       <ol class="wsteps role-body" data-steps="claude">
@@ -670,6 +677,8 @@ const CLAUDE = "m4.714 15.956 4.717-2.647.079-.2307-.079-.1275h-.2307l-.7893-.04
 
 const q = new URLSearchParams(location.search);
 if (q.has('dark')) document.documentElement.classList.add('dark');
+// ?trouble=open-hover opens the second item and shows it hovered, for renders.
+if (q.get('trouble') === 'open-hover') { const d = document.querySelectorAll('.trouble details')[1]; d.open = true; d.classList.add('is-hover'); }
 // ?layout=card restores the boxed stage for comparison.
 if (q.get('layout') === 'card') { const w = document.querySelector('.walk'); w.classList.remove('open'); w.classList.add('card', 'material-regular'); }
 if (q.has('open')) document.querySelectorAll('details').forEach(d => d.open = true);
@@ -843,9 +852,9 @@ function syncBtn() {
   playbtn.hidden = !show;
   const state = !playing || userPaused ? 'stopped' : held() ? 'held' : 'running';
   playbtn.dataset.state = state;
-  playbtn.setAttribute('aria-pressed', String(state !== 'running'));
   playbtn.querySelector('i').className = 'ph ' + (state === 'running' ? 'ph-pause' : 'ph-play');
-  playbtn.querySelector('span').textContent = { running: 'Pause', held: 'Paused', stopped: 'Play' }[state];
+  // The label is the verb a press performs, never the state: Pause and Paused read as one word.
+  playbtn.querySelector('span').textContent = state === 'running' ? 'Pause' : state === 'held' || (playing && userPaused) ? 'Resume' : 'Play';
   if (state === 'held') {
     stage.dataset.held = '';
     stage.querySelector('.held-note .why').textContent = keyFocused() && !stage.matches(':hover') ? 'Tab away to resume' : 'Move away to resume';

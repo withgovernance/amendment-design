@@ -949,6 +949,13 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** render six cards (with “Follow” folded into the troubleshooting or the briefs table), eight cards, and the orphan, at 768 and 1440, and rule whether a grid of cards must fill its last row.
 - **blocks:** nothing
 
+### Sketched host screens in an explainer
+- **kind:** spec silent
+- **found:** `preview/connect-setup-motion.html`. The /connect walkthrough draws each client's own setup screens: Claude's settings and connector dialog, a Claude Code terminal, and ChatGPT's plugin form. A cursor clicks through them in step with the rail. Each window takes its host's colours and type and carries the caption “A sketch of each screen, not a screenshot”. Governance, “Conversation hosts”, covers an Amendment card inside a host. It does not cover us drawing the host's own interface. The depicted consent dialog's Approve is a neutral `--host-text-primary` plate, not `color.action`, because a pictured button can't be pressed.
+- **evidence:** `?client=claude|code|chatgpt&step=0..3`, 1440 and 390 (in a 390px iframe), both schemes. A live run at 1440 holds a 27-second loop that pauses on hover, focus or the control. Under reduced motion it doesn't autoplay, and a tapped step cuts to its frame.
+- **proposes:** rule that an explainer may sketch a host's interface in the host's colours and type, with a caption saying it is a sketch, with no Amendment action colour inside it, and with labels checked against the live client before ship. The ChatGPT colours are approximated until they are read from `@openai/apps-sdk-ui`.
+- **blocks:** the /connect walkthrough in voyager
+
 ## Parked: surfaces not being built
 
 Parked 2026-12-14 (Jason): Amendment isn’t running ballot or where-to-vote features, and the home rebuild removed the surfaces the rest were found on. These stay as written. Move one back to Open when its surface returns.

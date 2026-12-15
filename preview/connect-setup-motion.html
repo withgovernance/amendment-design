@@ -150,7 +150,7 @@ section.more-sec { padding-top: var(--space-16); }
 .limit { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-2); }
 .limit p { color: var(--text-secondary); }
 
-.trouble { overflow: hidden; }
+.trouble { overflow: hidden; max-width: 42rem; margin-inline: auto; }  /* the card takes the text's measure, the section head's width, so it holds no empty half */
 .trouble details + details { border-top: 1px solid var(--border-subtle); }
 .trouble summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: var(--space-4);
   min-height: 3.5rem; padding: var(--space-3) var(--space-5); font-weight: var(--sans-semibold); }
@@ -160,7 +160,7 @@ section.more-sec { padding-top: var(--space-16); }
 .trouble summary .caret { margin-left: auto; color: var(--text-secondary); font-size: 16px; flex-shrink: 0; transition: rotate 200ms var(--ease-standard); }
 .trouble details[open] .caret { rotate: 180deg; }
 @media (prefers-reduced-motion: reduce) { .trouble summary .caret { transition: none; } }
-.trouble .fix { padding: 0 var(--space-5) var(--space-5); color: var(--text-secondary); max-width: 42rem; }
+.trouble .fix { padding: 0 var(--space-5) var(--space-5); color: var(--text-secondary); }
 
 .support { padding-top: var(--space-16); color: var(--text-secondary); }
 a.link-text, .link-text { color: var(--text-primary); text-decoration: underline; text-decoration-color: var(--text-tertiary); text-underline-offset: 4px; }

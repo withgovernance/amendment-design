@@ -197,6 +197,19 @@ a.link-text, .link-text { color: var(--text-primary); text-decoration: underline
 .playbtn:hover { background: rgb(0 0 0 / 5%); color: var(--text-primary); }
 .dark .playbtn:hover { background: rgb(255 255 255 / 8%); }
 .playbtn i { font-size: 18px; }
+/* Held: the walkthrough waits while the reader's pointer or keyboard is on it. The control and a note on the
+   window both say so, so a stop never reads as a fault. */
+.playbtn[data-state="held"] { background: rgb(0 0 0 / 5%); color: var(--text-primary); }
+.dark .playbtn[data-state="held"] { background: rgb(255 255 255 / 8%); }
+.held-note { position: absolute; top: var(--space-2); right: var(--space-3); z-index: 4; display: inline-flex; align-items: center; gap: var(--space-2);
+  min-height: 1.75rem; padding: 0 var(--space-3); border-radius: var(--radius-full); background: var(--canvas); color: var(--text-primary);
+  box-shadow: var(--shadow-raised), inset 0 0 0 1px var(--border-subtle); opacity: 0; pointer-events: none;
+  transition: opacity 160ms var(--ease-standard) 120ms; }
+.held-note i { font-size: 16px; }
+.held-note .why { color: var(--text-secondary); }
+.walk[data-held] .held-note { opacity: 1; }
+@media (max-width: 47.99rem) { .held-note .why { display: none; } }
+@media (prefers-reduced-motion: reduce) { .held-note { transition: none; } }
 
 /* Steps become seek controls: the title is the button, the copy line stays a sibling. */
 .wsteps { display: flex; flex-direction: column; }
@@ -218,7 +231,13 @@ a.link-text, .link-text { color: var(--text-primary); text-decoration: underline
 
 .win-wrap { position: relative; padding: var(--space-6); display: flex; flex-direction: column; justify-content: center; min-width: 0; }
 @media (max-width: 47.99rem) { .win-wrap { padding: var(--space-4); } }
-.win-cap { display: flex; align-items: center; gap: var(--space-2); padding-top: var(--space-3); color: var(--text-secondary); justify-content: center; }
+/* Open layout: the steps and the window sit on the page's ground, side by side, with no card around them.
+   The window is the only raised surface; the rail reads as text beside it. */
+.walk.open { overflow: visible; gap: var(--space-8); }
+@media (min-width: 64rem) { .walk.open { grid-template-columns: 24rem minmax(0, 1fr); gap: var(--space-16); align-items: start; } }
+.walk.open .rail { padding: 0; border: 0; }
+@media (min-width: 64rem) { .walk.open .rail { padding-top: var(--space-4); } }
+.walk.open .win-wrap { padding: 0; }
 
 /* ---- depicted hosts. Values are each host's own; this repo owns no host token.
    Claude: voyager's host-claude utility. ChatGPT: approximated, unverified —
@@ -374,7 +393,7 @@ a.link-text, .link-text { color: var(--text-primary); text-decoration: underline
     </ul>
   </header>
 
-  <section class="walk stage card material-regular" aria-labelledby="rail-h">
+  <section class="walk stage open" aria-labelledby="rail-h">
     <div class="rail">
       <div class="rail-head">
         <h2 class="role-ui-heading" id="rail-h">Add it in Claude</h2>
@@ -410,6 +429,7 @@ a.link-text, .link-text { color: var(--text-primary); text-decoration: underline
     </div>
 
     <div class="win-wrap" aria-hidden="true">
+      <p class="held-note role-metadata-sans"><i class="ph ph-pause"></i><b>Paused</b><span class="why">Move away to resume</span></p>
       <!-- ============ Claude Desktop / claude.ai (schematic) ============ -->
       <div class="win h-claude" data-win="claude">
         <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Claude</span></div>
@@ -529,7 +549,6 @@ a.link-text, .link-text { color: var(--text-primary); text-decoration: underline
 
       <svg class="cursor" viewBox="0 0 24 24"><path d="M4 2.5 L19 12.2 L12.4 13.4 L9.3 19.8 Z"/></svg>
       <span class="ring"></span>
-      <p class="win-cap role-caption">A sketch of each screen, not a screenshot</p>
     </div>
   </section>
 
@@ -651,6 +670,8 @@ const CLAUDE = "m4.714 15.956 4.717-2.647.079-.2307-.079-.1275h-.2307l-.7893-.04
 
 const q = new URLSearchParams(location.search);
 if (q.has('dark')) document.documentElement.classList.add('dark');
+// ?layout=card restores the boxed stage for comparison.
+if (q.get('layout') === 'card') { const w = document.querySelector('.walk'); w.classList.remove('open'); w.classList.add('card', 'material-regular'); }
 if (q.has('open')) document.querySelectorAll('details').forEach(d => d.open = true);
 document.querySelectorAll('[data-mark="claude"]').forEach(el => {
   el.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${CLAUDE}"/></svg>`;
@@ -670,7 +691,9 @@ const cursor = wrap.querySelector('.cursor');
 const ring = wrap.querySelector('.ring');
 const playbtn = document.querySelector('.playbtn');
 const STOP = Symbol('stop');
-let client = 'claude', token = 0, instant = false, userPaused = false, hoverPaused = false, inView = true, playing = false;
+let client = 'claude', token = 0, instant = false, userPaused = false, hoverPaused = false, override = false, inView = true, playing = false;
+// An explicit Play or step click outranks the hover hold until the pointer leaves.
+const held = () => hoverPaused && !override;
 const templates = {};
 document.querySelectorAll('.win').forEach(w => templates[w.dataset.win] = w.innerHTML);
 
@@ -683,7 +706,7 @@ async function wait(ms, tk) {
   let t = 0;
   while (t < ms) {
     if (tk !== token) throw STOP;
-    if (userPaused || hoverPaused || !inView) { await sleep(120); continue; }
+    if (userPaused || held() || !inView) { await sleep(120); continue; }
     await sleep(40); t += 40;
   }
   if (tk !== token) throw STOP;
@@ -818,21 +841,28 @@ async function seek(target, { play } = {}) {
 function syncBtn() {
   const show = !reduce.matches;
   playbtn.hidden = !show;
-  const running = playing && !userPaused;
-  playbtn.setAttribute('aria-pressed', String(!running));
-  playbtn.querySelector('i').className = 'ph ' + (running ? 'ph-pause' : 'ph-play');
-  playbtn.querySelector('span').textContent = running ? 'Pause' : 'Play';
+  const state = !playing || userPaused ? 'stopped' : held() ? 'held' : 'running';
+  playbtn.dataset.state = state;
+  playbtn.setAttribute('aria-pressed', String(state !== 'running'));
+  playbtn.querySelector('i').className = 'ph ' + (state === 'running' ? 'ph-pause' : 'ph-play');
+  playbtn.querySelector('span').textContent = { running: 'Pause', held: 'Paused', stopped: 'Play' }[state];
+  if (state === 'held') {
+    stage.dataset.held = '';
+    stage.querySelector('.held-note .why').textContent = keyFocused() && !stage.matches(':hover') ? 'Tab away to resume' : 'Move away to resume';
+  } else delete stage.dataset.held;
 }
 playbtn.addEventListener('click', () => {
-  if (!playing) { userPaused = false; seek(0, { play: true }); return; }
-  userPaused = !userPaused; syncBtn();
+  if (!playing) { userPaused = false; override = true; seek(0, { play: true }); return; }
+  if (held()) { override = true; syncBtn(); return; }   // Play while held: run now, pointer or not.
+  userPaused = !userPaused; if (!userPaused) override = true; syncBtn();
 });
 // (1) Pausable: hover or focus anywhere on the stage holds the walkthrough.
 // A pointer click leaves focus on the control but is not a keyboard visit, so it does not hold the stage.
 const keyFocused = () => !!stage.querySelector(':focus-visible');
-const holdCheck = () => { hoverPaused = stage.matches(':hover') || keyFocused(); };
-stage.addEventListener('pointerenter', () => hoverPaused = true);
-stage.addEventListener('pointerleave', holdCheck);
+const setHold = v => { hoverPaused = v; syncBtn(); };
+const holdCheck = () => setHold(stage.matches(':hover') || keyFocused());
+stage.addEventListener('pointerenter', () => setHold(true));
+stage.addEventListener('pointerleave', () => { override = false; holdCheck(); });
 stage.addEventListener('focusin', () => setTimeout(holdCheck, 0));
 stage.addEventListener('focusout', () => setTimeout(holdCheck, 0));
 new IntersectionObserver(es => es.forEach(e => inView = e.isIntersecting), { threshold: 0.25 }).observe(stage);
@@ -840,7 +870,7 @@ new IntersectionObserver(es => es.forEach(e => inView = e.isIntersecting), { thr
 // A step is a seek: a cut to its last frame, then the walkthrough plays on from the next step if it was playing.
 document.querySelectorAll('.seek').forEach(b => b.addEventListener('click', () => {
   const i = +b.dataset.seek;
-  if (playing && autoplayAllowed()) seek(i, { play: true }); else seek(i);
+  if (playing && autoplayAllowed()) { override = true; seek(i, { play: true }); } else seek(i);
 }));
 
 let firstPick = true;

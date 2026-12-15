@@ -246,12 +246,13 @@ a.link-text, .link-text { color: var(--text-primary); text-decoration: underline
 .walk.open .win-wrap { padding: 0; }
 
 /* ---- depicted hosts. Values are each host's own; this repo owns no host token.
-   Claude: voyager's host-claude utility. ChatGPT: approximated, unverified —
-   read @openai/apps-sdk-ui variables-primitive.css before ship. ---- */
+   The windows abstract how each host works, not exact replicas: their colours only need to read as that host.
+   Claude: voyager's host-claude utility. ChatGPT: near its app (one ground for sidebar and thread, black in dark).
+   --host-sel is the selected row. ---- */
 .h-claude { --host-ground: #f5f4ed; --host-side: #efeee6; --host-raised: #ffffff; --host-text-primary: #141413; --host-text-secondary: #3d3d3a; --host-text-tertiary: #73726c; --host-border: rgb(31 30 29 / 15%); }
 .dark .h-claude { --host-ground: #262624; --host-side: #1f1e1d; --host-raised: #30302e; --host-text-primary: #faf9f5; --host-text-secondary: #c2c0b6; --host-text-tertiary: #9c9a92; --host-border: rgb(222 220 209 / 15%); }
-.h-gpt { --host-ground: #ffffff; --host-side: #f9f9f9; --host-raised: #ffffff; --host-text-primary: #0d0d0d; --host-text-secondary: #5d5d5d; --host-text-tertiary: #8f8f8f; --host-border: rgb(0 0 0 / 10%); }
-.dark .h-gpt { --host-ground: #212121; --host-side: #181818; --host-raised: #303030; --host-text-primary: #ececec; --host-text-secondary: #b4b4b4; --host-text-tertiary: #8f8f8f; --host-border: rgb(255 255 255 / 12%); }
+.h-gpt { --host-ground: #fcfcfc; --host-side: #fcfcfc; --host-sel: #efefef; --host-raised: #ffffff; --host-text-primary: #0d0d0d; --host-text-secondary: #5d5d5d; --host-text-tertiary: #7a7a7a; --host-border: rgb(0 0 0 / 10%); }
+.dark .h-gpt { --host-ground: #000000; --host-side: #000000; --host-sel: #1a1a1a; --host-raised: #1b1b1b; --host-text-primary: #ffffff; --host-text-secondary: #c9c9c9; --host-text-tertiary: #8f8f8f; --host-border: rgb(255 255 255 / 12%); }
 
 .win { container-type: inline-size; position: relative; display: flex; flex-direction: column; height: 26rem; border: 1px solid var(--host-border); border-radius: 0.75rem; overflow: hidden;
   background: var(--host-ground); color: var(--host-text-primary); font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; box-shadow: var(--shadow-floating, none); }
@@ -264,7 +265,7 @@ a.link-text, .link-text { color: var(--text-primary); text-decoration: underline
 .side { position: relative; width: 11rem; flex-shrink: 0; background: var(--host-side); border-right: 1px solid var(--host-border); display: flex; flex-direction: column; gap: 2px; padding: 10px 8px; box-sizing: border-box; }
 .si { display: flex; align-items: center; gap: 10px; min-height: 34px; padding: 0 10px; border-radius: 8px; font-size: 14px; color: var(--host-text-secondary); }
 .si i { font-size: 18px; flex-shrink: 0; }
-.si.sel { background: var(--host-border); color: var(--host-text-primary); }
+.si.sel { background: var(--host-sel, var(--host-border)); color: var(--host-text-primary); }
 .side .sp { flex: 1; }
 .ava { width: 24px; height: 24px; border-radius: 50%; background: var(--host-text-primary); color: var(--host-ground); display: grid; place-items: center; font-size: 12px; font-weight: 600; flex-shrink: 0; }
 .wmain { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 20px; gap: 14px; box-sizing: border-box; }

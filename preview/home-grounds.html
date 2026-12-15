@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- @dsCard group="Surfaces" name="Home — grounds, dark cards, copy on the canvas" subtitle="RATIFY: where the aurora ends, dark material off the band, card copy left on the canvas. ?ground=a fixed viewport layer · b hero only, fading out · c page-long · ?card=regular|thick|raised · ?lede=lead|serif · ?align=left · ?dark" viewport="1440x900" -->
+<!-- @dsCard group="Surfaces" name="Home — grounds, dark cards, copy on the canvas" subtitle="RATIFY: where the aurora ends, dark material off the band, card copy left on the canvas. ?ground=a fixed viewport layer · b hero only, fading out · c page-long · ?card=regular|thick|raised · ?lede=lead|serif · ?align=left · ?sy=96|112|128 (lg rhythm) · ?symd=<px> (md rhythm) · ?dark" viewport="1440x900" -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -11,7 +11,10 @@ body { margin: 0; }
 h1, h2, h3, p { margin: 0; }
 .wrap { box-sizing: border-box; max-width: var(--container-wide); margin: 0 auto; padding: var(--space-16) var(--space-4); position: relative; z-index: 1; }
 @media (min-width: 40rem) { body:not([data-align="left"]) .wrap { text-align: center; } body:not([data-align="left"]) .wrap .role-body-lead, body:not([data-align="left"]) .wrap .role-body-serif { margin-inline: auto; } body:not([data-align="left"]) .acts { justify-content: center; } }
-@media (min-width: 64rem) { .wrap { padding: var(--space-32) var(--space-8); } }
+/* ?sy=<px>: section rhythm at lg. Sections share one padding between them (no adding): each takes padding-top, the last also padding-bottom. */
+.wrap { padding-block: var(--sy-sm, var(--space-16)) 0; } section.wrap:last-of-type { padding-bottom: var(--sy-sm, var(--space-16)); }
+@media (min-width: 48rem) { .wrap { --sy-sm: var(--sy-md, var(--space-24)); } }
+@media (min-width: 64rem) { .wrap { --sy-sm: var(--sy-lg, var(--space-32)); padding-inline: var(--space-8); } }
 .eyebrow { display: block; margin-bottom: var(--space-3); }
 .role-body-lead, .role-body-serif.lede { margin-top: var(--space-4); }
 .role-body-serif.lede { max-width: min(34rem, 100%); color: var(--text-secondary); text-wrap: pretty; }
@@ -58,7 +61,7 @@ html:not(.dark) [data-card="raised"] .card { background: #fff; box-shadow: inset
 <script>
 const q = new URLSearchParams(location.search);
 const g = q.get('ground') || 'a', c = q.get('card') || 'regular', l = q.get('lede') || 'lead';
-const b = document.body; b.dataset.ground = g; b.dataset.card = c; b.dataset.align = q.get('align') || 'centre';
+const b = document.body; if (q.get('sy')) b.style.setProperty('--sy-lg', q.get('sy') + 'px'); if (q.get('symd')) b.style.setProperty('--sy-md', q.get('symd') + 'px'); b.dataset.ground = g; b.dataset.card = c; b.dataset.align = q.get('align') || 'centre';
 if (q.has('dark')) document.documentElement.classList.add('dark');
 for (const el of document.querySelectorAll('.card')) if (c !== 'raised') el.classList.add('material-' + c);
 const rl = document.getElementById('readersLede'); rl.className = l === 'serif' ? 'role-body-serif lede' : 'role-body-lead';

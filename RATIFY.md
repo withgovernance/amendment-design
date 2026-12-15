@@ -502,13 +502,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** state that a full-bleed band with no inset ring is canvas for heading placement, so its heads are serif at the rung of their outline depth.
 - **blocks:** nothing; the specimen draws serif
 
-### Section spacing on desktop marketing pages
-- **kind:** production ahead
-- **found:** `/data` pads its sections 96px top and 112px bottom in the hero, and 112px on each band (`lg:py-28`); `--space-32`, named section-y desktop, is 128px. The `/organizations` specimens use `--space-32`, so they sit taller than the page they copy.
-- **evidence:** `McpSalesSections.tsx` `Section`, `McpHero`; `preview/orgs-pay-earn.html` and `preview/orgs-hero-thread.html` at 1440
-- **proposes:** either the marketing register gets its own section-y step that `/data` already ships, or `/data` conforms to `--space-32`
-- **blocks:** nothing
-
 ### Monogram initials have no role or token
 - **kind:** unowned default
 - **found:** the org card's monogram (initials in a square tile on `--wash-yours`, with a `--border-subtle` ring) has hand-picked size, ink and fill. `components.avatar.initials` rules that initials take no uppercase role and centre optically, but names no size, type or ground for an organization's square tile, as opposed to a person's disc. The invite board in Paper “MCP Sales” draws the same tile by hand.
@@ -1065,6 +1058,13 @@ Parked 2026-12-14 (Jason): Amendment isn’t running ballot or where-to-vote fea
 - **proposes:** render two versions: the single door folded into one column under the head, and the slot kept as is. Then rule.
 - **blocks:** the voyager home-page handoff (Close)
 
+### The site's standalone description leads with the record, not the category
+- **kind:** spec silent → a decided copy key awaiting /ratify
+- **found:** `SITE_CONFIG.description` (fallback meta description, web app manifest, Organization and WebSite JSON-LD) read “Amendment is a nonpartisan, permissioned civic network.”, and `messaging.meta-description` (2026-11-09) still leads with asks and candidates. Neither speaks to the `legal-data` buyer the homepage now serves.
+- **decided (Jason, 2026-12-15):** move the site description off the category. Voyager PR #1042 ships `messaging.metaDescription`: “The U.S. Code, the C.F.R., most state codes and every bill in Congress, each federal section traced to the bill that changed it and who lobbied on it.” (150 characters, under the 155 limit), and `SITE_CONFIG.description` reads it.
+- **open for /ratify:** write it into MESSAGING.md as the replacement for `messaging.meta-description`, recounted against the limit. Also decided (Jason, 2026-12-15): `messaging.boilerplate.short` becomes the PR #1042 footer text, “Amendment traces every section of the U.S. Code and the C.F.R. to the bill that changed it, the roll calls that passed it and the companies that lobbied on it. Read it on the web, inside Claude or in your own product through our API. Its name is the right it builds on: anyone can petition their government here, alongside neighbors who want the same thing.” (the petition sentence added by Jason the same day, option A of three rendered in the footer at 1440 and 390; it nods to asks without an org pitch and names no recipient, so it holds across the January 1, 2027 switch from officials-elect to sitting officials). It drops the 2026-12-10 opening (“Amendment is a nonpartisan record of U.S. law.”) and the “never sells its members’ data” line; /ratify replaces the 2026-12-10 text with it.
+- **blocks:** nothing
+
 ## Needs a person — cannot close from inside the toolchain
 
 Not a ratification queue. These do not resolve by deciding; they resolve by
@@ -1077,6 +1077,7 @@ they stop reading as actionable to the next session that opens this file.
 
 ## Recently ratified
 
+- v2026.12.15: `spacing.rhythm.section-y-is-one-gap`. Section-y is 64 / 96 (md) / 128 (lg), one gap between sections, never doubled. Adds `--space-24`.
 - v2026.12.14.4: `spacing.measure.placement`. From `sm` a measured block centres or pairs; hero, intros and close are one centred column; no wider centred measure.
 - v2026.12.14.3: `typography.roles.body-lead.use`. The lede under any canvas heading is role-body-lead; a lede inside a container is role-body.
 - v2026.12.14.2: `the-aurora-is-the-page-ground`. The aurora is one fixed viewport layer behind the whole page; cards off the hero take `material-regular`. Closes the dark-material entry.

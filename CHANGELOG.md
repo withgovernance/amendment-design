@@ -8,6 +8,16 @@ keeping. See `DESIGN.md` → **Governance**.
 
 ---
 
+## 2026-12-15 (v2026.12.15) — Section rhythm is one gap, in three steps
+
+**Decided (Jason):** section-y is 64px below `md`, 96px from `md` and 128px from `lg` (`spacing.rhythm`). It's the one space between adjacent sections' content: a section takes it above itself, and the last section below too, so two paddings never add. Adds `--space-24` to the stylesheet.
+
+**Why:** rendered on `preview/home-grounds.html` (`?sy=96|112|128`) at 1440. At 96 the next eyebrow crowds the cards above it; at 128 each section reads as its own block. The voyager home pads both sides of each section with `py-24` (a 192px gap), and `/data` ships 96–112. Both conform. `spacing.measure.placement` had already required steps at `md` and `lg`, which the old single `sm` bump contradicted.
+
+**Retires:** the `sm` bump straight to section-y-desktop (`py-16 sm:py-32`).
+
+---
+
 ## 2026-12-14 (v2026.12.14.4) — A measured block centres or pairs
 
 **Decided (Jason; agreed 2026-12-09):** on a marketing surface from `sm` up, a measured block centres on the container's axis or pairs with a sibling. It never sits alone at the left of a wide row (`spacing.measure.placement`). The hero, section intros and the close are one centred column from `sm`, with no two-column split at `lg`. Below `sm` everything is one left-aligned column. Section padding steps at `md` and `lg`, and adjacent sections' padding doesn't add.

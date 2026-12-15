@@ -366,7 +366,8 @@
   --space-10: 40px;
   --space-12: 48px;
   --space-16: 64px;   /* section-y mobile */
-  --space-32: 128px;  /* section-y desktop */
+  --space-24: 96px;   /* section-y tablet, from md */
+  --space-32: 128px;  /* section-y desktop, from lg */
 
   --container-tight:  48rem;   /* prose, conversation columns */
   --container-normal: min(31rem, 100%);   /* a prose page: measure.body + its gutters */

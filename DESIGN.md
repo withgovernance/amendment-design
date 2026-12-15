@@ -3,7 +3,7 @@
 # PROVENANCE — check this before citing anything below.
 #
 # canonical-repo: withgovernance/amendment-design
-# spec-version:   v2026.12.14.4
+# spec-version:   v2026.12.15
 # authored-in:    Claude Design project 151c8ef0-0bee-488c-a286-bb4aeda9470b
 #
 # This file has TWO homes, which is the condition that produced every drift in
@@ -1870,8 +1870,18 @@ spacing:
       one. Enforced by grep, not by reading: `\b[0-9.]+ch\b` outside quoted
       defects and `history/`.
   rhythm:
-    section-y-mobile: 64px
-    section-y-desktop: 128px
+    section-y-mobile: 64px     # --space-16, below md
+    section-y-tablet: 96px     # --space-24, from md
+    section-y-desktop: 128px   # --space-32, from lg
+    section-y-is-one-gap: >-
+      RATIFIED 2026-12-15 (Jason). Section-y is the ONE space between two
+      adjacent sections' content, never the sum of both sides' padding: a
+      section takes its rhythm above itself, and the last one takes it below
+      too. It steps at md and lg, as `spacing.measure.placement` requires.
+      WHY: rendered on preview/home-grounds.html (`?sy=96|112|128`) at 1440.
+      At 96 the next section's eyebrow crowds the cards above it; at 128
+      each section reads as its own block. The voyager home's `py-24` on
+      both sides made a 192px gap, and `/data` ships 96-112; both conform.
     card-gap: 12px
 
 breakpoints:
@@ -1888,8 +1898,8 @@ breakpoints:
 
   # Mobile / desktop boundary used by the rhythm tokens above:
   # "mobile" = below sm (i.e. < 640px). "desktop" = sm and above.
-  # Use section-y-mobile by default, then bump to section-y-desktop
-  # at the sm: breakpoint (e.g. py-16 sm:py-32).
+  # Section rhythm steps at md and lg (spacing.rhythm): section-y-mobile,
+  # section-y-tablet from md:, section-y-desktop from lg:.
   mobile-boundary: "< sm (i.e. < 640px)"
   desktop-boundary: ">= sm (i.e. >= 640px)"
 

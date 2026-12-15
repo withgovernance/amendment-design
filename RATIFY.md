@@ -187,13 +187,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** render the bill card's title and the inbox row's title both ways at 390 and 1440, then say which face a record title takes inside a card or row
 - **blocks:** nothing
 
-### A marketing header at phone width
-- **kind:** spec silent
-- **found:** MCP sales page. At 390 the nav links are hidden and there's no menu control, so a phone visitor can't navigate. No spec entry covers a marketing header.
-- **evidence:** Paper “MCP Sales” (`app.paper.design/file/01M61ZPHHVGQ26KXYFQ3FAFBJZ`), four boards: light and dark, 390 and 1440, 390 boards.
-- **proposes:** render a menu control against a two-link header at 390, both schemes, and add a marketing-header entry
-- **blocks:** shipping the page at phone width
-
 ### Does components.table bind a table on the bare canvas
 - **kind:** spec silent
 - **found:** MCP sales page, “Jobs that take three vendors”. The table sits on the canvas with no card and no inset. `components.table` puts a table on its card's material, and nothing says whether the marketing register is held to that.
@@ -1070,6 +1063,7 @@ they stop reading as actionable to the next session that opens this file.
 
 ## Recently ratified
 
+- v2026.12.15.3: `navbar.marketing-pages-take-the-public-header`. No marketing header or menu; page links live in the footer.
 - v2026.12.15.2: `serif-belongs-to-the-canvas`. A full-bleed band with no inset ring is canvas; its heads are serif.
 - v2026.12.15.1: `typography.roles.display-section.wrap`. Section headings take `text-wrap: balance`, as the hero does.
 - v2026.12.15: `spacing.rhythm.section-y-is-one-gap`. Section-y is 64 / 96 (md) / 128 (lg), one gap between sections, never doubled. Adds `--space-24`.

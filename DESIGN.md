@@ -3,7 +3,7 @@
 # PROVENANCE — check this before citing anything below.
 #
 # canonical-repo: withgovernance/amendment-design
-# spec-version:   v2026.12.15.2
+# spec-version:   v2026.12.15.3
 # authored-in:    Claude Design project 151c8ef0-0bee-488c-a286-bb4aeda9470b
 #
 # This file has TWO homes, which is the condition that produced every drift in
@@ -2750,6 +2750,18 @@ components:
       DO NOT ADD A RAIL EDGE TO FIX EITHER. Drawing one is the material
       decision recession just removed.
     background: "none — the aurora is the ground"
+    marketing-pages-take-the-public-header: >-
+      RATIFIED 2026-12-15 (Jason). A marketing page has no header of its
+      own. It takes the public navbar the product shows signed out: the
+      wordmark (home), bill search and the auth control, which at 390 is
+      Sign up alone, with Log in from `sm` and reached from Sign up below
+      it. No menu control. The site's pages are linked from the footer,
+      not the header, so a marketing board draws no link row.
+      WHY: the live site already works this way on every marketing route,
+      `/data` included (rendered at 390 and 1440, 2026-12-15). The MCP
+      sales board drew a link row that hid at 390 and left nothing in its
+      place; a menu would have been a new component listing the footer's
+      links a second time.
     reduced-transparency-is-a-non-event: >-
       CORRECTED 2026-08-28, because the first statement of it was wrong. It
       was claimed that with chrome receded the prefers-reduced-transparency

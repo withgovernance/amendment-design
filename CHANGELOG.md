@@ -8,6 +8,16 @@ keeping. See `DESIGN.md` → **Governance**.
 
 ---
 
+## 2026-12-15 (v2026.12.15.3) — Marketing pages take the public header
+
+**Decided (Jason):** a marketing page takes the public navbar the product shows signed out: wordmark, search and the auth control, with no menu control (`navbar.marketing-pages-take-the-public-header`). At 390 that's Sign up alone; Log in from `sm`. Page links live in the footer.
+
+**Why:** the live site already does this on every marketing route, `/data` included (rendered at 390 and 1440). The MCP sales board's link row hid at 390 and left nothing in its place, and a menu would have listed the footer's links twice.
+
+**Retires:** the marketing link row on the MCP sales boards.
+
+---
+
 ## 2026-12-15 (v2026.12.15.2) — A full-bleed band is canvas
 
 **Decided (Jason):** a material band that runs edge to edge with no inset ring is canvas for heading placement, so its heads are serif at the rung of their outline depth (`typography.serif-belongs-to-the-canvas`). An inset or ringed band is a container.

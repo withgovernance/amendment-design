@@ -8,6 +8,21 @@ keeping. See `DESIGN.md` → **Governance**.
 
 ---
 
+## 2026-12-14 (v2026.12.14) — Interface versus explanation
+
+**Decided (Jason, 2026-12-14):**
+- There are two kinds of surface. **Interface** is the five rooms and their chrome, where the register table and the motion budget bind. **Explanation** is marketing and sales pages, explainers, diagrams, videos and decks. `registers.explanation-is-outside-the-table` replaces `registers.marketing-is-outside-the-table`, and everything it said of marketing now holds for every explanation surface.
+- Explanation motion is free in kind, loops included, within four bounds: pausable, motion-safe, viewport-gated on a page, and never changing a record's values.
+- A row of live records may drift as a whole: the home page's “Moving now” marquee pauses on hover and focus, runs at lg and up, and animates no count, stage or date.
+- A carousel of records (the `/data` hero's five cards) advances only when the reader clicks, as a cut.
+- An explainer's own rhythm stays in its component. The flywheel's dash and 7s period need no token.
+
+**Why.** Only marketing pages were exempt, so a session applied the product's idle-loop ban to the `/organizations` flywheel and held it static for a day. Jason, 2026-11-05: “we've got to differentiate between user interface and things like explainers, marketing videos, etc.” The old bound, “never on a surface carrying record state”, would have declined his own request for the bill marquee. What protects the record is that its values never move, not that nothing near it does. A carousel on a timer would swap records under the reader's eye, which is a record moving. A shared loop token would set a house rhythm that every explainer had to match.
+
+**Retires** `registers.marketing-is-outside-the-table` (renamed in every entry point and specimen), the “never on a surface carrying record state” bound, and the idle-loop ban's reach outside the product. **Conformance owed by voyager:** the `/data` carousel takes no timer, and any code comment citing the old key cites the new one.
+
+---
+
 ## 2026-12-12 (v2026.12.12.1) — The lead carries its measure; a callout is the lead in primary ink
 
 **Decided (Jason, 2026-12-12, from `preview/lead-callout.html`, both schemes, 390 and 1440):**

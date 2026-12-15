@@ -3,7 +3,7 @@
 # PROVENANCE — check this before citing anything below.
 #
 # canonical-repo: withgovernance/amendment-design
-# spec-version:   v2026.12.12.1
+# spec-version:   v2026.12.14
 # authored-in:    Claude Design project 151c8ef0-0bee-488c-a286-bb4aeda9470b
 #
 # This file has TWO homes, which is the condition that produced every drift in
@@ -2354,7 +2354,7 @@ motion:
     - "Transition only background, box-shadow, color, opacity, and ring. Never transition transform — EXCEPT a control drawing a state the user just committed. See committed-state-is-not-motion."
     - "committed-state-is-not-motion (RATIFIED 2026-08-28). A CONTROL DRAWING THE STATE THE USER JUST CHANGED IS NOT MOTION, and it is not on the motion budget. A toggle thumb crossing its track, a disclosure caret turning — these draw the change the person just made, at the moment they made it, on the control they touched. That is what 'no motion without meaning' says motion is FOR; refusing it spends the rule against its own purpose. THE PROHIBITION IS ABOUT HOVER AND DECORATION: scale() and brightness() on hover, sub-pixel wobble, compositing jank on an element nobody touched. Stage 5 read 'never transition transform' as unconditional and made four controls snap — including the toggle, whose OWN ENTRY specifies `transition-transform duration-200` and has since it was written. The general rule read absolute because its exception lived in a component. TEST: did the user just act on this element, and is the animation drawing the result of that act? Then it is feedback and it is permitted. Does it animate on its own, on hover, or on an element nobody touched? Then it is motion and needs a sanctioned surface."
     - "THE AURORA IS A LAYER, NOT A SURFACE, and its breathing is not on the budget (RATIFIED 2026-08-28). This document's own thesis says so twice — 'the aurora layer is alive… never static' and 'It breathes; it is the reason the page does not feel printed.' The budget governs what SURFACES do; the aurora is the light the surfaces sit on. The ink layer is still, surfaces get the two sanctioned motions, and the aurora breathes: that is the three-layer statement the prose always made and motion.rules never encoded, which is why stage 5 found a thesis and a rule pointing opposite ways."
-    - "MARKETING IS OUTSIDE THE REGISTER TABLE (registers.marketing-is-outside-the-table), and so is its motion (RATIFIED 2026-08-28). The motion budget governs the FIVE PRODUCT ROOMS. Marketing surfaces are not rooms — they persuade rather than keep a record, which is why the restraint that makes the product trustworthy is not the right rule for them. Marketing motion is AMBIENT AND BOUNDED, and the bounds are the point, not a formality: it must be pausable on hover, gated to viewports where it is not competing for a small screen, motion-safe, and NEVER on a surface carrying record state — a bill, a count, a receipt, a signature. The 240s marquee at 6% opacity behind the campaigns card and the MarketingHome shimmer both already satisfy this; the rule ratifies what shipped rather than inventing a licence. motion.durations.marquee is theirs and stays declared."
+    - "EXPLANATION IS OUTSIDE THE MOTION BUDGET (registers.explanation-is-outside-the-table; marketing RATIFIED 2026-08-28, widened to every explanation surface 2026-12-14, decided by Jason). The budget governs the FIVE PRODUCT ROOMS and their chrome. Explanation surfaces (marketing pages, explainers, diagrams, videos, decks) show how the system works, so their motion is FREE IN KIND, loops included, and BOUNDED BY FOUR THINGS: (1) PAUSABLE: on hover and focus on a page, by controls in a video. (2) MOTION-SAFE: reduced motion gets the final frame. (3) ON A PAGE, GATED to viewports where it does not compete for a small screen. (4) IT NEVER CHANGES A RECORD'S VALUES. A row of real records may drift as a whole (the home page's bill marquee at motion.durations.marquee, lg and up, pausing on hover and focus), but no count, stage or date in it animates, and a carousel of records advances only when the reader acts, as a cut, never on a timer. An explainer's own rhythm (a travelling dash's length and period) lives in its component; the spec names no house period, so no explainer is held to another's. motion.durations.marquee stays declared."
     - "A REPLAYED PRODUCT DEMO IS ARRIVAL (RATIFIED 2026-11-04, decided by Jason 2026-10-28: the sales page's chat demo simulates chat sessions and must animate, and any rule preventing it goes). A marketing surface that plays back a real product exchange from saved results — the question, the tool line, the streamed reply, the card arriving, the cited answer — puts content on screen for the first time, so it is arrival under STREAMING IS NOT MOTION, not ambient marketing motion. The bar on record state does not reach it: the depicted card is part of what is replayed. ITS BOUNDS: it plays once, on first view; a replay control may play it again; every piece keeps its slot from the start, so nothing above a new piece moves; the server render and prefers-reduced-motion show the final frame; and no transform, scale, pan or zoom, under the general rule."
     - "Never use scale() or filter:brightness() on hover — they cause compositing jank and sub-pixel icon wobble."
     - "Respect prefers-reduced-motion — all animations clamp to 0.01ms."
@@ -3731,7 +3731,14 @@ components:
 #           a real geometry difference.
 # --------------------------------------------------------------------------
 registers:
-  marketing-is-outside-the-table: >-
+  explanation-is-outside-the-table: >-
+    TWO KINDS OF SURFACE (RATIFIED 2026-12-14, decided by Jason; it subsumes
+    the marketing entry this key replaced). INTERFACE is anything a person
+    operates or reads the record in: the five rooms and their chrome. The
+    register table binds it. EXPLANATION shows how the system works rather
+    than being it: marketing and sales pages, explainers, diagrams, product
+    and marketing videos, decks. No register binds it. Everything below
+    said of marketing holds for every explanation surface.
     RATIFIED 2026-08-28 for motion; hoisted here 2026-10-17, decided by Jason
     from the politician claim page as shipped and with neutral eyebrows and
     numerals, both schemes. MARKETING AND SALES SURFACES ARE NOT ROOMS: they
@@ -6189,7 +6196,7 @@ decided by Jason 2026-11-21): the signal going out, for “reach”
 or rate line it takes the line's ink. On a report line, where reach has
 landed ("You earned 25 reach"), the glyph alone takes `--ink-success` and
 the words keep theirs. It is never green on a rate or a promise
-(`registers.marketing-is-outside-the-table`), and never gold or violet.
+(`registers.explanation-is-outside-the-table`), and never gold or violet.
 RATIFIED 2026-12-10, decided by Jason with the earn-line ruling.
 
 **A glyph takes its line's ink** (RATIFIED 2026-12-10, decided by Jason

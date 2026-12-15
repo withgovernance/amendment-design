@@ -407,7 +407,7 @@ Anything still open after a pass stays here with a note on what it's waiting for
 
 ### A featured card in a comparison row
 - **kind:** spec silent
-- **found:** on `/pricing`, only the green plate tells you which plan is recommended. Comparable pages single out one plan by structure: a 2px dark border (Supabase), a tinted panel plus a pill (Notion, Perplexity), or a taller card offset upward (Raycast, Supabase). The offset would break `eyebrow-declares-its-height` and `foot-docks-in-a-row`. The redesign gives the featured card a 2px `--text-primary` ring plus a “Recommended” eyebrow in `--ink-success`, which marketing may use per `registers.marketing-is-outside-the-table`. Nothing names a featured-card treatment.
+- **found:** on `/pricing`, only the green plate tells you which plan is recommended. Comparable pages single out one plan by structure: a 2px dark border (Supabase), a tinted panel plus a pill (Notion, Perplexity), or a taller card offset upward (Raycast, Supabase). The offset would break `eyebrow-declares-its-height` and `foot-docks-in-a-row`. The redesign gives the featured card a 2px `--text-primary` ring plus a “Recommended” eyebrow in `--ink-success`, which marketing may use per `registers.explanation-is-outside-the-table`. Nothing names a featured-card treatment.
 - **evidence:** pricing comparables read 2026-10-29 at 1440: Linear, Vercel, Raycast, Perplexity, Claude, Supabase, Notion. The voyager `/pricing` render follows.
 - **proposes:** render ring + eyebrow against eyebrow only, both schemes, at 390 and 1440, and name the treatment under `components.card`. Measure the green eyebrow on the card material by painting.
 - **update (2026-10-29, design-reviewer):** the 2px outline reads as selection. With “Subscribe to Advocate” keyboard-focused in dark, the near-white card outline is brighter than the slate focus ring inside it (`focus.color-dark`); both are 2px rounded rings.
@@ -556,7 +556,7 @@ Anything still open after a pass stays here with a note on what it's waiting for
 
 ### The chat demo frame: canvas region or card
 - **kind:** two readings
-- **found:** the demo frame carries material, a ring and a shadow, and nests the card inside it. If the frame is a card, the reply's serif and the nesting are wrong. If it is a viewport onto a dialogue, both are fine. `registers.marketing-is-outside-the-table` covers the record inside the frame but not the frame itself.
+- **found:** the demo frame carries material, a ring and a shadow, and nests the card inside it. If the frame is a card, the reply's serif and the nesting are wrong. If it is a viewport onto a dialogue, both are fine. `registers.explanation-is-outside-the-table` covers the record inside the frame but not the frame itself.
 - **evidence:** Paper "Chat demo storyboard — real cards — 1440" and dark
 - **proposes:** render the frame as a canvas region with no plate, and as a card, in both schemes, and rule
 - **blocks:** the `/data` chat demo frame
@@ -696,21 +696,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** `messaging.headline.organizations`, `messaging.lede.organizations`, `messaging.flywheel.organizations` and `messaging.proof.organizations.*` with this copy. `messaging.benefit.organizations` stands.
 - **blocks:** voyager citing keys rather than retyped copy on `/organizations`
 
-### Interface versus explanation: where the motion budget stops
-
-- **found:** `registers.marketing-is-outside-the-table` exempts marketing surfaces, and the replayed product demo is arrival. Neither names explainers (the fundraiser’s network explainer, the `/organizations` flywheel), marketing and product videos, or decks. An agent applying the checklist read the product’s idle-loop ban as covering a marketing flywheel. Jason, 2026-11-05: “we’ve got to differentiate between user interface and things like explainers, marketing videos, etc.”
-- **evidence:** the `/organizations` flywheel (Paper “MCP Sales”, “Organizations — 1440 (concept)”, “Why it grows”), held static for a day by that misreading. `DESIGN-HARD-RULES.md` item 4 now scopes the idle-loop ban to the product, matching `motion.rules`.
-- **proposes:** two kinds of surface. **Interface**: anything a person operates or reads the record in, the five rooms and their chrome; the motion budget binds. **Explanation**: marketing pages, explainers, diagrams, videos, decks; they show how the system works rather than being it. Motion there is free in kind, including loops, and bounded only by: pausable (hover on a page, controls in a video), motion-safe (reduced motion gets the final frame), and never animating record state (a real count, bill or receipt shown live). Name it `registers.explanation-is-outside-the-table`, subsuming the marketing entry.
-- **blocks:** nothing; the flywheel already ships under the marketing rule
-
-### The flywheel's travelling dash: length and period
-
-- **kind:** unowned default
-- **found:** the `/organizations` flywheel animates under the marketing motion rule: a dash runs along each of the three arcs while the wheel is on screen at `lg` and up, pauses on hover, and is still under reduced motion. The dash (5% of the arc, `--text-primary`, 3px over the 1.5px arc) and its period (7s, the three arcs a third of a period apart) were picked by the builder. No token owns either.
-- **evidence:** `/organizations` at 1440, both schemes; `components/organizations/Flywheel.tsx`; `--animate-flywheel-flow` in voyager `app/globals.css`
-- **proposes:** a motion token for explainer loops (period and easing), or a ruling that explainer motion is per-artifact
-- **blocks:** nothing
-
 ### The Data & MCP hero: the legal-data benefit, or a page headline of its own
 
 - **kind:** spec silent
@@ -718,14 +703,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **evidence:** “Data & MCP — 1440” and “— 390”: the benefit runs four lines at `role-display-hero` at both widths and doesn’t clip.
 - **proposes:** either `messaging.headline.legal-data` holds the old line, matching the organizations entry, and the benefit moves under it, or each audience page leads with its benefit and the organizations hero becomes a section line.
 - **blocks:** nothing
-
-### A bill marquee on the home page carries record state
-
-- **kind:** two readings
-- **found:** Jason asked (2026-11-05) for the home's “Moving now” row to be the full-bleed bill marquee `/homepage` already ships: live bill cards drifting left at `motion.durations.marquee`, pausing on hover or focus, at `lg` and up, motion-safe. `registers.marketing-is-outside-the-table` bars marketing motion “on a surface carrying record state — a bill, a count, a receipt, a signature”, and names the 240s marquee only as the 6%-opacity one behind the campaigns card.
-- **evidence:** `/` at 1440, both schemes (`BillMarquee` in voyager `app/(marketing)/components/recent-bill-cards.tsx`); `/homepage`, which has shipped the same moving bill row.
-- **proposes:** either the rule admits a pausable, motion-safe marquee of live records on marketing surfaces (the row moves, no record in it changes), or the row holds still and Jason's request is declined.
-- **blocks:** nothing; the build follows Jason's ask
 
 ### /campaigns: the claim page for a candidate we haven’t named
 
@@ -741,13 +718,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **evidence:** the green ribbon and stamp in both schemes on the hero frame. The card paints its own opaque ground, which `color.ink-needs-an-opaque-ground` needs for the stamp off the aurora.
 - **proposes:** the stage is a record specimen, not a conversation view. The bubble captions the card, and the card keeps its ground and its status colours. The other reading would make the card transparent on an opaque frame and drop the green. Recommend the first.
 - **blocks:** the /data hero.
-
-### The /data card carousel: user-driven or auto-advancing
-- **kind:** spec silent
-- **found:** Paper “MCP Sales”, the four “Data & MCP · PROPOSAL live cards” boards (1440 and 390, both schemes). The hero’s record tabs (“1 / 5”) step through five cards. The boards don’t say whether the carousel advances on its own.
-- **evidence:** `motion.rules` allows motion on exactly three surfaces, and a marketing carousel is not one of them.
-- **proposes:** user-driven only: the tabs switch cards, nothing advances on a timer, and the switch is a cut, not a transition. Recommend (the design-reviewer agrees).
-- **blocks:** nothing. The boards are static.
 
 ### Which role sets a diagram's tier labels
 - **kind:** unowned default
@@ -1210,6 +1180,7 @@ they stop reading as actionable to the next session that opens this file.
 
 ## Recently ratified
 
+- v2026.12.14: interface versus explanation. `registers.explanation-is-outside-the-table` replaces the marketing entry; explanation motion is free in kind within four bounds; the bill marquee drifts, the /data carousel advances only on a click, and explainer loops keep their own values.
 - v2026.12.12.1: `role-body-lead` carries `measure.lead` (34rem) and `text-wrap: pretty`; a callout under the lead is the lead in `--text-primary`.
 - v2026.12.12: `messaging.lede` names most state codes (MESSAGING.md Headline).
 - v2026.12.10.10: a glyph takes its line's ink; a rank badge's trend glyph is `--text-secondary`.
@@ -1218,9 +1189,9 @@ they stop reading as actionable to the next session that opens this file.
 - v2026.12.10.7: `messaging.boilerplate.short`, the footer cut, leads with the record and carries no ballot line (MESSAGING.md Boilerplate).
 - v2026.12.10.6: display rungs are fluid, one clamp each; `role-display-section` scales (28px to 40px) only under `data-register="marketing"`, fixed 24px in the product.
 - v2026.12.10.5: `role-body-lead` takes `--sans-light` (`typography.body-lead`). Its sm step, a callout variant and its measure are still open.
-- v2026.12.10.4: every marketing eyebrow takes `--text-secondary` (`registers.marketing-is-outside-the-table`). Voyager turns off `EYEBROW_IN_SUCCESS_INK`.
+- v2026.12.10.4: every marketing eyebrow takes `--text-secondary` (`registers.explanation-is-outside-the-table`). Voyager turns off `EYEBROW_IN_SUCCESS_INK`.
 - v2026.12.10.3: momentum ink counts people; counts of events, groups or places take `--text-primary` (`registers.live.palette-rule`). Green section eyebrows on marketing were already licensed.
-- v2026.12.10.2: no green ink on a rate or a promise, even on marketing (`registers.marketing-is-outside-the-table`); earn lines take `--text-primary` semibold. The reach glyph takes its line’s ink and goes green only where reach has landed.
+- v2026.12.10.2: no green ink on a rate or a promise, even on marketing (`registers.explanation-is-outside-the-table`); earn lines take `--text-primary` semibold. The reach glyph takes its line’s ink and goes green only where reach has landed.
 - v2026.12.10.1: a candidate’s answer is not a green site; the on-the-record line has no leading dot (`registers.live.palette-rule`).
 - v2026.12.10: `--ink-success` on `material-regular` or thicker needs no plate in the aurora band (`color.green-ink-is-one-token`); light is the binding scheme. Entry points now state the exception.
 

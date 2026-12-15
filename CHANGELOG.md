@@ -8,6 +8,18 @@ keeping. See `DESIGN.md` → **Governance**.
 
 ---
 
+## 2026-12-14 (v2026.12.14.4) — A measured block centres or pairs
+
+**Decided (Jason; agreed 2026-12-09):** on a marketing surface from `sm` up, a measured block centres on the container's axis or pairs with a sibling. It never sits alone at the left of a wide row (`spacing.measure.placement`). The hero, section intros and the close are one centred column from `sm`, with no two-column split at `lg`. Below `sm` everything is one left-aligned column. Section padding steps at `md` and `lg`, and adjacent sections' padding doesn't add.
+
+**Also decided:** a centred lede keeps `measure.lead`. The study board's wider centred measure (about 36–40rem) is not adopted, so a page has one lede width to choose.
+
+**Why:** at 768, left alignment leaves about 230px empty to the right of every intro; voyager #1036 left 300–450px from `sm` to `lg`, and its 1024 two-column hero wrapped the headline to three lines and stranded the eyebrow. `spacing.measure` limited the line but never said where the block sits.
+
+**Retires:** the two-column hero at `lg` and left-aligned intros on wide marketing rows.
+
+---
+
 ## 2026-12-14 (v2026.12.14.3) — The lede under a canvas heading is the lead
 
 **Decided (Jason):** the paragraph under a `role-display-hero` or `role-display-section` on the canvas is `role-body-lead`, in every section (`typography.roles.body-lead.use`). A lede inside a container keeps `role-body`. When a card loses its shell, its lede moves to the lead along with its heading's move to serif.

@@ -3,7 +3,7 @@
 # PROVENANCE — check this before citing anything below.
 #
 # canonical-repo: withgovernance/amendment-design
-# spec-version:   v2026.12.14.3
+# spec-version:   v2026.12.14.4
 # authored-in:    Claude Design project 151c8ef0-0bee-488c-a286-bb4aeda9470b
 #
 # This file has TWO homes, which is the condition that produced every drift in
@@ -1822,6 +1822,26 @@ spacing:
       where the container binds first. Uncapped, the same lede ran 138 at
       1440. A centred layout adds margin-inline: auto; it never widens the
       measure. Re-derive the rem if the lead's size or face changes.
+    placement: >-
+      WHERE A MEASURED BLOCK SITS IN A WIDE ROW (RATIFIED 2026-12-14, Jason;
+      agreed 2026-12-09). On a marketing surface from `sm` up, a measured
+      block never sits alone at the left of a `container.wide` row. It
+      either CENTRES on the container's axis or PAIRS with a sibling that
+      fills the other column (heading and prose on one top line, text beside
+      a figure). A hero, a section intro and the close are one centred column
+      at every width from `sm`; none splits into a two-column row at `lg`.
+      Below `sm` everything is one left-aligned column, because centred
+      multi-line prose is harder to read on a phone. Centred headings keep
+      their role's `text-wrap: balance`, centred ledes `text-wrap: pretty`.
+      A centred lede keeps `measure.lead`; there is no wider centred measure.
+      Section padding steps in at `md` and `lg`, and adjacent sections'
+      padding does not add. Cards and figures inside a centred section stay
+      left-aligned inside themselves.
+      WHY: left-aligned at 768 the home page leaves about 230px empty on the
+      right of every intro; from `sm` to `lg` voyager #1036 left 300-450px.
+      At 1024 the two-column hero wrapped the headline to three lines and
+      stranded the eyebrow. Rendered on preview/home-grounds.html
+      (`?align=left`) at 768 and 1440.
     print: "6.5in"                                # paper takes its measure from the margin, not a count
     # OPEN — SANS BODY COPY HAS NO COUNTED MEASURE. `body` above (28rem) was
     # counted in NEWSREADER. Grading sans copy against a serif count

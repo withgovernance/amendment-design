@@ -914,6 +914,41 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** keep the footer as decided, or reopen it to match the eyebrow.
 - **blocks:** nothing
 
+### A depicted host control on an explanation page: the key-path chip
+- **kind:** spec silent
+- **found:** `preview/connect-setup.html`, a design pass on voyager `components/pages/Connect.tsx`. The setup steps draw the menu path the reader must click, “Settings › Connectors › Add custom connector”, as a row of hairline-ringed chips with a caret between them, where the page now has bold inline text. `components.chip.filter-controls-only` says a pill or chip is a filter control only. These chips are not controls on this page. They are pictures of another app's buttons.
+- **evidence:** `preview/connect-setup.html?client=claude|code|chatgpt`, 1440 and 390 (in a 390px iframe), both schemes. At 390 the three chips wrap to two lines and stay legible, each caret held to the chip before it. Second-pass review: at the chips' 2rem height, with a ring and a material fill, they read as pressable, the same family as the copy line beside them. That argues for the inline reading.
+- **proposes:** either a named depiction element (`components.key-path`: `role-body` semibold in `--text-primary` on a `--border-subtle` ring, a caret in `--text-tertiary` between items, never pressable), or a ruling that a menu path stays inline `font-semibold` text and the chips go.
+- **blocks:** the /connect redesign in voyager
+
+### A numbered callout on a depicted demo
+- **kind:** spec silent
+- **found:** same specimen. The success state is /data's `AmendmentChatDemo` (host-claude window, `show_bill` card), static, with numbered discs on the tool call, the bill and the source link, keyed to a three-line legend underneath. `components.badge-unread` reserves its disc for unread counts, so the disc can't be borrowed. The specimen draws an unnamed disc in its place: a `--text-primary` fill with a `--sans-semibold` numeral.
+- **evidence:** `preview/connect-setup.html`, light and dark, 1440 and 390. The disc sits inside the host's own ground (`host-claude` tokens), not Amendment's.
+- **proposes:** name an annotation callout as its own element, or drop the discs and let the legend sit beside the figure. Also rule whether Amendment chrome may sit inside a depicted host window at all (Governance, “Conversation hosts”, covers a card in a host, not our annotations over a picture of one).
+- **blocks:** the /connect redesign in voyager
+
+### Does the success-state demo follow the client picker
+- **kind:** unowned default
+- **found:** `preview/connect-setup.html`. “What you should see” is a Claude host window whichever client is picked, ChatGPT and Claude Code included. The page claims the picture shows what the reader will get, and for ChatGPT it doesn't.
+- **evidence:** `?client=chatgpt`, 390, dark: a ChatGPT picker above a Claude window.
+- **proposes:** render a ChatGPT-host frame (surface roles from `@openai/apps-sdk-ui`) and a terminal frame beside the single Claude frame, both schemes, 390. Then rule whether the demo follows the picker or stays one neutral frame captioned as an example.
+- **blocks:** the /connect redesign in voyager
+
+### A figure legend's role
+- **kind:** spec silent
+- **found:** same specimen. The legend under the demo and the Claude Code footnote use `role-metadata-sans`. Its entry lists field hints and report lines. `role-caption` is the other candidate. Neither names a figure legend.
+- **evidence:** `preview/connect-setup.html`, both schemes, 1440 and 390
+- **proposes:** render both roles under the demo at 390 in both schemes, check that the legend still reads as attached to the figure, and name the role in `typography`.
+- **blocks:** nothing
+
+### An orphan card at the end of a grid
+- **kind:** spec silent
+- **found:** same specimen. Seven ask cards in a three-column grid at 1440, two-up from `md`, leave “Follow” alone on the last row at both widths. `components.card.foot-docks-in-a-row` covers alignment within a row, not how many cards a row holds.
+- **evidence:** `preview/connect-setup.html`, 1440
+- **proposes:** render six cards (with “Follow” folded into the troubleshooting or the briefs table), eight cards, and the orphan, at 768 and 1440, and rule whether a grid of cards must fill its last row.
+- **blocks:** nothing
+
 ## Parked: surfaces not being built
 
 Parked 2026-12-14 (Jason): Amendment isn’t running ballot or where-to-vote features, and the home rebuild removed the surfaces the rest were found on. These stay as written. Move one back to Open when its surface returns.

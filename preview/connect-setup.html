@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Surfaces" name="Surfaces — /connect setup guide" subtitle="Pick your AI, numbered steps with the menu path drawn as a key path, and the success state shown beside the steps (the /data chat demo, static final frame) · asks as prompt tiles · troubleshooting as disclosures · ?client=claude|code|chatgpt · ?open · ?dark" viewport="1440x900" -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amendment specimen — /connect setup guide</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<style>
+/* A design pass on voyager components/pages/Connect.tsx (branch home-joined-copy).
+   Built from parts /data already ships: InstallPicker's SegmentedControl with
+   ClientMarks, its copy line (input-text + CopyButton), and AmendmentChatDemo
+   (host-claude window, show_bill card) as its final frame. Copy is the page's
+   own, regrouped into steps; changed lines are marked PROPOSED in comments.
+   ?client=claude|code|chatgpt picks the segment, ?open opens every disclosure,
+   ?dark sets the scheme. */
+html, body { margin: 0; }
+body { min-height: 100vh; }
+.page { position: relative; z-index: 1; box-sizing: border-box; max-width: var(--container-wide);
+  margin: 0 auto; padding: var(--space-16) var(--space-4) var(--space-32); }
+@media (min-width: 64rem) { .page { padding: var(--space-16) var(--space-10) var(--space-32); } }
+p, h1, h2, h3, ol, ul, dl, dd, figure { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+
+/* ---------- head ---------- */
+.head { max-width: 42rem; display: flex; flex-direction: column; }
+/* spacing.measure.placement: a measured block centres or pairs, from sm. */
+@media (min-width: 40rem) { .head, .sec-head { margin-inline: auto; text-align: center; align-items: center; } }
+.head h1 { padding-top: var(--space-3); text-wrap: balance; }
+.head .lede { padding-top: var(--space-5); }
+
+/* Three facts that used to be two paragraphs: the reader's "do I need anything?" answered at a glance. */
+.facts { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: var(--space-10);
+  border-block: 1px solid var(--border-subtle); }
+.facts > div { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-5) 0; }
+.facts > div + div { border-top: 1px solid var(--border-subtle); }
+@media (min-width: 48rem) {
+  .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .facts > div { padding: var(--space-6) var(--space-6) var(--space-6) 0; }
+  .facts > div + div { border-top: 0; border-left: 1px solid var(--border-subtle); padding-left: var(--space-6); }
+}
+.facts dt { font-weight: var(--sans-semibold); }
+.facts dd { color: var(--text-secondary); }
+
+/* ---------- setup: steps beside the success state ---------- */
+.setup { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-10); padding-top: var(--space-16); }
+@media (min-width: 64rem) { .setup { grid-template-columns: minmax(0, 1fr) 30rem; gap: var(--space-12); align-items: start; } }
+.col-head { display: flex; flex-direction: column; gap: var(--space-2); padding-bottom: var(--space-5); }
+.col-head p { color: var(--text-secondary); }
+
+.card { border-radius: var(--radius-md); }
+.setup-card { padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-6); }
+@media (max-width: 47.99rem) { .setup-card { padding: var(--space-5) var(--space-4); } }
+.field-label { padding-bottom: var(--space-2); }
+
+/* SegmentedControl, reading B (components.segmented-control), marks as in ClientMarks. */
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 4px; border-radius: var(--radius-md);
+  background: rgb(0 0 0 / 5%); box-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 0.05), inset 0 0 0 1px var(--border-subtle); }
+.dark .seg { background: rgb(255 255 255 / 6%); }
+@media (min-width: 40rem) { .seg { width: fit-content; } }
+.seg button { min-height: 3.5rem; padding: 6px 4px; border: 0; border-radius: var(--radius-sm); background: transparent; cursor: pointer;
+  color: var(--text-secondary); display: grid; place-items: center;
+  transition: background-color 200ms var(--ease-standard), box-shadow 200ms var(--ease-standard); }
+@media (min-width: 40rem) { .seg button { min-height: 2.75rem; padding: 0 var(--space-4); } }
+.seg button:hover { color: var(--text-primary); }
+.seg .in { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+@media (min-width: 40rem) { .seg .in { flex-direction: row; gap: var(--space-2); } }
+.seg .mark { width: 18px; height: 18px; display: flex; flex-shrink: 0; font-size: 18px; }
+.seg .mark svg { width: 100%; height: 100%; }
+.seg .lbl { display: grid; white-space: nowrap; }
+.seg .lbl > span { grid-area: 1 / 1; }
+.seg .lbl > span + span { visibility: hidden; font-weight: var(--sans-semibold); }
+.seg [aria-checked="true"] { color: var(--text-primary); font-weight: var(--sans-semibold);
+  background: rgb(255 255 255 / 85%); box-shadow: var(--shadow-raised); }
+.dark .seg [aria-checked="true"] { background: rgb(255 255 255 / 10%); backdrop-filter: blur(50px);
+  -webkit-backdrop-filter: blur(50px); box-shadow: inset 0 0 0 1px var(--border-subtle); }
+
+/* A prerequisite reads before step 1, not after the last step. */
+.prereq { display: flex; gap: var(--space-3); padding-bottom: var(--space-5); border-bottom: 1px solid var(--border-subtle); }
+.prereq i { font-size: 20px; color: var(--text-secondary); flex-shrink: 0; padding-top: 2px; }
+.prereq p { color: var(--text-secondary); }
+.prereq b { color: var(--text-primary); font-weight: var(--sans-semibold); }
+
+/* Numbered steps: one act per step, the thing to copy inside the step that uses it. */
+.steps { display: flex; flex-direction: column; }
+.step { display: grid; grid-template-columns: 2rem minmax(0, 1fr); column-gap: var(--space-4); position: relative; }
+.step + .step { padding-top: var(--space-6); }
+/* The rail joins the numerals so the list reads as one sequence. */
+.step:not(:last-child)::before { content: ""; position: absolute; left: calc(1rem - 0.5px); top: 2.25rem; bottom: calc(-1 * var(--space-6) + 0.25rem);
+  width: 1px; background: var(--border-subtle); }
+.step + .step:not(:last-child)::before { top: calc(var(--space-6) + 2.25rem); }
+.num { width: 2rem; height: 2rem; border-radius: var(--radius-full); display: grid; place-items: center;
+  box-shadow: inset 0 0 0 1px var(--border-subtle); font-weight: var(--sans-semibold); color: var(--text-primary); }
+.step .body { display: flex; flex-direction: column; gap: var(--space-3); padding-top: 3px; min-width: 0; }
+.step .say { font-weight: var(--sans-semibold); }
+.step .more { color: var(--text-secondary); }
+
+/* The menu path, drawn as the controls the reader will look for. */
+.keypath { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); }
+.key { display: inline-flex; align-items: center; min-height: 2rem; padding: 0 var(--space-3); border-radius: var(--radius-sm);
+  background: var(--material-regular-bg, rgb(255 255 255 / 70%)); box-shadow: inset 0 0 0 1px var(--border-subtle), var(--shadow-whisper, none);
+  font-weight: var(--sans-semibold); color: var(--text-primary); white-space: nowrap; }
+.dark .key { background: rgb(255 255 255 / 8%); box-shadow: inset 0 0 0 1px var(--border-subtle); }
+.kp { display: inline-flex; align-items: center; gap: var(--space-2); white-space: nowrap; }
+.keypath .sep { color: var(--text-tertiary); font-size: 14px; }
+
+/* InstallPicker's copy line: text, not a field, so iOS never zooms. */
+.copyline { display: flex; align-items: center; gap: var(--space-2); min-height: 3rem; padding-left: var(--space-3); border-radius: var(--radius-md);
+  background: rgb(0 0 0 / 4%); box-shadow: inset 0 1px 2px 0 rgb(0 0 0 / 0.05), inset 0 0 0 1px var(--border-subtle); }
+.dark .copyline { background: rgb(255 255 255 / 5%); }
+.copyline code { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; user-select: all; }
+.copybtn { flex-shrink: 0; width: 2.75rem; height: 2.75rem; border: 0; border-radius: var(--radius-sm); background: transparent; cursor: pointer;
+  color: var(--text-secondary); display: grid; place-items: center; font-size: 20px; }
+.copybtn:hover { background: rgb(0 0 0 / 5%); color: var(--text-primary); }
+.dark .copybtn:hover { background: rgb(255 255 255 / 8%); }
+.inline-code { font-family: var(--font-mono); font-size: 0.9375em; padding: 0 0.25em; border-radius: 4px; background: rgb(0 0 0 / 5%); }
+.dark .inline-code { background: rgb(255 255 255 / 8%); }
+.footnote { border-top: 1px solid var(--border-subtle); padding-top: var(--space-4); color: var(--text-secondary); }
+
+/* ---------- success state: AmendmentChatDemo, final frame ----------
+   Host colours are voyager's host-claude utility (app/globals.css), which maps
+   Claude's published style variables. This repo owns no host token; the
+   values below are that utility's, copied, and drift unchecked (CLAUDE.md, Consumers). */
+.check { display: flex; flex-direction: column; }
+@media (min-width: 64rem) { .check { position: sticky; top: var(--space-8); } }
+.check .copyline { margin-bottom: var(--space-5); }
+.check .copyline code { font-family: var(--font-sans); font-size: 1rem; word-break: normal; }
+.host { --host-ground: #f5f4ed; --host-raised: #ffffff; --host-text-primary: #141413; --host-text-secondary: #3d3d3a; --host-text-tertiary: #73726c; --host-border: rgb(31 30 29 / 15%);
+  background: var(--host-ground); color: var(--host-text-primary); border: 1px solid var(--host-border); border-radius: 0.75rem; overflow: hidden;
+  font-family: ui-sans-serif, system-ui, sans-serif; }
+.dark .host { --host-ground: #262624; --host-raised: #30302e; --host-text-primary: #faf9f5; --host-text-secondary: #c2c0b6; --host-text-tertiary: #9c9a92; --host-border: rgb(222 220 209 / 15%); }
+.host figcaption { padding: 10px var(--space-4); border-bottom: 1px solid var(--host-border); font-size: 0.875rem; color: var(--host-text-secondary); }
+.host .thread { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-4) var(--space-5) var(--space-5); }
+.host .bubble { align-self: flex-end; max-width: 85%; background: var(--host-raised); border-radius: 0.75rem; padding: 12px 16px; font-size: 1rem; line-height: 1.5; }
+.host .tool { display: flex; align-items: center; gap: var(--space-2); font-size: 0.8125rem; color: var(--host-text-secondary); }
+.host .tool .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--host-text-tertiary); }
+.host .tool code { font-family: var(--font-mono); }
+.host .reply { font-size: 1rem; line-height: 1.55; }
+.bill { display: flex; flex-direction: column; }
+.bill .eyebrow { display: flex; align-items: center; gap: var(--space-2); font-size: 0.8125rem; color: var(--host-text-secondary); }
+.bill .eyebrow b { color: var(--host-text-primary); }
+.bill .eyebrow .stage { margin-left: auto; color: var(--ink-success); }
+.bill .t { font-weight: 600; padding-top: 6px; text-wrap: balance; }
+.bill .m { font-size: 0.875rem; color: var(--host-text-secondary); }
+.bill .sec { border-top: 1px solid var(--host-border); padding: 12px 0; display: flex; flex-direction: column; gap: 4px; font-size: 0.875rem; color: var(--host-text-secondary); }
+.bill .sec b { color: var(--host-text-primary); font-weight: 600; }
+.bill .head-block { padding-bottom: 12px; display: flex; flex-direction: column; gap: 4px; }
+.bill .foot { border-top: 1px solid var(--host-border); padding-top: 12px; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; font-size: 0.875rem; }
+.bill .foot a { color: var(--host-text-primary); display: inline-flex; gap: 4px; align-items: center; }
+.bill .foot .src { margin-left: auto; font-size: 0.8125rem; color: var(--host-text-secondary); }
+.legend { display: flex; flex-direction: column; gap: var(--space-3); padding-top: var(--space-5); }
+.legend li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: var(--space-2); color: var(--text-secondary); }
+.legend li b { color: var(--text-primary); font-weight: var(--sans-semibold); }
+.legend .n { font-family: var(--font-mono); font-size: 0.75rem; width: 1.25rem; height: 1.25rem; border-radius: 50%; display: grid; place-items: center;
+  box-shadow: inset 0 0 0 1px var(--border-subtle); color: var(--text-primary); margin-top: 2px; }
+.pin { display: inline-grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 50%; font-family: var(--font-sans); font-weight: var(--sans-semibold); font-size: 0.75rem;
+  background: var(--text-primary); color: var(--canvas); flex-shrink: 0; }
+/* Unruled: an annotation callout has no entry (RATIFY.md, “A numbered callout on a depicted demo”). */
+
+/* ---------- sections ---------- */
+section.more-sec { padding-top: var(--space-16); }
+@media (min-width: 64rem) { section.more-sec { padding-top: var(--space-32); } }
+.sec-head { display: flex; flex-direction: column; gap: var(--space-2); padding-bottom: var(--space-8); max-width: 42rem; }
+
+
+.asks { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+@media (min-width: 48rem) { .asks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 80rem) { .asks { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.ask { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); }
+.ask .top { display: flex; align-items: center; gap: var(--space-3); }
+.ask .top i { font-size: 20px; color: var(--text-secondary); }
+.ask .prompt { color: var(--text-primary); }
+.ask .covers { color: var(--text-secondary); margin-top: auto; padding-top: var(--space-3); border-top: 1px solid var(--border-subtle); }
+
+.briefs { margin-top: var(--space-6); }
+.briefs table { width: 100%; border-collapse: collapse; }
+.briefs th { font-weight: var(--sans-semibold); text-align: left; padding: var(--space-3) var(--space-5); color: var(--text-secondary); border-bottom: 1px solid var(--border-subtle); }
+.briefs td { color: var(--text-primary); padding: var(--space-3) var(--space-5); border-bottom: 1px solid var(--border-subtle); vertical-align: top; }
+.briefs tr:last-child td { border-bottom: 0; }
+.briefs td:first-child { white-space: nowrap; width: 1%; }
+@media (max-width: 47.99rem) {
+  .briefs thead { display: none; }
+  .briefs tr { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-4); border-bottom: 1px solid var(--border-subtle); }
+  .briefs tr:last-child { border-bottom: 0; }
+  .briefs td { padding: 0; border: 0; white-space: normal !important; }
+  .briefs td:last-child { color: var(--text-secondary); }
+}
+
+.limits { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+@media (min-width: 48rem) { .limits { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.limit { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-2); }
+.limit p { color: var(--text-secondary); }
+
+.trouble { overflow: hidden; }
+.trouble details + details { border-top: 1px solid var(--border-subtle); }
+.trouble summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: var(--space-4);
+  min-height: 3.5rem; padding: var(--space-3) var(--space-5); font-weight: var(--sans-semibold); }
+.trouble summary::-webkit-details-marker { display: none; }
+.trouble summary:hover { background: rgb(0 0 0 / 3%); }
+.dark .trouble summary:hover { background: rgb(255 255 255 / 4%); }
+.trouble summary .caret { margin-left: auto; color: var(--text-secondary); font-size: 16px; flex-shrink: 0; transition: rotate 200ms var(--ease-standard); }
+.trouble details[open] .caret { rotate: 180deg; }
+@media (prefers-reduced-motion: reduce) { .trouble summary .caret { transition: none; } }
+.trouble .fix { padding: 0 var(--space-5) var(--space-5); color: var(--text-secondary); max-width: 42rem; }
+
+.support { padding-top: var(--space-16); color: var(--text-secondary); }
+a.link-text, .link-text { color: var(--text-primary); text-decoration: underline; text-decoration-color: var(--text-tertiary); text-underline-offset: 4px; }
+
+[hidden] { display: none !important; }
+.variant { position: fixed; top: 8px; right: 8px; z-index: 5; margin: 0; }
+</style>
+</head>
+<body class="amendment-app">
+<p class="variant role-label-caps" id="vlabel"></p>
+<main class="page">
+
+  <header class="head">
+    <p class="role-label-caps">Amendment connector</p>
+    <h1 class="role-display-hero">Connect Claude or ChatGPT to Amendment</h1>
+    <p class="lede role-body-lead">Give Claude or ChatGPT read access to bills in Congress and every state, the U.S. Code, the C.F.R. and the Constitution, elections and officeholders, and federal lobbying, companies and SEC filings.</p>
+  </header>
+
+  <!-- PROPOSED: the two prerequisite paragraphs, split into three facts. Same claims. -->
+  <dl class="facts role-body">
+    <div><dt>The free plan includes it</dt><dd>Every plan has the same data. Paid plans raise the daily limit.</dd></div>
+    <div><dt>No key, no config file</dt><dd>You sign in with your Amendment account. In an organization, pick it at sign-in so its plan applies.</dd></div>
+    <div><dt>It reads, it doesn’t edit</dt><dd>It changes only your own account: what you follow, inbox read marks, and feedback if you opt in.</dd></div>
+  </dl>
+
+  <div class="setup">
+    <!-- ===== steps ===== -->
+    <div>
+      <div class="col-head">
+        <h2 class="role-display-minor">Set it up</h2>
+        <p class="role-body">About two minutes. Pick where you use AI.</p><!-- PROPOSED: the time claim needs a timed run before it ships -->
+      </div>
+      <div class="card material-regular setup-card">
+        <div>
+          <p class="field-label role-field-label" aria-hidden="true">Your AI</p>
+          <div class="seg" role="radiogroup" aria-label="Your AI">
+            <button role="radio" data-client="claude" aria-checked="true"><span class="in"><span class="mark" data-mark="claude"></span><span class="lbl role-body"><span>Claude</span><span aria-hidden="true">Claude</span></span></span></button>
+            <button role="radio" data-client="code" aria-checked="false"><span class="in"><span class="mark"><i class="ph ph-terminal-window"></i></span><span class="lbl role-body"><span>Claude Code</span><span aria-hidden="true">Claude Code</span></span></span></button>
+            <button role="radio" data-client="chatgpt" aria-checked="false"><span class="in"><span class="mark"><i class="ph ph-open-ai-logo"></i></span><span class="lbl role-body"><span>ChatGPT</span><span aria-hidden="true">ChatGPT</span></span></span></button>
+          </div>
+        </div>
+
+        <!-- Claude Desktop and claude.ai -->
+        <div class="panel" data-panel="claude">
+          <ol class="steps role-body">
+            <li class="step"><span class="num">1</span><div class="body">
+              <p class="say">In Claude Desktop or claude.ai, open</p>
+              <div class="keypath"><span class="kp"><span class="key">Settings</span><i class="ph-bold ph-caret-right sep" aria-hidden="true"></i></span><span class="kp"><span class="key">Connectors</span><i class="ph-bold ph-caret-right sep" aria-hidden="true"></i></span><span class="key">Add custom connector</span></div>
+            </div></li>
+            <li class="step"><span class="num">2</span><div class="body">
+              <p class="say">Paste the connector URL</p>
+              <div class="copyline"><code class="role-code">https://<wbr>mcp.<wbr>amendment.<wbr>app/<wbr>mcp</code><button class="copybtn" aria-label="Copy connector URL"><i class="ph ph-copy"></i></button></div>
+            </div></li>
+            <li class="step"><span class="num">3</span><div class="body">
+              <p class="say">Sign in to Amendment and approve the access</p>
+            </div></li>
+            <li class="step"><span class="num">4</span><div class="body">
+              <p class="say">Ask the check question <span class="wide-only">→</span></p>
+              <p class="more">A new chat, any model.</p>
+            </div></li>
+          </ol>
+        </div>
+
+        <!-- Claude Code -->
+        <div class="panel" data-panel="code" hidden>
+          <ol class="steps role-body">
+            <li class="step"><span class="num">1</span><div class="body">
+              <p class="say">Run one command</p>
+              <div class="copyline"><code class="role-code">claude mcp add --transport http --scope user amendment https://<wbr>mcp.<wbr>amendment.<wbr>app/<wbr>mcp</code><button class="copybtn" aria-label="Copy command"><i class="ph ph-copy"></i></button></div>
+              <p class="more"><span class="inline-code">--scope user</span> adds it to every project. Drop it to add it to the current project only.</p>
+            </div></li>
+            <li class="step"><span class="num">2</span><div class="body">
+              <p class="say">Sign in</p>
+              <div class="keypath"><span class="kp"><span class="key"><span class="role-code">/mcp</span></span><i class="ph-bold ph-caret-right sep" aria-hidden="true"></i></span><span class="kp"><span class="key">amendment</span><i class="ph-bold ph-caret-right sep" aria-hidden="true"></i></span><span class="key">Authenticate</span></div>
+              <p class="more">A browser opens. Approve the access there.</p>
+            </div></li>
+            <li class="step"><span class="num">3</span><div class="body">
+              <p class="say">Ask the check question <span class="wide-only">→</span></p>
+            </div></li>
+          </ol>
+          <p class="footnote role-metadata-sans" style="margin-top:var(--space-6)">Results cut short? Claude Code caps a tool result at 25,000 tokens unless the tool declares more. Every Amendment tool declares more, but you can raise the cap: <span class="inline-code">MAX_MCP_OUTPUT_TOKENS=50000 claude</span></p>
+        </div>
+
+        <!-- ChatGPT -->
+        <div class="panel" data-panel="chatgpt" hidden>
+          <div class="prereq" style="margin-bottom:var(--space-6)"><i class="ph ph-info" aria-hidden="true"></i>
+            <p class="role-body"><b>Business, Enterprise and Edu, on the web.</b> On Business, only admins and owners can add one. If <b>Add custom MCP server</b> is missing, your plan or workspace doesn’t allow it.</p>
+          </div>
+          <ol class="steps role-body">
+            <li class="step"><span class="num">1</span><div class="body">
+              <p class="say">On chatgpt.com, open</p>
+              <div class="keypath"><span class="kp"><span class="key">Plugins</span><i class="ph-bold ph-caret-right sep" aria-hidden="true"></i></span><span class="kp"><span class="key">+</span><i class="ph-bold ph-caret-right sep" aria-hidden="true"></i></span><span class="key">Add custom MCP server</span></div>
+            </div></li>
+            <li class="step"><span class="num">2</span><div class="body">
+              <p class="say">Name it Amendment and paste the URL as the public endpoint</p>
+              <div class="copyline"><code class="role-code">https://<wbr>mcp.<wbr>amendment.<wbr>app/<wbr>mcp</code><button class="copybtn" aria-label="Copy connector URL"><i class="ph ph-copy"></i></button></div>
+              <p class="more">Authentication: OAuth.</p>
+            </div></li>
+            <li class="step"><span class="num">3</span><div class="body">
+              <p class="say">Accept the warning, then select Create as a plugin</p>
+              <p class="more">Sign in to Amendment and approve the access.</p>
+            </div></li>
+            <li class="step"><span class="num">4</span><div class="body">
+              <p class="say">In a new chat, type <span class="inline-code">@</span>, pick Amendment, and ask the check question <span class="wide-only">→</span></p>
+            </div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== success state ===== -->
+    <aside class="check" aria-labelledby="check-h">
+      <div class="col-head">
+        <h2 class="role-display-minor" id="check-h">Check it works</h2>
+        <p class="role-body">Ask something only Amendment can answer.</p>
+      </div>
+      <!-- PROPOSED: the check question becomes the /data demo's, so the picture shows exactly what the reader will get. -->
+      <div class="copyline"><code>Where does the Russia and Iran sanctions bill stand?</code><button class="copybtn" aria-label="Copy question"><i class="ph ph-copy"></i></button></div>
+      <figure class="host" aria-label="What a working connector looks like">
+        <figcaption>What you should see</figcaption>
+        <div class="thread">
+          <p class="bubble">Where does the Russia and Iran sanctions bill stand?</p>
+          <p class="tool"><span class="pin">1</span><span>Used Amendment · <code>show_bill</code></span></p>
+          <p class="reply">It’s law. It was signed on September 18, 2026. Here’s the record, with the companies that lobbied on it.</p>
+          <article class="bill" aria-label="Bill card">
+            <div class="eyebrow"><span class="pin">2</span><b>H.R. 5334</b><span>119th Congress · Public Law 119-111</span><span class="stage role-label-caps">Law</span></div>
+            <div class="head-block">
+              <p class="t">Lindsey O. Graham Sanctioning Russia and Iran Act of 2026</p>
+              <p class="m">Rep. Jimmy Panetta (D) and 23 cosponsors</p>
+            </div>
+            <div class="sec"><b>9 public companies lobbied on it</b><span>Home Depot · BP · International Seaways · Chevron · PPG +4</span></div>
+            <div class="foot"><span class="pin" style="margin-left:0">3</span><a href="#">Official source <i class="ph ph-arrow-up-right"></i></a><span class="src">Congress.gov via Amendment</span></div>
+          </article>
+        </div>
+      </figure>
+      <ol class="legend role-metadata-sans">
+        <li><span class="pin">1</span><span><b>A tool call.</b> If there is none, your AI answered from memory. Ask again, naming Amendment.</span></li>
+        <li><span class="pin">2</span><span><b>A real bill</b>, with its stage and law number.</span></li>
+        <li><span class="pin">3</span><span><b>The official source</b>, and where Amendment got it.</span></li>
+      </ol>
+      <p class="role-metadata-sans" style="padding-top:var(--space-4)">No access, or no tool call? <a class="link-text" href="#trouble">Troubleshooting</a></p>
+    </aside>
+  </div>
+
+  <!-- ===== what you can ask ===== -->
+  <section class="more-sec" aria-labelledby="ask-h">
+    <div class="sec-head">
+      <h2 class="role-display-section" id="ask-h">What you can ask</h2>
+      <p class="role-body-lead">Your AI picks the tool on its own, so ask in plain language. Try one of these.</p>
+    </div>
+    <!-- PROPOSED: each ask leads with a prompt to paste; the page's detail line becomes what the answer covers. -->
+    <ul class="asks">
+      <li class="ask card material-regular"><div class="top"><i class="ph ph-magnifying-glass" aria-hidden="true"></i><h3 class="role-ui-heading">Find bills on a topic</h3></div>
+        <p class="prompt role-body">“What is moving on data privacy in Texas and Florida this session?”</p>
+        <p class="covers role-metadata-sans">One state or several, ranked, with status.</p></li>
+      <li class="ask card material-regular"><div class="top"><i class="ph ph-file-text" aria-hidden="true"></i><h3 class="role-ui-heading">Read up on one bill</h3></div>
+        <p class="prompt role-body">“Who sponsored H.R. 5334, and how did the vote go?”</p>
+        <p class="covers role-metadata-sans">Sponsors, status, history, vote tallies and text versions.</p></li>
+      <li class="ask card material-regular"><div class="top"><i class="ph ph-scales" aria-hidden="true"></i><h3 class="role-ui-heading">Read the law</h3></div>
+        <p class="prompt role-body">“Show me 29 U.S.C. § 1002 and what changed it.”</p>
+        <p class="covers role-metadata-sans">A U.S. Code or C.F.R. section by citation, with its history.</p></li>
+      <li class="ask card material-regular"><div class="top"><i class="ph ph-buildings" aria-hidden="true"></i><h3 class="role-ui-heading">Look up a company</h3></div>
+        <p class="prompt role-body">“What is Home Depot lobbying on this year?”</p>
+        <p class="covers role-metadata-sans">Federal lobbying, the bills it names and SEC filings.</p></li>
+      <li class="ask card material-regular"><div class="top"><i class="ph ph-user" aria-hidden="true"></i><h3 class="role-ui-heading">Look up who holds a seat</h3></div>
+        <p class="prompt role-body">“Who represents Austin in the Texas House?”</p>
+        <p class="covers role-metadata-sans">The officeholder and the office.</p></li>
+      <li class="ask card material-regular"><div class="top"><i class="ph ph-calendar-dots" aria-hidden="true"></i><h3 class="role-ui-heading">Track a jurisdiction</h3></div>
+        <p class="prompt role-body">“Is the California legislature in session, and what changed this week?”</p>
+        <p class="covers role-metadata-sans">Active sessions and recent changes.</p></li>
+      <li class="ask card material-regular"><div class="top"><i class="ph ph-bell" aria-hidden="true"></i><h3 class="role-ui-heading">Follow</h3></div>
+        <p class="prompt role-body">“Follow H.R. 5334 and tell me what changed since last week.”</p>
+        <p class="covers role-metadata-sans">A bill, law or politician, and your inbox of changes.</p></li>
+    </ul>
+
+    <div class="briefs card material-regular">
+      <table class="role-metadata-sans">
+        <thead><tr><th scope="col">Guided prompt</th><th scope="col">Builds one brief</th></tr></thead>
+        <tbody>
+          <tr><td><code class="role-code">sector_exposure_brief</code></td><td>Bills touching a topic, ranked, with status and next action</td></tr>
+          <tr><td><code class="role-code">bill_impact_brief</code></td><td>One bill in depth: substance, status, sponsors, votes, texts</td></tr>
+          <tr><td><code class="role-code">district_officeholder_brief</code></td><td>Sitting officeholders for a district, and the seat each holds</td></tr>
+          <tr><td><code class="role-code">company_lobbying_brief</code></td><td>One company’s federal lobbying: spend by year, issues, and the bills it lobbies on</td></tr>
+          <tr><td><code class="role-code">advisor_law_check</code></td><td>One law or bill: its stage, whether it is enacted, and the code sections it touches</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== limits ===== -->
+  <section class="more-sec" aria-labelledby="lim-h">
+    <div class="sec-head">
+      <h2 class="role-display-section" id="lim-h">What it does not cover</h2>
+      <p class="role-body-lead">Coverage is not uniform across states. The connector says when it is thin rather than guessing.</p>
+    </div>
+    <div class="limits">
+      <div class="limit card material-regular"><h3 class="role-ui-heading">State law is partial</h3><p class="role-body">State constitutions, statutes and regulations reach fewer states than bills do, and are found by meaning, not by section number.</p></div>
+      <div class="limit card material-regular"><h3 class="role-ui-heading">A date alone can mislead</h3><p class="role-body">A scrape from months ago means something different depending on whether that legislature is sitting, so the connector reports both.</p></div>
+      <div class="limit card material-regular"><h3 class="role-ui-heading">Empty is checked</h3><p class="role-body">When a search comes back empty, it checks whether the filters hold any data, so it can tell “nothing matched” from “we do not have that yet”.</p></div>
+    </div>
+  </section>
+
+  <!-- ===== troubleshooting ===== -->
+  <section class="more-sec" id="trouble" aria-labelledby="tr-h">
+    <div class="sec-head"><h2 class="role-display-section" id="tr-h">Troubleshooting</h2></div>
+    <div class="trouble card material-regular role-body">
+      <details><summary>Refused with “access not granted”<i class="ph ph-caret-down caret" aria-hidden="true"></i></summary>
+        <p class="fix">The organization you picked at sign-in is not set up on Amendment, or you are not a member of it. Sign out of the connector, sign in again, and pick your own account or an organization you belong to. In Claude Code, run <span class="inline-code">/mcp</span>, pick <b>amendment</b>, and clear the authentication.</p></details>
+      <details><summary>The sign-in window opens and nothing happens<i class="ph ph-caret-down caret" aria-hidden="true"></i></summary>
+        <p class="fix">Your browser blocked the callback. Close the window, start the sign-in again, and allow the redirect.</p></details>
+      <details><summary>Your AI answers without calling any tool<i class="ph ph-caret-down caret" aria-hidden="true"></i></summary>
+        <p class="fix">It does not think the question needs one. Ask directly: “use the Amendment tools to find …”. In ChatGPT, type @ and pick Amendment first.</p></details>
+      <details><summary>You are asked to sign in repeatedly<i class="ph ph-caret-down caret" aria-hidden="true"></i></summary>
+        <p class="fix">Your session expired. Sign in once more. If it keeps happening, remove the connector and add it again.</p></details>
+      <details><summary>Refused with a rate-limit or quota message<i class="ph ph-caret-down caret" aria-hidden="true"></i></summary>
+        <p class="fix">You sent a burst of calls faster than the server allows, or used the day’s quota. Bursts recover in seconds. The daily quota resets at 00:00 UTC.</p></details>
+      <details><summary>Results look stale<i class="ph ph-caret-down caret" aria-hidden="true"></i></summary>
+        <p class="fix">Ask for the coverage on that jurisdiction. It reports the last scrape and whether the session is active.</p></details>
+    </div>
+    <p class="support role-body">What the connector collects and keeps is in the <a class="link-text" href="#">privacy policy</a>. For help, write to <a class="link-text" href="#">support@amendment.app</a>.</p>
+  </section>
+</main>
+<script>
+// ClientMarks' Claude path, in the segment's ink.
+const CLAUDE = "m4.714 15.956 4.717-2.647.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.696-.0729-2.337-.0971-2.265-.1214-.5707-.1215-.5343-.7042.055-.3522.48-.3218.686.061 1.518.1032 2.277.1578 1.651.0972 2.447.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.836l-2.55-1.688-1.336-.9714-.7225-.4918-.3643-.4614-.1578-1.008.6557-.7225.88.607.225.607.893.686 1.906 1.475 2.489 1.834.3643.303.1457-.1032.018-.0728-.164-.2733-1.354-2.447-1.445-2.489-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.134 6.7 0l.9957.134.419.364.6192 1.415 1.002 2.228 1.554 3.03.4553.899.2429.832.091.255h.1579v-.1457l.1275-1.706.237-2.095.2307-2.696.0789-.7589.376-.9107.747-.4918.583.2793.48.686-.668.443-.2853 1.852-.5586 2.902-.3643 1.943h.2125l.2429-.2429.983-1.305 1.651-2.064.7286-.8196.85-.9046.546-.4311h1.032l.759 1.129-.34 1.166-1.063 1.348-.8804 1.141-1.263 1.7-.7893 1.36.073.1093.188-.0183 2.853-.607 1.542-.2794 1.84-.3157.832.3886.91.395-.3278.807-1.967.486-2.307.4614-3.436.8136-.425.03.486.061 1.548.1457.662.0364h1.621l3.018.2247.789.522.474.6376-.79.486-1.214.6193-1.639-.3886-3.825-.9107-1.311-.3279h-.1822v.1093l1.093 1.069 2.003 1.809 2.507 2.331.1275.577-.3218.455-.34-.0486-2.204-1.657-.85-.7468-1.925-1.621h-.1275v.17l.4432.65 2.344 3.521.1214 1.081-.17.352-.6071.212-.6679-.1214-1.372-1.925L14.38 17.959l-1.141-1.943-.1397.079-.674 7.255-.3156.37-.7286.279-.6071-.4614-.3218-.7468.322-1.475.3886-1.925.3157-1.53.285-1.9.17-.6314-.0121-.0425-.1397.018-1.433 1.967-2.18 2.945-1.724 1.846-.4128.164-.7164-.3704.067-.6618.401-.5889 2.386-3.036 1.439-1.882.929-1.087-.0062-.1579h-.0546l-6.338 4.116-1.129.1457-.4857-.4554.061-.7467.231-.2429 1.906-1.311Z";
+document.querySelectorAll('[data-mark="claude"]').forEach(el => {
+  el.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${CLAUDE}"/></svg>`;
+});
+const q = new URLSearchParams(location.search);
+if (q.has('dark')) document.documentElement.classList.add('dark');
+if (q.has('open')) document.querySelectorAll('details').forEach(d => d.open = true);
+function pick(c) {
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.client === c)));
+  document.querySelectorAll('.panel').forEach(p => p.hidden = p.dataset.panel !== c);
+  document.getElementById('vlabel').textContent = c + (q.has('dark') ? ' · dark' : '');
+}
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => pick(b.dataset.client)));
+pick(['claude', 'code', 'chatgpt'].includes(q.get('client')) ? q.get('client') : 'claude');
+// The arrow points across to the success state only when it sits beside the steps.
+const mq = matchMedia('(min-width: 64rem)');
+const arrows = () => document.querySelectorAll('.wide-only').forEach(a => a.textContent = mq.matches ? '→' : '↓');
+mq.addEventListener('change', arrows); arrows();
+</script>
+</body>
+</html>

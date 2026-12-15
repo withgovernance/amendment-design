@@ -949,11 +949,27 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** render six cards (with “Follow” folded into the troubleshooting or the briefs table), eight cards, and the orphan, at 768 and 1440, and rule whether a grid of cards must fill its last row.
 - **blocks:** nothing
 
+### A walkthrough explainer as a reusable pattern
+- **kind:** spec silent
+- **found:** `preview/connect-setup-motion.html`, where Jason asked for the abstractions to be reused. The spec has the replayed product demo (arrival) and the explanation-surface motion bounds. It has no pattern for a walkthrough: numbered steps beside a depicted screen, where a cursor performs each step.
+- **evidence:** `?client=claude|code|chatgpt&step=0..3`, plus `&dark`; `?layout=card` shows the boxed variant Jason turned down. It was checked live at 1440. It holds on hover, resumes when the pointer leaves, a Play click runs it while hovered, and a step click cuts to that step.
+- **proposes:** name a `components.walkthrough` entry under `registers.explanation-is-outside-the-table`:
+  - **Layout:** the step rail and the depicted window sit side by side on the page's ground, with no card around them, and the window is the only raised surface. Below lg the window stacks above the rail.
+  - **Rail:** numbered steps, with the active one in semibold and later ones in regular weight in primary ink. A note under a step takes `role-metadata-sans`, and anything to copy sits inside the step that uses it.
+  - **Steps:** each step is a button. A click cuts to the end of that step, then plays on if the walkthrough was playing.
+  - **Depicted window:** drawn schematically, with placeholder bars, bare controls and no real data, so it needs no caption. It takes the host's colours and type, carries no Amendment action colour, and any button it pictures is a neutral plate.
+  - **Holding:**
+    - Hovering the walkthrough, or giving it keyboard focus, holds it. A pointer click does not.
+    - While held, the Play/Pause control reads “Paused” on a tinted ground, and a note on the window reads “Paused”, with “Move away to resume” or “Tab away to resume”.
+    - Clicking Play, or clicking a step, runs it while held, until the pointer leaves.
+  - **Bounds:** it autoplays from lg only and while in view, and loops. Under reduced motion it does not autoplay and the Play control is hidden. A tapped step cuts to its frame.
+- **blocks:** reuse beyond /connect. voyager #1045 builds it as `/connect`-specific components; once this is ratified, the window, cursor and beat engine should be lifted into a shared component.
+
 ### Sketched host screens in an explainer
 - **kind:** spec silent
-- **found:** `preview/connect-setup-motion.html`. The /connect walkthrough draws each client's own setup screens: Claude's settings and connector dialog, a Claude Code terminal, and ChatGPT's plugin form. A cursor clicks through them in step with the rail. Each window takes its host's colours and type and carries the caption “A sketch of each screen, not a screenshot”. Governance, “Conversation hosts”, covers an Amendment card inside a host. It does not cover us drawing the host's own interface. The depicted consent dialog's Approve is a neutral `--host-text-primary` plate, not `color.action`, because a pictured button can't be pressed.
+- **found:** `preview/connect-setup-motion.html`. The /connect walkthrough draws each client's own setup screens: Claude's settings and connector dialog, a Claude Code terminal, and ChatGPT's plugin form. A cursor clicks through them in step with the rail. Each window takes its host's colours and type. Its placeholder bars and bare controls mark it as a drawing; it carries no caption. Governance, “Conversation hosts”, covers an Amendment card inside a host. It does not cover us drawing the host's own interface. The depicted consent dialog's Approve is a neutral `--host-text-primary` plate, not `color.action`, because a pictured button can't be pressed.
 - **evidence:** `?client=claude|code|chatgpt&step=0..3`, 1440 and 390 (in a 390px iframe), both schemes. A live run at 1440 holds a 27-second loop that pauses on hover, focus or the control. Under reduced motion it doesn't autoplay, and a tapped step cuts to its frame.
-- **proposes:** rule that an explainer may sketch a host's interface in the host's colours and type, with a caption saying it is a sketch, with no Amendment action colour inside it, and with labels checked against the live client before ship. The ChatGPT colours are approximated until they are read from `@openai/apps-sdk-ui`.
+- **proposes:** rule that an explainer may sketch a host's interface in the host's colours and type, drawn schematically (placeholder bars, no real data) so it reads as a drawing without a caption, with no Amendment action colour inside it, and with labels checked against the live client before ship. The ChatGPT colours are approximated until they are read from `@openai/apps-sdk-ui`.
 - **blocks:** the /connect walkthrough in voyager
 
 ## Parked: surfaces not being built

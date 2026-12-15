@@ -936,6 +936,13 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** rule that an explainer may sketch a host's interface in the host's colours and type, drawn schematically (placeholder bars, no real data) so it reads as a drawing without a caption, with no Amendment action colour inside it, and with labels checked against the live client before ship. The ChatGPT colours are approximated until they are read from `@openai/apps-sdk-ui`.
 - **blocks:** the /connect walkthrough in voyager
 
+### A disclosure's hover tints the whole item
+- **kind:** spec silent
+- **found:** `preview/connect-setup-motion.html`, troubleshooting. When an item was open, the hover band on its question ended exactly where the answer began, so the answer sat against the band's edge.
+- **decided (Jason, 2026-12-15):** reading A of three drawn readings (`?trouble=open-hover`). Hover tints the item as one unit: closed, that is the question; open, the question and its answer together. The rejected readings were ink only, with an underline and no band (it read as a link), and an inset rounded band (each row read as a button).
+- **proposes:** a hover rule for disclosure lists (`<details>` and accordions): the hover ground goes on the item, never on the summary alone.
+- **blocks:** nothing; voyager #1045 adopts it.
+
 ## Parked: surfaces not being built
 
 Parked 2026-12-14 (Jason): Amendment isn’t running ballot or where-to-vote features, and the home rebuild removed the surfaces the rest were found on. These stay as written. Move one back to Open when its surface returns.

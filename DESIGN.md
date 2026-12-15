@@ -3,7 +3,7 @@
 # PROVENANCE — check this before citing anything below.
 #
 # canonical-repo: withgovernance/amendment-design
-# spec-version:   v2026.12.15
+# spec-version:   v2026.12.15.1
 # authored-in:    Claude Design project 151c8ef0-0bee-488c-a286-bb4aeda9470b
 #
 # This file has TWO homes, which is the condition that produced every drift in
@@ -1523,6 +1523,7 @@ typography:
       marketing-size: "clamp(1.75rem, 2.8vw, 2.5rem)"   # 28px at 390 → 40px at 1440
       weight: 800
       lineHeight: 1.2
+      wrap: balance         # as display-hero (RATIFIED 2026-12-15): no one-word last line
     # SECOND HOME (RATIFIED 2026-12-09, decided by Jason 2026-11-11 on the
     # Settings boards): THE TITLE OF AN APPARATUS PAGE — Settings and its
     # subpages, a tool rather than a story — is role-display-section, the

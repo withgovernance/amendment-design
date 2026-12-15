@@ -527,6 +527,7 @@
   font-weight: 800;
   line-height: 1.2;
   color: var(--text-primary);
+  text-wrap: balance;
 }
 /* typography.display-section marketing-size: the section rung scales only on a
    marketing page shell; in the product it stays fixed (2026-12-10). */

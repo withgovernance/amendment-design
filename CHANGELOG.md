@@ -8,6 +8,14 @@ keeping. See `DESIGN.md` → **Governance**.
 
 ---
 
+## 2026-12-15 (v2026.12.15.1) — Section headings balance
+
+**Decided (Jason):** `role-display-section` takes `text-wrap: balance`, as `role-display-hero` already does (`typography.roles.display-section.wrap`).
+
+**Why:** found by the design-reviewer on `preview/home-grounds.html`. At 390, “Bills that moved this week” left “week” alone on its second line; balanced, it breaks “Bills that moved / this week”. At 1440 the heading fits on one line and nothing changes. `spacing.measure.placement` already assumed section headings balance, and the role didn't.
+
+---
+
 ## 2026-12-15 (v2026.12.15) — Section rhythm is one gap, in three steps
 
 **Decided (Jason):** section-y is 64px below `md`, 96px from `md` and 128px from `lg` (`spacing.rhythm`). It's the one space between adjacent sections' content: a section takes it above itself, and the last section below too, so two paddings never add. Adds `--space-24` to the stylesheet.

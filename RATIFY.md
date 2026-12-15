@@ -1077,6 +1077,7 @@ they stop reading as actionable to the next session that opens this file.
 
 ## Recently ratified
 
+- v2026.12.15.1: `typography.roles.display-section.wrap`. Section headings take `text-wrap: balance`, as the hero does.
 - v2026.12.15: `spacing.rhythm.section-y-is-one-gap`. Section-y is 64 / 96 (md) / 128 (lg), one gap between sections, never doubled. Adds `--space-24`.
 - v2026.12.14.4: `spacing.measure.placement`. From `sm` a measured block centres or pairs; hero, intros and close are one centred column; no wider centred measure.
 - v2026.12.14.3: `typography.roles.body-lead.use`. The lede under any canvas heading is role-body-lead; a lede inside a container is role-body.

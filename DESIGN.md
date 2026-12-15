@@ -3,7 +3,7 @@
 # PROVENANCE — check this before citing anything below.
 #
 # canonical-repo: withgovernance/amendment-design
-# spec-version:   v2026.12.14.1
+# spec-version:   v2026.12.14.2
 # authored-in:    Claude Design project 151c8ef0-0bee-488c-a286-bb4aeda9470b
 #
 # This file has TWO homes, which is the condition that produced every drift in
@@ -5802,6 +5802,25 @@ a11y:
     specimens and the product paint one band. Every figure above marked
     as measured "on the token band" describes the retired values. That is the --canvas lesson exactly, and this is
     the second time the same shape has appeared in this file.
+  the-aurora-is-the-page-ground: >-
+    RATIFIED 2026-12-14 (Jason). THE AURORA IS ONE FIXED LAYER INSET TO THE
+    VIEWPORT, BEHIND THE WHOLE PAGE, on every surface that carries it,
+    marketing included. It does not end with the hero, fade out, or scroll
+    as a stretched page-long band. `.amendment-app::before` already paints
+    it this way. Every section sits on the band, so the band's ink rules
+    (`color.ink-needs-an-opaque-ground`) bind every section, not only the
+    hero.
+    WHY: measured on preview/home-grounds.html at 390 and 1440 in both
+    schemes. `--text-secondary` clears its floor under all three readings,
+    so ink did not decide it. Cards did. Off the band, a dark
+    `material-regular` or `material-thick` card is the ground's own colour
+    (1.00:1, fill against ground) and separates by its ring alone. On the
+    band it separates as glass should. A hero-only band would have needed a
+    second, opaque card tier for everything below the hero. A page-long band
+    stretches its lobes over the page height, so long pages get a thinner,
+    different ground from the product.
+    So a card on a marketing page takes `material-regular`, as it does in
+    the product, and no page paints a card in a raw opaque colour.
   a-story-proves-what-it-rendered: >-
     RATIFIED 2026-08-29, from a stub bug that had EVERY SIGNED-IN STORY IN
     THE CONSUMER RENDERING SIGNED-OUT — not failing, PASSING, in the wrong

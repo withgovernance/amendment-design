@@ -8,6 +8,16 @@ keeping. See `DESIGN.md` → **Governance**.
 
 ---
 
+## 2026-12-14 (v2026.12.14.2) — The aurora is the page's ground
+
+**Decided (Jason):** the aurora is one fixed layer inset to the viewport, behind the whole page, marketing included (`the-aurora-is-the-page-ground`). It doesn't stop with the hero, fade out, or stretch over the page as it scrolls.
+
+**Why:** rendered in `preview/home-grounds.html` at 390 and 1440 in both schemes. Grey labels passed under all three readings (worst 10.6:1), so ink didn't decide it. Dark cards did. Off the band, `material-regular` and `material-thick` match the ground exactly (1.00:1) and show only as a ring; on the band they separate (1.17–1.27:1). A hero-only band would have needed a second, opaque card tier. The handoff boards' raw opaque card literal is retired along with it.
+
+**Retires:** the 1440 boards' hard edge where the hero ends, and opaque literal cards below the hero. This also closes “Dark material on an aurora-free ground”.
+
+---
+
 ## 2026-12-14 (v2026.12.14.1) — Decided entries written up; the queue triaged
 
 **Written up, as Jason decided them (no new decisions):**

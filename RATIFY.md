@@ -871,20 +871,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **blocks:** the voyager home-page handoff, until the round-3 and line-illustration entries are ratified
 - **conformance still open on the boards (design-reviewer, 2026-12-09):** a type pass mapping the off-scale literals (15, 13 and 17px stage lines, captions, panel lists, the Moving now count line) to `role-body`, `role-metadata-sans` and `role-caption`; ledes onto `role-lede` with its measure and `--serif-text`; display heads onto `--serif-display`; button labels onto `button-default.label`; the 390 law-and-money panel onto `radii.md` and `materials.one-ring`. The bill-to-law-and-money graph is one fixed SVG shared by both schemes. Its edges measure about 1.5:1 in both, under the non-text floor, so it needs a token-drawn rebuild (evidence for “Strokes in explanatory diagrams”). At 390 For legal and AI teams drops the Claude demo that 1440 shows: is that intended?
 
-### Where the aurora ends on a long marketing page
-- **kind:** two readings
-- **found:** the home handoff boards draw the aurora two ways. At 1440 it is the Hero frame's ground and stops at a hard horizontal edge where the hero ends. At 390 it is the page's ground and runs under every section, so the section eyebrows sit on the band. `.amendment-app::before` paints it as a fixed layer inset to the viewport, which matches neither.
-- **evidence:** Paper `01M61ZPHHVGQ26KXYFQ3FAFBJZ/Pb4`, the four “Home — … · handoff” boards: the 1440 hero/Three layers seam, and the 390 page ground (design-reviewer, 2026-12-09). The 390 eyebrows now take `--text-secondary` because of this.
-- **proposes:** render (a) the fixed viewport layer, (b) hero-only with the band fading out before the hero's edge, (c) page-long, at 1440 and 390 in both schemes. Measure `--text-secondary` and every coloured ink against its ground in each, then rule.
-- **blocks:** the voyager home-page handoff (the hero ground, and which section inks are legal)
-
-### Dark material on an aurora-free ground
-- **kind:** unowned default
-- **found:** below the hero, the dark boards paint bill cards, the graph panel, the Claude panel and the secondary plates in an opaque literal (#111726) with white rings at 10–20%. Over bare `--canvas-live`, dark `material-regular` lands on the ground's own colour, so a card would separate by its ring alone. The ring against the ground is about 1.27:1 by arithmetic.
-- **evidence:** the same dark boards, Moving now › Cards and Readers › Panel
-- **proposes:** render a dark bill card off the band as `material-regular`, as `material-thick` and as the boards' literal. Rule which tier a card takes off the band, or rule that the band continues under content (see the entry above).
-- **blocks:** the dark Moving now and Readers sections
-
 ### A statute citation breaking between § and its number
 - **kind:** spec silent
 - **found:** at 390 the Three layers panel breaks “42 U.S.C. §” from “12748”. Nothing protects a citation from breaking. The district code's U+2011 treatment lives only in RATIFY, not in DESIGN.md.
@@ -1105,6 +1091,7 @@ they stop reading as actionable to the next session that opens this file.
 
 ## Recently ratified
 
+- v2026.12.14.2: `the-aurora-is-the-page-ground`. The aurora is one fixed viewport layer behind the whole page; cards off the hero take `material-regular`. Closes the dark-material entry.
 - v2026.12.14.1: write-ups of decided entries: `profilesSocialVideo`; a secondary beside a CTA takes 48; a depicted third-party UI takes that party's values; `messaging.home.eyebrow` and `messaging.home.joined`. Closed as settled: law stamp vocabulary, hosted vote bars, depicted chat frame, sample-question chips. Routed to voyager: the momentum badge's caps, the hero secondary act. 19 entries parked.
 - v2026.12.14: interface versus explanation. `registers.explanation-is-outside-the-table` replaces the marketing entry; explanation motion is free in kind within four bounds; the bill marquee drifts, the /data carousel advances only on a click, and explainer loops keep their own values.
 - v2026.12.12.1: `role-body-lead` carries `measure.lead` (34rem) and `text-wrap: pretty`; a callout under the lead is the lead in `--text-primary`.

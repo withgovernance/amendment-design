@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Surfaces" name="Home — grounds, dark cards, copy on the canvas" subtitle="RATIFY: where the aurora ends, dark material off the band, card copy left on the canvas. ?ground=a fixed viewport layer · b hero only, fading out · c page-long · ?card=regular|thick|raised · ?lede=lead|serif · ?dark" viewport="1440x900" -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amendment specimen — home grounds</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+body { margin: 0; }
+h1, h2, h3, p { margin: 0; }
+.wrap { box-sizing: border-box; max-width: var(--container-wide); margin: 0 auto; padding: var(--space-16) var(--space-4); position: relative; z-index: 1; }
+@media (min-width: 40rem) { .wrap { text-align: center; } .wrap .role-body-lead, .wrap .role-body-serif { margin-inline: auto; } .acts { justify-content: center; } }
+@media (min-width: 64rem) { .wrap { padding: var(--space-32) var(--space-8); } }
+.eyebrow { display: block; margin-bottom: var(--space-3); }
+.role-body-lead, .role-body-serif.lede { margin-top: var(--space-4); }
+.role-body-serif.lede { max-width: min(34rem, 100%); color: var(--text-secondary); text-wrap: pretty; }
+.acts { display: flex; gap: var(--space-3); margin-top: var(--space-6); flex-wrap: wrap; }
+.btn { font: inherit; min-height: 48px; padding: 0 var(--space-5); border-radius: var(--radius-full, 9999px); border: 0; }
+.cta { background: var(--color-action); color: var(--color-action-label); box-shadow: inset 0 0 0 1px var(--color-action-active); font-weight: var(--sans-semibold); }
+.sec { color: var(--text-primary); }
+.cards { display: grid; gap: var(--space-3); margin-top: var(--space-8); text-align: left; }
+@media (min-width: 48rem) { .cards { grid-template-columns: repeat(3, 1fr); } }
+.card { padding: var(--space-5); border-radius: var(--radius-lg); display: grid; gap: var(--space-2); }
+.card .role-metadata-sans { color: var(--text-secondary); }
+/* ?card=raised: the boards' literal, for comparison only */
+[data-card="raised"] .card { background: #111726; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 12%); }
+html:not(.dark) [data-card="raised"] .card { background: #fff; box-shadow: inset 0 0 0 1px var(--border-subtle); }
+/* ?ground=b: the band paints the hero only and fades out before its edge */
+[data-ground="b"].amendment-app::before { position: absolute; bottom: auto; height: var(--hero-h, 100vh); -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+/* ?ground=c: the band scrolls with the page and stretches over its length */
+[data-ground="c"].amendment-app::before { position: absolute; bottom: auto; height: var(--page-h, 300vh); }
+.variant { position: fixed; top: 8px; right: 8px; z-index: 5; color: var(--text-secondary); }
+</style>
+</head>
+<body class="amendment-app">
+<p class="variant role-caption" id="vlabel"></p>
+<header class="wrap" id="hero">
+  <span class="eyebrow role-label-caps">Legal data with the money attached</span>
+  <h1 class="role-display-hero">Current, cited U.S. law and who lobbied on it.</h1>
+  <p class="role-body-lead">The U.S. Code, the C.F.R., most state codes and every bill in Congress. Each federal section traces to the bill that changed it, the roll calls that passed it and the companies that lobbied on it.</p>
+  <div class="acts"><button class="btn cta">Connect the MCP</button><button class="btn sec material-regular">Data &amp; API pricing</button></div>
+</header>
+<section class="wrap" id="moving" data-register="marketing">
+  <span class="eyebrow role-label-caps">Moving now</span>
+  <h2 class="role-display-section">Bills that moved this week</h2>
+  <div class="cards">
+    <article class="card"><span class="role-metadata-sans">H.R. 6644 · Passed House</span><h3 class="role-ui-heading">Housing for the 21st Century Act</h3><p class="role-body">Amends 12 U.S.C. § 1701x and 42 U.S.C. § 1437f.</p></article>
+    <article class="card"><span class="role-metadata-sans">S. 1582 · In committee</span><h3 class="role-ui-heading">GENIUS Act</h3><p class="role-body">Payment stablecoins; 14 companies lobbied on it.</p></article>
+    <article class="card"><span class="role-metadata-sans">H.R. 4 · Enacted</span><h3 class="role-ui-heading">Rescissions Act of 2025</h3><p class="role-body">Rescinds budget authority across six titles.</p></article>
+  </div>
+</section>
+<section class="wrap" id="readers" data-register="marketing">
+  <span class="eyebrow role-label-caps">For legal and AI teams</span>
+  <h2 class="role-display-section">The record, inside your tools</h2>
+  <p id="readersLede">Ask Claude about a section of law and get the text, the bill that last changed it and who lobbied on it, each with its source.</p>
+</section>
+<script>
+const q = new URLSearchParams(location.search);
+const g = q.get('ground') || 'a', c = q.get('card') || 'regular', l = q.get('lede') || 'lead';
+const b = document.body; b.dataset.ground = g; b.dataset.card = c;
+if (q.has('dark')) document.documentElement.classList.add('dark');
+for (const el of document.querySelectorAll('.card')) if (c !== 'raised') el.classList.add('material-' + c);
+const rl = document.getElementById('readersLede'); rl.className = l === 'serif' ? 'role-body-serif lede' : 'role-body-lead';
+const size = () => { b.style.setProperty('--hero-h', document.getElementById('hero').offsetHeight + 'px'); b.style.setProperty('--page-h', document.documentElement.scrollHeight + 'px'); };
+size(); addEventListener('resize', size);
+document.getElementById('vlabel').textContent = 'ground ' + g + ' · card ' + c + ' · lede ' + l;
+</script>
+</body>
+</html>

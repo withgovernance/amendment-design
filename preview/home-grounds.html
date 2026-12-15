@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- @dsCard group="Surfaces" name="Home — grounds, dark cards, copy on the canvas" subtitle="RATIFY: where the aurora ends, dark material off the band, card copy left on the canvas. ?ground=a fixed viewport layer · b hero only, fading out · c page-long · ?card=regular|thick|raised · ?lede=lead|serif · ?align=left · ?sy=96|112|128 (lg rhythm) · ?symd=<px> (md rhythm) · ?dark" viewport="1440x900" -->
+<!-- @dsCard group="Surfaces" name="Home — grounds, dark cards, copy on the canvas" subtitle="Ratification record; the defaults are the ratified readings, the other params are the rejected ones, kept as evidence. RATIFY: where the aurora ends, dark material off the band, card copy left on the canvas. ?ground=a fixed viewport layer · b hero only, fading out · c page-long · ?card=regular|thick|raised · ?lede=lead|serif · ?align=left · ?sy=96|112|128 (lg rhythm) · ?symd=<px> (md rhythm) · ?dark" viewport="1440x900" -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -19,12 +19,13 @@ h1, h2, h3, p { margin: 0; }
 .role-body-lead, .role-body-serif.lede { margin-top: var(--space-4); }
 .role-body-serif.lede { max-width: min(34rem, 100%); color: var(--text-secondary); text-wrap: pretty; }
 .acts { display: flex; gap: var(--space-3); margin-top: var(--space-6); flex-wrap: wrap; }
-.btn { font: inherit; min-height: 48px; padding: 0 var(--space-5); border-radius: var(--radius-full, 9999px); border: 0; }
+.btn { font: inherit; min-height: 48px; padding: 0 var(--space-5); border-radius: var(--radius-md); border: 0; }
 .cta { background: var(--color-action); color: var(--color-action-label); box-shadow: inset 0 0 0 1px var(--color-action-active); font-weight: var(--sans-semibold); }
 .sec { color: var(--text-primary); }
 .cards { display: grid; gap: var(--space-3); margin-top: var(--space-8); text-align: left; }
 @media (min-width: 48rem) { .cards { grid-template-columns: repeat(3, 1fr); } }
-.card { padding: var(--space-5); border-radius: var(--radius-lg); display: grid; gap: var(--space-2); }
+.card { padding: var(--space-5); border-radius: var(--radius-md); display: grid; gap: var(--space-2); align-content: start; }
+.card .row-head { display: flex; gap: var(--space-2); align-items: baseline; }
 .card .role-metadata-sans { color: var(--text-secondary); }
 /* ?card=raised: the boards' literal, for comparison only */
 [data-card="raised"] .card { background: #111726; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 12%); }
@@ -48,9 +49,9 @@ html:not(.dark) [data-card="raised"] .card { background: #fff; box-shadow: inset
   <span class="eyebrow role-label-caps">Moving now</span>
   <h2 class="role-display-section">Bills that moved this week</h2>
   <div class="cards">
-    <article class="card"><span class="role-metadata-sans">H.R. 6644 · Passed House</span><h3 class="role-ui-heading">Housing for the 21st Century Act</h3><p class="role-body">Amends 12 U.S.C. § 1701x and 42 U.S.C. § 1437f.</p></article>
-    <article class="card"><span class="role-metadata-sans">S. 1582 · In committee</span><h3 class="role-ui-heading">GENIUS Act</h3><p class="role-body">Payment stablecoins; 14 companies lobbied on it.</p></article>
-    <article class="card"><span class="role-metadata-sans">H.R. 4 · Enacted</span><h3 class="role-ui-heading">Rescissions Act of 2025</h3><p class="role-body">Rescinds budget authority across six titles.</p></article>
+    <article class="card"><p class="row-head"><span class="role-designation">H.R. 6644</span><span class="role-metadata-sans">Passed House</span></p><h3 class="role-ui-heading">Housing for the 21st Century Act</h3><p class="role-body">Amends 12 U.S.C. § 1701x and 42 U.S.C. § 1437f.</p></article>
+    <article class="card"><p class="row-head"><span class="role-designation">S. 1582</span><span class="role-metadata-sans">In committee</span></p><h3 class="role-ui-heading">GENIUS Act</h3><p class="role-body">Payment stablecoins; 14 companies lobbied on it.</p></article>
+    <article class="card"><p class="row-head"><span class="role-designation">H.R. 4</span><span class="role-metadata-sans">Enacted</span></p><h3 class="role-ui-heading">Rescissions Act of 2025</h3><p class="role-body">Rescinds budget authority across six titles.</p></article>
   </div>
 </section>
 <section class="wrap" id="readers" data-register="marketing">

@@ -3,7 +3,7 @@
 # PROVENANCE — check this before citing anything below.
 #
 # canonical-repo: withgovernance/amendment-design
-# spec-version:   v2026.12.15.3
+# spec-version:   v2026.12.15.4
 # authored-in:    Claude Design project 151c8ef0-0bee-488c-a286-bb4aeda9470b
 #
 # This file has TWO homes, which is the condition that produced every drift in
@@ -5878,6 +5878,16 @@ a11y:
     different ground from the product.
     So a card on a marketing page takes `material-regular`, as it does in
     the product, and no page paints a card in a raw opaque colour.
+  one-scheme-per-page: >-
+    RATIFIED 2026-12-15 (Jason). A page renders in one colour scheme. No
+    section inverts to the other scheme; a marketing page sets one group of
+    sections apart with a full-bleed material band, which is canvas
+    (`typography.serif-belongs-to-the-canvas`), never a dark band under a
+    light page. WHY: the aurora is one fixed layer behind the whole page in
+    one scheme (`the-aurora-is-the-page-ground`), and an inverted section
+    would need a second ground, a second card tier and a subtree-scoped dark
+    token set the generator does not emit. The band already does the
+    separating job inside the system.
   a-story-proves-what-it-rendered: >-
     RATIFIED 2026-08-29, from a stub bug that had EVERY SIGNED-IN STORY IN
     THE CONSUMER RENDERING SIGNED-OUT — not failing, PASSING, in the wrong

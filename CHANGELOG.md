@@ -8,6 +8,18 @@ keeping. See `DESIGN.md` → **Governance**.
 
 ---
 
+## 2026-12-15 (v2026.12.15.4) — One scheme per page
+
+**Decided (Jason):** a page renders in one colour scheme, and no section inverts (`one-scheme-per-page`). A marketing page sets a group of sections apart with a full-bleed material band, which is canvas for its heads.
+
+**Why:** the aurora is one fixed layer in one scheme behind the whole page (v2026.12.14.2). An inverted `/pricing` section would have needed a second ground, a second card tier, and a subtree dark token set that `tools/build-tokens.mjs` doesn't emit. The band already does the job. Ruled without a render, because the inverted reading can't be built without hand-typed values; nothing about the band reading is new.
+
+**Closed as settled:** a table on a marketing page sits on its card's material (`components.table`). Live `/data` already puts its comparison table on `material-regular` in both schemes at 390 and 1440; the MCP sales board's bare table is the outlier.
+
+**Retires:** the dark Data access band proposed for `/pricing`.
+
+---
+
 ## 2026-12-15 (v2026.12.15.3) — Marketing pages take the public header
 
 **Decided (Jason):** a marketing page takes the public navbar the product shows signed out: wordmark, search and the auth control, with no menu control (`navbar.marketing-pages-take-the-public-header`). At 390 that's Sign up alone; Log in from `sm`. Page links live in the footer.

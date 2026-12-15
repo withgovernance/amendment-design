@@ -187,13 +187,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** render the bill card's title and the inbox row's title both ways at 390 and 1440, then say which face a record title takes inside a card or row
 - **blocks:** nothing
 
-### Does components.table bind a table on the bare canvas
-- **kind:** spec silent
-- **found:** MCP sales page, “Jobs that take three vendors”. The table sits on the canvas with no card and no inset. `components.table` puts a table on its card's material, and nothing says whether the marketing register is held to that.
-- **evidence:** Paper “MCP Sales” (`app.paper.design/file/01M61ZPHHVGQ26KXYFQ3FAFBJZ`), four boards: light and dark, 390 and 1440, “Who it’s for”.
-- **proposes:** render it carded and bare, both schemes, 390 and 1440
-- **blocks:** nothing
-
 ### A button-secondary on a card of the same material
 - **kind:** spec silent
 - **found:** MCP sales page, the closing pilot card. The act is `button-secondary` (a `material-regular` plate) on a `material-regular` card, so the plate is the card's own fill and only the `--border-subtle` ring marks it. It reads as a faint outline, weaker than the email link under it.
@@ -275,14 +268,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **update (2026-10-29, design-reviewer):** the 2px outline reads as selection. With “Subscribe to Advocate” keyboard-focused in dark, the near-white card outline is brighter than the slate focus ring inside it (`focus.color-dark`); both are 2px rounded rings.
 - **update (2026-12-09, live amendment.app, external review):** the row now has a fourth card. Advocate takes the 2px `--text-primary` ring. Data (“Custom / From $1,000 / month”) takes a full-card `--ink-success` wash at 12% with no `--border-subtle` ring, which puts “Custom” in `--ink-success` at 4.09:1 in light (7.54:1 dark). That breaks the 10% green-tint cap in `color.action` and tints a card nobody can press. Proposed: every non-featured card, the enterprise or custom one included, stays on `material-regular` with `--border-subtle`; “Custom” takes `--text-secondary`, since it reports nothing; and its act is `button-secondary`. Render: `crop-pricing-cards-light.png` in `~/.gemini/antigravity/brain/5fff2e2a-3d60-4056-828b-7f0c8478af7f/`. Not re-measured in this repo.
 - **blocks:** nothing
-
-### A dark band under a light marketing page
-- **kind:** spec silent
-- **found:** the redesign proposes setting `/pricing`’s Data access section on a full-bleed `--canvas-live` band in both schemes, to separate the builder row from the people row. Comparables use a tinted panel or an atmospheric band behind one group of cards (Notion, Perplexity, Raycast). The spec has no rule for a dark section inside a light-scheme page.
-- **evidence:** to be rendered as a story variant next to the current single canvas
-- **proposes:** render both, light scheme, at 390 and 1440, and rule whether a marketing page may invert one section
-- **blocks:** nothing; it ships only after a ruling
-- **update (2026-10-29):** not renderable yet. voyager’s generated `app/design-tokens.css` declares dark values only on `:root[data-theme="dark"]`, so a section marked dark keeps the light `--text-primary` and `--material-regular-bg`. Rendering the band needs `tools/build-tokens.mjs` to emit a subtree-scoped dark selector; hand-typed values are banned. Rule the band first, and change the generator only if it passes.
 
 ### A display role inside a card sizes to the viewport
 - **kind:** unowned default
@@ -1063,6 +1048,7 @@ they stop reading as actionable to the next session that opens this file.
 
 ## Recently ratified
 
+- v2026.12.15.4: `one-scheme-per-page`. No inverted section; a full-bleed band sets a group apart. Closed as settled: a table on a marketing page takes `components.table`'s card, as live `/data` already ships.
 - v2026.12.15.3: `navbar.marketing-pages-take-the-public-header`. No marketing header or menu; page links live in the footer.
 - v2026.12.15.2: `serif-belongs-to-the-canvas`. A full-bleed band with no inset ring is canvas; its heads are serif.
 - v2026.12.15.1: `typography.roles.display-section.wrap`. Section headings take `text-wrap: balance`, as the hero does.

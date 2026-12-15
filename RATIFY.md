@@ -50,14 +50,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 
 ## Open
 
-### Social video (9:16 audiogram) has no profile: the type floor, the safe area, and word-by-word captions
-- **kind:** spec silent
-- **found:** the social agent's floor-audio audiogram (CA AB 1813), 1080×1920. The Receipt's `export` block is the only raster profile, and it says “authored at its 1× pixel size … never scales below the 12px floor” without saying what 1× is. A 1080-wide frame plays at about 390pt, so k = 2.77 and 12px becomes 33px. The clip set its eyebrow and outcome at 30px, which is 10.8pt on a phone. No rule covers platform UI safe areas (TikTok/Reels: top 160, a right rail of about 140 from y≈1000, bottom 420), or captions where words change state as they're spoken.
-- **evidence:** a 1080×1920 mock rendered from `colors_and_type.css`, a mid-quote frame and the end card, both with and without a safe-area overlay: `/private/tmp/claude-501/-Users-jason-git-amendment-design/fa35b33b-623b-4d4b-92e4-e9259f346d82/scratchpad/mock.png`, `…/mock-safe.png`. Dark only: the clip ships dark.
-- **proposes:** a `surfaces.social-video` profile. Role sizes scale by frame width ÷ 390, so the floor is 33px at 1080. Content stays inside the safe area. A quote page is laid out whole from its first frame and holds at most 4 lines, broken at a sentence. Spoken words take `--text-primary` and unspoken words `--text-secondary`, never dimmer, because unspoken words are still text. The attribution follows the quote. The waveform is a static amplitude profile whose fill advances, read as a progress meter. **Jason preferred the highlight (2026-11-04) over words appearing as spoken.** The ratification has to say whether a word changing ink in step with time-based media is a fourth motion surface or falls outside `motion.rules`, which were written for UI.
-- **blocks:** nothing. The social agent is coding to the proposal.
-- **update (2026-11-05, Instagram live):** the AB 1813 clip as published, with Jason's iPhone screenshots of the Reels tab and the home feed mapped onto the 1080×1920 frame. The assumed chrome was wrong in three places. (1) The top is unsafe to about y 260, not 160: the Reels tab's header (back arrow, Reels/Friends) ends at about y 260. The feed crops the frame's top about 100px and lays the account row (avatar, handle, “Original audio”) over it to about y 225. The lockup at y 184–250 sits under both. (2) The Reels right rail starts at about x 925, from about y 1240 to 1890, so quote lines set to x 940 run under the like button. (3) On a tall phone the Reels tab crops about 46px off each side, which leaves the x 72 margin about 26px visible. The bottom is clear: the caption band starts at about y 1730, and the feed's mute button sits at about y 1710–1780. Fix rendered two ways, both with the quote column narrowed to x 880 (the plate keeps x 940, because the rail starts below it). **A:** the plate lockup is dropped, since both placements already show the account avatar beside the handle and the end card keeps the lockup. **B:** the lockup and everything under it move down 120px, so the attribution lands at about y 1550. Both clear all measured chrome. **Jason chose A (2026-11-05).** The profile's safe area becomes y 280–1500, with the quote column at x 72–880 and the plate at x 72–940. There is no lockup on the playing frame; the end card carries it. Handed to social: `~/agents/manager/inbox/social-audiogram-instagram-safe-area-2026-11-05.md`. Evidence: `/private/tmp/claude-501/-Users-jason-git-amendment-design/09d063bd-fcdd-488d-8e56-8d73d7ee7e2d/scratchpad/sheet2.png` (A then B, two quote pages each, Reels chrome in red and feed chrome in blue) and `…/sheet.png` (the published layout under the same overlay). Recommend A.
-
 ### Does --card-pad cover the featured card
 - **kind:** spec silent
 - **found:** voyager, after v2026.10.17.16. The featured `AskSummaryCard` pads one step larger than the standard card at both sizes (`p-5 sm:p-6`). `components.card.padding-steps-with-the-card` names one card padding and says nothing about a featured variant.
@@ -82,93 +74,12 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** render the ask card's count in each, both schemes, 390 and 1440.
 - **blocks:** nothing
 
-### A list of rows inside one card
-- **kind:** spec silent
-- **found:** same branch. "Upcoming appearances" moved from one card per event to one card holding day groups, each a calendar tile with that day's rows stacked beside it, groups separated by `--border-hairline` dividers, the card padded by `--card-pad`. `components.card` covers a card and cards in a row (`foot-docks-in-a-row`); nothing says how rows inside one card divide, pad, or space (between groups vs. between rows of one group).
-- **evidence:** `Components/Candidates/CandidateAppearances` and `Components/Elections/BallotAppearancesView` stories, 390 and 1440, both schemes. Rows within a group are 1rem apart with no divider; groups are split by a hairline with 1rem above and below.
-- **divider difference:** `components.table` divides rows with `--border-subtle` (10%); this list divides day groups with `--border-hairline` (5%), which barely shows at 1440 in light.
-- **evidence (row span):** at 1440 the ballot card is about 1180px wide, so RSVP sits about 1000px from the time it belongs to.
-- **proposes:** a `components.card-list` entry (or a clause on `card`): divider token (`--border-subtle` as in `components.table`, or `--border-hairline`), row spacing, whether the first and last rows sit on `--card-pad` alone.
-- **blocks:** nothing
-
 ### The calendar tile's numeral, weekday and month band have no role or token
 - **kind:** unowned default
 - **found:** design review of voyager b67f9d67 (appearances day groups), `DeadlineTile`. The month takes `role-calendar-month`, but the day numeral is a hand-set display size and weight (`sans-display`, `text-3xl`), the weekday line is a bare `text-xs`, and the month band's fill is `bg-black/5` with no token.
 - **evidence:** not yet rendered.
 - **proposes:** render the numeral on `role-stat-card` against the current 30/400, with and without the weekday line, 390 and 1440, both schemes; name a token for the band fill.
 - **blocks:** nothing; `DeadlineTile` is shared and keeps its classes until decided
-
-### The candidate and ballot pages have no register, so the card's material is unsettled
-- **kind:** spec silent
-- **found:** same review. Neither the candidate page nor Your ballot is in the register table. The stories put the appearances card on the aurora (Live → `material-thin`), but the card is `material-regular`, and its sibling on the ballot page, Where to vote, is `material-thin`.
-- **evidence:** both modules' stories (which render in the page's own column since voyager dd3bd0ab), 390 and 1440, both schemes; the Where to vote cards beside them. Third review: the ballot card at 1440 is about 1184px wide (x 248–1432), so RSVP sits about 1000px from its time; render `Components/Elections/BallotAppearancesView` MichiganWithHome at 1440 (voyager 8849aa29).
-- **proposes:** place both pages in the register table, and say whether a card's material follows the page's register (placement) or the card's kind.
-- **blocks:** nothing
-
-### Does the status stamp rotate inside a list row
-- **kind:** spec silent
-- **found:** second design review of voyager's appearance rows (ecabec37). `rubber-stamp-status` is scoped to the bill page; `components.table` names "the status stamp" for a row without saying whether it keeps its rotation. `PositionEndorsePanel` and `AppearanceRow` already use the rotated `RubberStamp` off the bill page; on an appearance row it sits in line 1's trailing slot, or under the place line below 31.5rem of card.
-- **evidence:** `Components/Candidates/CandidateAppearances` CancelledVariant at 390 and 1440, both schemes, rotated (about 2°, as shipped). Not yet rendered at 0°.
-- **proposes:** render the row rotated and at 0°, both schemes; say whether a stamp in a list or table row rotates.
-- **blocks:** nothing
-
-### The stamp's ink for "cancelled"
-- **kind:** unowned default
-- **found:** same review. `rubber-stamp-status` lists colours for enacted, procedural, vetoed and dead only; "cancelled" falls through `RubberStamp`'s free-text mapping to its neutral register (`--text-secondary` ink, a 40% black or white ring).
-- **evidence:** CancelledVariant, both schemes, neutral register as shipped. Not yet rendered in procedural slate.
-- **proposes:** render "Cancelled" in the neutral register and in procedural slate; add the chosen register to `rubber-stamp-status`.
-- **blocks:** nothing
-
-### A whole-row link in a public list (card-link pattern on rows)
-- **kind:** production ahead
-- **found:** voyager `candidate-appearances` (363523b8). Each appearance row is its own RSVP link: the time is an external link with `data-card-link` whose `after:absolute after:inset-0` overlay covers the row; the row lifts on hover (`hover:bg-black/3`, ActionSummaryCard's row step inside a card) and outlines on keyboard focus through `has-[[data-card-link]:focus-visible]`. The street address stays a separate directions link above the overlay (`relative z-10`). `components.table` and `components.row-action` ratify no whole-row link for public rows; the only precedent is the unratified card-link on PositionCard and CandidateCard, applied there to cards, not to rows inside one card.
-- **evidence:** `Components/Candidates/CandidateAppearances` SeveralOnOneDay: hover at 1440 (row background `oklab(0 0 0 / 0.03)`), keyboard focus at 390 in dark (2px outline, -2px offset); a click at a row's blank right edge hits the row link and a click on the address hits the directions link, on every row. Accessible name: "<time>, <kind>, <place>: RSVP for <listing title> (opens Mobilize)".
-- **proposes:** ratify the card-link pattern for cards and for rows in a public list (target, hover step, focus ring, which children sit above the overlay), or name the row's act some other way.
-- **blocks:** nothing; it ships by Jason's decision
-
-### Third-party record text that arrives in caps
-- **kind:** spec silent
-- **found:** voyager Where to vote tab (`VotingLocationsView.tsx` `LocationCard`), signed-in Sarasota FL. Some election offices publish site names uppercased ("TWIN LAKES PARK (COMMUNITY BUILDING)") beside title-case ones. `typography.uppercase-has-two-homes` governs what the product sets by its own choice; `rules-bind-the-system-not-the-user` exempts user-authored text. A county's record is neither, and nothing says whether the UI restyles it.
-- **evidence:** not yet rendered. Render the Sarasota list as shipped (verbatim) and with a title-case transform in the UI, both schemes, 390 and 1440; include a name with an acronym or ordinal (YMCA, VFW Post, AME, 1st) to show what a heuristic title-caser does to it.
-- **proposes:** a record's own text renders verbatim in the UI; any case normalisation happens upstream, per source, where acronyms can be kept, never as a UI text-transform. Extends `rules-bind-the-system-not-the-user` to third-party records.
-- **blocks:** nothing; names ship verbatim until decided
-
-### A location kind the state doesn't publish: an empty group, or a line in the footnote
-- **kind:** spec silent
-- **found:** same tab. With zero drop boxes, the group renders its heading over "We don't have drop boxes for Florida yet." as bare secondary text, and reads as orphaned. `components.card-empty` covers content that did not arrive (the system looked and found none). A kind the state never publishes is known before the lookup, so it is a coverage fact about the page, not an empty result for this viewer. `emptyGroupMessage` already tells the two apart (state coverage vs. "for your address").
-- **evidence:** not yet rendered. Render the Sarasota page three ways, both schemes, 390 and 1440: (a) the drop box group as a `card-empty` (`role-ui-heading` title, `role-body` secondary message); (b) no group, the gap as a sentence in the closing `role-metadata-sans` note; (c) no group and no mention.
-- **proposes:** a coverage gap (the state publishes none) drops the group and is stated once in the closing note; a zero for this address keeps the group as a `card-empty`. Recommendation: (b) for the coverage case.
-- **blocks:** nothing; the bare-text group ships until decided
-
-### Location-kind markers once green and amber are out
-- **kind:** spec silent
-- **found:** same tab, `voting-location-kinds.ts`, shared by the list badges, the legend and the map pins. Early voting is a filled `--color-action` square (a green plate that cannot be pressed, against `color.action.fill-rule`; a location kind is not a counted crowd, and a pin is a category, not a quantity, so the map-fill exemption doesn't cover it). Drop box is a `--color-warning-soft` diamond (amber outside warning). Removing both is conformance; nothing says what a categorical marker palette is. Kinds are already told apart by shape plus number.
-- **evidence:** not yet rendered. Render the badges, legend and pins (a) all three in `--color-primary` with inverse numerals, distinguished by shape alone; (b) one neutral fill plus a `--border-subtle` ring variant per kind; on the Mapbox day and night presets and on the cards, both schemes, 390 and 1440. Measure each pin against both basemaps for the 3:1 non-text floor.
-- **evidence (voyager #938, reading a):** `--color-primary` has no dark value, so in dark the list badges and legend marks nearly vanish against the card and canvas (`found-390-dark`); the map pins read only because of their white ring. Reading (a) fails the non-text floor in dark. Also at legend size the early-voting square's radius rounds it to a circle, so the legend loses the shape channel.
-- **direction (Jason, 2026-10-19):** drop the shape encoding; it confuses more than it separates. Every site is a conventional map pin: the election-day polling place a larger pin, early-vote sites and drop boxes smaller pins (I Will Vote's pattern). The viewer's address is a conventional, distinct marker, not a house tile.
-- **proposes:** a location is a teardrop pin, its numeral in the head linking it to its card; size, not shape or colour, separates the election-day polling place from the rest; the card's badge is the same pin at the small size. Fill `--text-primary`, numeral and ring `--canvas` (provisional on #938, after `color.unread-is-ink`), so the pin flips with the scheme. Jason pointed to Phosphor's map-pin family (2026-10-19): sites take `MapPin` (fill); the address takes a different form from that family, rendered two ways for the ruling: `MapPinSimpleArea` and `MapPinSimple`. Colour must not be the address's only difference from the site pins. Rendered on #938 (f60b1806, voyager scratchpad `pins-a3/`, `pins-b/`): (b)'s thin stem reads as a site pin at map scale; (a)'s ellipse separates by form. Jason chose (b) `MapPinSimple` ("area pin isn't usable"; voyager 581dfb07). Its `--color-functional` fill fails the 3:1 non-text floor on the night basemap (2.49:1 land, 2.98:1 dark blocks, 1.42:1 roads); provisional fill `--text-secondary` with a `--canvas` ring (computed 5.4 / 6.1 / 3.6:1 night), pending a night render. Each pin carries a `--canvas` ring, without which overlapping pins merge into one shape. Overlap: when the polling place and an early-vote site are a block apart, the top pin covers the other's numeral at max zoom; provisional order puts the election-day pin on top; nudging is out, since it moves a pin off its place.
-- **blocks:** nothing; voyager #938 implements the direction
-
-### Does the colour rule bind a third-party basemap and its popup
-- **kind:** unowned default
-- **found:** design review of voyager #938 (34c15cde), `VotingLocationsMap.tsx`. Mapbox Standard draws red medical crosses and magenta/pink POI labels on the system's own map, against `color.rules` (no red except danger, no magenta). Its popup stays white with literal black ink in both schemes (lines 85, 88, 93, behind a lint ignore).
-- **evidence:** reviewer renders, `--found` at 1440 both schemes, popup open; scratchpad `r/`.
-- **proposes:** render the map with `showPointOfInterestLabels: false` (and a faded/monochrome theme) beside the current one, both schemes; render the popup in `material-regular` with role tokens against the night basemap. Say whether a third-party map is a system surface.
-- **blocks:** nothing
-
-### A numeral in a disc has no role
-- **kind:** spec silent
-- **found:** same review. The location pin's numeral is sans semibold at a 12px and a 14px literal, centred by the caps-box rule. `avatar-initials` is the nearest owned analogue.
-- **evidence:** voyager scratchpad `numerals3/sheet-3x.png`.
-- **proposes:** name the role (extend `avatar-initials` to a numeral in a disc, or a new one), at both pin sizes.
-- **blocks:** nothing
-
-### Does a group heading count as an empty card's title
-- **kind:** two readings
-- **found:** same review. An empty location group renders a `card-empty` under its serif `role-display-section` head with no `role-ui-heading` title of its own; `card-empty.typography` asks for title over message. At 1440 that card spans the full column while location cards are a third of it.
-- **evidence:** `--state-without-drop-boxes` (zero-for-address variant), 390 and 1440, both schemes.
-- **proposes:** render (a) the group head standing as the title, message only, one location-card width; (b) a full card-empty with its own title; pick one.
-- **blocks:** nothing
 
 ### Does the navbar's Sign up plate count as the page plating that act
 - **kind:** unowned default
@@ -178,20 +89,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **blocks:** the size fix on "Sign up to save" ships at CTA height meanwhile
 - **second call site (voyager `/mcp`, 390, both schemes):** the navbar's Sign up plate and the hero's Book a pilot plate share one screen, and they are two different acts. Rule both here.
 
-### A disabled-until-valid CTA at rest
-- **kind:** unowned default
-- **found:** voyager #943 hero. The page's one plate renders as a grey disabled slab until the user types, so at rest the only green on `/` is the navbar. `components.button-cta.governs-form-submits` says nothing about disabled-until-valid submits.
-- **evidence:** `scratchpad/shots/home-1440-light-fold.png`, `home-390-light-fold.png`
-- **proposes:** render the at-rest fold with the submit enabled (validating on press) and disabled, both schemes, and rule which one `governs-form-submits` means
-- **blocks:** nothing
-
-### A count opposite a row title
-- **kind:** unowned default (`justify-between`)
-- **found:** voyager #943 ask rows. At 1440 each row's `role-metadata-sans` count sits about 600px from its title; at 390 it wraps beneath it. `count-beside-is-not-count-opposite` covers section headers only.
-- **evidence:** `scratchpad/shots/home-1440-light.png`, `home-390-light.png`
-- **proposes:** render the 1440 list with the count at the far end and inline after the title, and extend `count-beside-is-not-count-opposite` to rows
-- **blocks:** nothing
-
 ### Title case and a separator in the brand title
 - **kind:** unowned default (spec silent on casing and separators)
 - **found:** voyager #943 sets brandTitle to "Amendment - Your Demands, On the Record". It renders in `<title>`, `og:title`, `twitter:title` and the PWA manifest `name`, with no visible lockup. README content fundamentals say sentence case for headings, navigation and UI text, but DESIGN.md has no casing key. The spec has no separator rule; README sanctions `·` in chrome labels.
@@ -199,32 +96,11 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** hoist a casing key into DESIGN.md (sentence case outside proper nouns) and a title separator rule. Render the tab title and an OG card at truncation width with " - ", " · " and ": ". Candidate: "Amendment: Your demands, on the record".
 - **blocks:** nothing
 
-### Columns inside a card: aligned rows, or independent stacks
-- **kind:** unowned default
-- **found:** the same card puts two candidates side by side at ≥34rem of container width. A missing statement is shorter than a quote, so the two "No answer yet" slots land at different heights.
-- **evidence:** the 1440 render: the left slot's top sits about 110px above the right one's
-- **proposes:** say whether sibling columns in one card align by row (subgrid), as cards in a row do, or stack independently
-- **blocks:** the home record hero
-
-### The ask card's momentum badge is uppercase in production
-- **kind:** spec ahead
-- **found:** voyager `AskMomentum` renders "MOST CO-SIGNED" / "ACTIVE THIS WEEK" in caps. A status badge isn't one of uppercase's four homes, so the specimen sets it in sentence case.
-- **evidence:** `components/asks/AskSummaryCard.tsx` via `AskMomentum`, against `role-label-caps`' listed homes
-- **proposes:** record it as a Known Divergence; voyager conforms to sentence case
-- **blocks:** nothing
-
 ### Zero-padded district designation
 - **kind:** spec silent
 - **found:** voyager renders the district code as "WA-03", using the shared `raceDistrict()` helper that every race card uses. The Paper boards say "WA-3".
 - **evidence:** resistbot/voyager#948, Pages/Home/DistrictView
 - **proposes:** pick one form for `role-designation` district codes everywhere, either padded or unpadded. Voyager proposes WA-03 so every surface matches.
-- **blocks:** nothing
-
-### Designation for a covered race that isn’t a House seat
-- **kind:** spec silent
-- **found:** statehouse and statewide races have no “WA-3”-style code. Voyager falls back to `race.title`.
-- **evidence:** resistbot/voyager#948
-- **proposes:** define the `role-designation` text for non-House races, e.g. chamber and district number
 - **blocks:** nothing
 
 ### Column width for a Live page with a side panel
@@ -266,13 +142,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** name the pair, e.g. `--ink-on-primary`: `--color-white` in light, `--color-primary` on the light plate in dark. Settle 100% against 94% white from a side-by-side render; both clear 4.5:1.
 - **update (2026-11-10, Promote step):** production's dark selected amount chip (`AmountPicker.tsx:56`) separates from the dark card at about 1.13:1; the plate itself is invisible, and only its label marks the selection. `preview/ask-promote.html?dark` draws this entry's proposal instead.
 - **blocks:** nothing. The token would replace three literal sites.
-
-### No role for a 14px race-card candidate line
-- **kind:** production ahead
-- **found:** `ElectionRaceCard` and the home LatestDelivery set candidate names in `text-sm leading-relaxed`. No `role-*` sits at that size in primary ink; `role-metadata-sans` is secondary.
-- **evidence:** voyager `components/home/HomePushSections.tsx:328`, `app/(elections)/elections/[year]/components/ElectionRaceCard.tsx:77`
-- **proposes:** render the list in `role-body` and in `role-metadata-sans` with primary ink at 390, then pick one or name a role.
-- **blocks:** nothing
 
 ### One inset for every rule inside the sidebar rail
 - **kind:** spec silent
@@ -444,13 +313,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** in dark, the fallback is the tier’s own canvas-hue colour at full opacity, cool and stepped by tier, rather than a mix toward white. Keep the separation between tiers, which is why the lift exists. Render all five tiers under emulated `prefers-reduced-transparency` on the dark aurora, current against proposed, at 390 and 1440.
 - **blocks:** nothing
 
-### Law pages: the status stamp beyond bills
-- **kind:** spec silent
-- **found:** `rubber-stamp-status.when` names bill outcomes only. Law units carry seven statuses. The law specimens map In force → `--ink-success`; Repealed and Expired → `--color-danger`; Reserved, Not yet in force, Transferred and Omitted → procedural slate. Repealed reads as dead; Expired is weaker, because a sunset is the law working as written.
-- **evidence:** `preview/law-section.html` (§ 501, `?unit=repealed`), both schemes, 390 and 1440, 2026-10-30
-- **proposes:** extend `rubber-stamp-status` with the law statuses, and rule whether Expired is danger or procedural
-- **blocks:** voyager’s law section page
-
 ### Law pages: a history strip where the bill page has its progress ribbon
 - **kind:** spec silent (new component)
 - **found:** a law has no stages, so the ribbon’s slot carries one tick per recorded change, drawn in the ribbon tokens. The last tick is `--ribbon-active`. The strip names its two ends: “Added Aug 16, 1954” and “Last amended Dec 20, 2019 · Pub. L. 116–94”. With dense histories the ticks merge: § 501’s 1960s to 1980s run together into bars at 390 (design-reviewer).
@@ -497,6 +359,7 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **kind:** spec ahead
 - **found:** the spec names hover and input fills by material tier (material-thick is the secondary-button hover; ultrathin is hover states and form backings), but those tiers are classes, not custom properties, so a `:hover` rule has to retype their values. `button-secondary` declares no hover of its own, while `button-ghost` says “material-thin alpha”. `measure.body` has no custom property either, so `.text` hand-types it.
 - **evidence:** `preview/law-pages.css` (`.btn2:hover`, `a.row:hover`, `.field`, `.text`)
+- **kind, re-read 2026-12-14:** conformance owed by this repo's `colors_and_type.css` (the spec names the values). Due in a stylesheet pass, with a `build-tokens --check` against voyager.
 - **proposes:** emit `--material-*-bg` and `--measure-body` custom properties from `colors_and_type.css`, and name `button-secondary`’s hover
 - **blocks:** nothing; the specimen annotates each copy
 
@@ -514,24 +377,9 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **kind:** spec ahead
 - **found:** `emphasis-serif-inline` (roman 600) has no class or axis token. Inside `role-body-serif`, `font-weight: 600` computes but never renders, because the role’s `wght` axis wins. The specimen’s markers carry the axis by hand.
 - **evidence:** `preview/law-pages.css` `.text .mk`, `.fold.para .mk`
+- **kind, re-read 2026-12-14:** conformance owed by this repo's `colors_and_type.css` (`typography.emphasis-serif-inline` exists). Due in the same stylesheet pass.
 - **proposes:** a class carrying the 600 axis value, and a `--line-box-display-minor` token alongside `--line-box-metadata-sans` (the cited-unit rule hand-computes it)
 - **blocks:** nothing; the specimen annotates both
-
-### Support / Oppose: a district position control on bill pages
-- **parked (Jason, Nov 3, 2026):** scope cut. Bill pages ship no position control. Take action offers co-sign the bill’s existing ask, write your senators, or start an ask. Nothing to rule until a position control returns.
-- **kind:** spec ahead
-- **found:** the spec has no entry for a position control. Three questions are open:
-  - Is it a `segmented-control` (holds a state) or two `button-secondary` (each commits an act)?
-  - May the oppose side be counted and shown?
-  - Does the district tally fall under `a-count-row-is-reach`?
-  The caption “Counted and shown by congressional district, never as a national poll” is currently doing work a rule should own. The product case is a gateway to Co-sign, Write and Follow, not a poll. It is measured against the ~0.3% baseline of follows plus co-signs per bill-page session, and comes out if it doesn’t lift that.
-- **evidence:** Paper “Bill page · Support / Oppose — before a pick” and “— after a pick”, all four variants each
-- **proposes:**
-  - The control is neutral and never green.
-  - Tallies show only in the viewer’s own district, never as a national total.
-  - A position is counted, not sent.
-  - Render the segmented and two-button forms side by side and rule from that render.
-- **blocks:** any voyager build of the control
 
 ### Row actions: different acts, one per row
 - **kind:** spec silent
@@ -540,26 +388,12 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** extend `row-action` to a list of different acts: same secondary ink, `role-metadata-sans` size and `--sans-medium` weight, and a fixed trailing slot
 - **blocks:** nothing
 
-### Vote bars draw nays in red
-- **kind:** spec silent (the yea colour); conformance (the red and amber)
-- **found:** the `show_bill` card fills nays red and not-voting amber; neither is danger or warning. The red and amber are a conformance fix, filed as resistbot/deepspace#3304, along with the stage ribbon (green, and red on vetoed) as #3305. Still open: what fills the yea. The spec says nothing on vote bars, and green on a yea is neither a crowd counted nor the primary act.
-- **evidence:** the qwen-flash demo video at the bill card; Paper “Chat demo storyboard — real cards — 1440”, House and Senate vote rows
-- **proposes:** render the yea in `--ribbon-active` against green, on the neutral track with neutral nays, in both schemes, and rule
-- **blocks:** the yea fill in #3304
-
 ### Segmented control labels at narrow width
 - **kind:** unowned default
 - **found:** the chat demo picker uses "Is it law?", "Quoted from the Code" and "Who lobbies on it" at 1440, and "The Code" and "Lobbying" at 390. The spec says nothing on narrow labels for a segmented control (`components.tabbar.shortLabel-required` covers the tab bar only), or on whether segments are equal width or sized to their content. At `role-body`, "The Code" overflows a 71px equal segment.
 - **evidence:** Paper "Chat demo storyboard — real cards — 390" (design-reviewer, 2026-11-03)
 - **proposes:** one parallel set at both widths, such as "Is it law?", "What it says" and "Who lobbies", content-sized at `--space-3`. Render it against equal segments with the current set at `role-body` in the 326px track, and rule.
 - **blocks:** the `/data` chat demo picker
-
-### The chat demo frame: canvas region or card
-- **kind:** two readings
-- **found:** the demo frame carries material, a ring and a shadow, and nests the card inside it. If the frame is a card, the reply's serif and the nesting are wrong. If it is a viewport onto a dialogue, both are fine. `registers.explanation-is-outside-the-table` covers the record inside the frame but not the frame itself.
-- **evidence:** Paper "Chat demo storyboard — real cards — 1440" and dark
-- **proposes:** render the frame as a canvas region with no plate, and as a card, in both schemes, and rule
-- **blocks:** the `/data` chat demo frame
 
 ### Quoted statute in a reply
 - **kind:** spec silent
@@ -682,13 +516,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** extend `components.avatar` with an organization variant (square, `--radius-md`), its size steps and its type, or rule that an org with no logo shows its name alone
 - **blocks:** nothing
 
-### Sample-question “chips” under the filter-only rule
-- **kind:** two readings
-- **found:** the v2026.11.05 pass. `components.chip.filter-controls-only` makes a chip a filter control. `button-ghost` is described as a “chip-style button (sample-question chips)”, and the follow-up passage says home sample questions “stay `button-ghost`”. A sample question is an act (it asks), not a filter. Also `preview/nav-spine-prototype.html` (untracked) draws topic links as rounded-full pills.
-- **evidence:** not yet rendered. Render the home sample questions as `button-ghost` at `rounded-lg` (as specified) against a rounded-full pill, both schemes, 390 and 1440.
-- **proposes:** a sample question is a `button-ghost` button, never a pill; drop “chip” from its description. Topic links are links.
-- **blocks:** nothing
-
 ### The organizations page hero and proof points as messaging entries
 
 - **found:** the `/organizations` concept (Paper “MCP Sales”, “Organizations — 1440 (concept)”) ships copy that `MESSAGING.md` doesn’t hold yet: hero “Every other organizing tool sends you a bill. This one sends you a share.” (Jason, 2026-11-05), its lede (30% “as promotion credit for now, set up with you”), the flywheel headline “Every organization that joins makes the network worth more.”, and the case study’s three proof points (56,752,357 letters since 2017; 57% of 2026 letters from Apple Messages; $0 for a co-sign from someone not on your list, against about $2 an email signer and $5 a textable number, from growth’s `paid-acquisition-promote-demand-2026-09-27.md`). Resistbot is named, attributed as Resistbot’s, as `MESSAGING.md`’s proof-point rule allows. The voyager build is retyping this copy until it has keys.
@@ -703,14 +530,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **evidence:** “Data & MCP — 1440” and “— 390”: the benefit runs four lines at `role-display-hero` at both widths and doesn’t clip.
 - **proposes:** either `messaging.headline.legal-data` holds the old line, matching the organizations entry, and the benefit moves under it, or each audience page leads with its benefit and the organizations hero becomes a section line.
 - **blocks:** nothing
-
-### /campaigns: the claim page for a candidate we haven’t named
-
-- **kind:** spec silent
-- **found:** Jason, 2026-11-07: candidates need a page of their own, built from the live claim page (`oversight/politicians/[id]/claim`) and made generic. Live, 2026-11-07: 18 upcoming elections have candidates (Louisiana’s Dec 12 runoffs, and 2027 races in Kentucky, Mississippi and Wisconsin). No 2028 race exists, so a next-cycle candidate who searches today mostly finds nothing to claim.
-- **evidence:** `preview/campaigns.html` (`?state=results` shows the result rows), rendered at 390 and 1440 in both schemes. The hero swaps the candidate’s name for a find-your-page search, which is the page’s one green plate; a hit routes to `DATA_ROUTES.politicianClaim(id)`. The benefit sections are the claim page’s copy. A “Not on a ballot we cover yet?” card collects the office and district. The donation example’s “Give $50” drops from CTA to secondary under the one-plate rule.
-- **proposes:** the route `/campaigns`, matching the `campaigns` audience key and the claim page’s “For campaigns” eyebrow. Pricing follows the fundraiser’s economics one-pager (rev. 2026-11-03): free to claim, $10 once per new donor met through an ask, and that donor’s later gifts free. The claim tiers, the fee waiver and the texting card’s “claiming is included” all go. `messaging.value.campaigns` gains the results line.
-- **blocks:** voyager’s `/campaigns` route. Production checkout still charges the $200–$1,000 tiers (a $1,000 quote on a Kentucky governor page, 2026-11-07), and counsel has not reviewed the donor fee. The page can’t say “free” until deepspace stops charging, and can’t print $10 until counsel clears it. Pricing is the fundraiser’s call; this entry renders it.
 
 ### Is the /data hero card stage a depicted conversation
 - **kind:** two readings
@@ -984,13 +803,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** render the lede two ways, as `role-body-serif` and as `role-body-lead`, side by side, and rule.
 - **blocks:** the voyager home-page handoff (Readers section)
 
-### A closing band with one door at 1440
-- **kind:** unowned default
-- **found:** with the org door gone, one 460-wide door and its hairline sit in an 1152-wide Doors row. The right two-thirds are empty.
-- **evidence:** same board › Close
-- **proposes:** render two versions: the single door folded into one column under the head, and the slot kept as is. Then rule.
-- **blocks:** the voyager home-page handoff (Close)
-
 ### Home page, round 2: the network layer and the callout for individuals (`messaging.dataset.district-demand`, new `messaging.individuals`)
 - **kind:** spec silent → new copy on a decided surface
 - **found:** Jason’s second round, 2026-12-09, relayed by amendment-growth: cut “After November 3” (asks go to officeholders since 11-03; campaign framing returns for 2027–28 on campaign and election pages). Rebuild “Written by the network” so it carries the network point alone: district demand joined to the bill, the law, the lobbying, the official and the vote. Add a low-priority callout for the SEO-acquired individual, below the legal/AI offer, never competing with Connect the MCP, folding in the one free link.
@@ -1073,13 +885,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** render a dark bill card off the band as `material-regular`, as `material-thick` and as the boards' literal. Rule which tier a card takes off the band, or rule that the band continues under content (see the entry above).
 - **blocks:** the dark Moving now and Readers sections
 
-### The home hero's secondary act: Search bills or Data & API pricing
-- **kind:** two readings (copy)
-- **found:** MESSAGING.md makes Data & API pricing the homepage's secondary act. The handoff hero pairs Connect the MCP with “Search bills”, and Data & API pricing appears only in For legal and AI teams.
-- **evidence:** all four handoff boards, Hero and Readers › Act
-- **proposes:** rule which act is the hero secondary, then update `messaging.*` or the boards to match
-- **blocks:** the voyager hero acts
-
 ### A statute citation breaking between § and its number
 - **kind:** spec silent
 - **found:** at 390 the Three layers panel breaks “42 U.S.C. §” from “12748”. Nothing protects a citation from breaking. The district code's U+2011 treatment lives only in RATIFY, not in DESIGN.md.
@@ -1122,22 +927,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** one name for the page, keyed in MESSAGING.md, used by both the nav and the link
 - **blocks:** nothing
 
-### A button-secondary paired with a button-cta
-- **kind:** spec silent
-- **found:** voyager #1036 hero. `a11y.targetSize.component-sizes` gives `button-cta` a 48px floor and `button-secondary` 44, so a side-by-side pair renders at two heights. Jason flagged the mismatch on the live preview.
-- **evidence:** voyager #1036, hero; pair measured 198×48 each after a home-only fix
-- **proposes:** a `button-secondary` set beside a `button-cta` as a pair takes the cta's floor, and the pair shares a width; a lone secondary keeps 44. Move the home-only override into `Button` once ruled.
-- **blocks:** nothing (shipped as a home-only override)
-- **ruled:** Jason approved, 2026-12-10 (relayed by the voyager #1036 session). Write it at the next /ratify.
-
-### A host-framed demo of a conversation on a marketing surface
-- **kind:** spec silent
-- **found:** voyager #1036 legal band. Governance “Conversation hosts” binds a card *inside* a host; it says nothing of a marketing page *depicting* a host. Drawn in Amendment’s own tokens, the demo didn’t read as Claude. voyager now scopes a `host-claude` utility that remaps `--text-*`, `--border-subtle` and `--font-*` to Claude’s published style variables, which puts the host’s raw values in `globals.css`.
-- **evidence:** voyager #1036, Readers story at 768/1024/1440, both schemes
-- **proposes:** a depiction of a conversation host takes the host’s published structural tokens inside one bounded window with a plain text label (no host logo or wordmark); Amendment’s status, action and chart colours stay ours. Host values live in one scoped block, each line naming its source token, and are exempt from the no-raw-hex rule.
-- **blocks:** nothing
-- **ruled:** Jason approved, 2026-12-10, as an exception wherever we illustrate a third-party UI: that party's published values, raw, in one scoped utility, each line citing its source (relayed by the voyager #1036 session; voyager's CLAUDE.md and `.claude/rules/components.md` already carry it). Write the spec side at the next /ratify.
-
 ### A choropleth on the district tilegram
 - **kind:** spec silent
 - **found:** the home close’s `DistrictTilegram` is binary (asks delivered / still gathering). Jason wants a per-district colour scale now that every seat has data; the spec has no sequential-scale rule.
@@ -1147,26 +936,162 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **blocks:** a count scale needs a Deepspace aggregate of public co-signs or co-signers per House district; none exists publicly yet
 - **ruled (Jason, 2026-12-11):** the home close keeps a district map. Asks still exist in the product and the map is the page's nod to them. Constituent demand joined to the record is the part that scales: a page for organizations and constituents follows once letter delivery exists, and a full org offering after that. The map is the close's subject, not hero proof, so the 2026-11-10 co-sign ruling doesn't remove it. Still open: the close's copy never mentions the map, and the legend's “Still gathering” state barely shows (design-reviewer, 2026-12-11); see also “The closing tagline on a page with no orgs and no campaigns”. A close line that says who receives the asks must follow delivery as it stands (Jason, 2026-12-11): asks go to the incoming officials-elect now, and to sitting officials after January 1, 2027. Word it so it stays true across that switch, or swap it by date.
 
-### The home's “What ties it together” section names the join, not a network
-- **kind:** spec silent → a decided copy key awaiting /ratify
-- **found:** the live section (voyager `components/home/record/RecordHomeSections.tsx`, `RecordHomeSections` ~190–210) heads “The record only a network can build.” over a lede that names “two layers” it never identifies and a third (asks and co-signs by district) that nothing in the section draws. The fan below shows two layers, law and lobbying money, joined through one bill. The heading claims what makes the record network-only (permission, districts: Positioning, “What only we have”), which the home page has chosen not to pitch (Audiences, 2026-12-09; the 2026-11-10 co-sign ruling). This closes “Home page handoff boards”, decided item 2: the third-layer line is cut.
-- **evidence:** amendment.app at 1440 and 390, both schemes, 2026-12-11 (design-reviewer pass). Three options were rendered in prose: A name the join, B draw the third layer, C cut the section.
-- **decided (Jason, 2026-12-11): option A.** Proposed `messaging.home.joined`:
-  - eyebrow: “The record, joined”
-  - heading: “Every bill, tied to the law it changed and the money behind it.”
-  - lede: “Statutes, bills and lobbying filings are public, but they’re kept in separate places. We join them, so one bill shows every section of code it amended and every company that lobbied on it.”
-  The fan stays. Its sub-label “Public · kept joined” and the sub-heading “One bill, the law it changed, the money behind it” go, because the section head now says both. The fan's labelled nodes, its caption's “among them” names and the 390 list name the same sections and companies, and include the hero map's (12 U.S.C. § 1701x, Home Depot) so the hero path reads as one strand of the full set.
-- **open for /ratify:** confirm the key name and copy into MESSAGING.md (Headline section or a Home section), and drop the network/third-layer lede from the handoff boards' record. The reversed fan (one code section → every bill that amended it) was offered as a stronger variant and not chosen.
-- **blocks:** nothing; voyager ships the copy now with a TODO citing the key, per Jason's decision
+### Should the footer boilerplate follow the home eyebrow
+- **kind:** two readings (copy)
+- **found:** `messaging.home.eyebrow` (2026-12-11) moved the hero off “A nonpartisan record of U.S. law”, the wording `messaging.boilerplate.short` (2026-12-10) still opens with.
+- **proposes:** keep the footer as decided, or reopen it to match the eyebrow.
+- **blocks:** nothing
 
-### The home hero's eyebrow speaks to the buyer, not the category
-- **kind:** spec silent → a decided copy key awaiting /ratify
-- **found:** the hero eyebrow renders `messaging.category` (“A nonpartisan, permissioned civic network”) above `messaging.headline`. The category is right for the long term, but it means nothing yet to the `legal-data` buyer the homepage serves first, nothing in the hero shows a network, and at 390 it wraps to two lines.
-- **evidence:** live hero with four candidates swapped in, 1440 and 390, light (A also dark), 2026-12-11: A “A nonpartisan record of U.S. law”, B “Legal data for AI teams”, C no eyebrow, D “U.S. law and lobbying, over MCP”.
-- **decided (Jason, 2026-12-11), then revised the same day in the voyager `home-joined-copy` session after a buyer-reader comparison:** `messaging.home.eyebrow` is “Legal data with the money attached”. A (“A nonpartisan record of U.S. law”) was the first pick; “An MCP server for U.S. law” was declined because Amendment holds more than law. The category (Positioning, decided 2026-11-05) is unchanged; the homepage doesn't name it. This closes Headline's open item “whether the category line stays on the homepage”.
-- **open for /ratify:** `messaging.boilerplate.short` still opens “Amendment is a nonpartisan record of U.S. law”, the wording the eyebrow moved away from. Keep the footer as decided 2026-12-10, or reopen it.
-- **open for /ratify (also):** write the key into MESSAGING.md (Headline) and strike the open item.
-- **blocks:** nothing; voyager ships it in the `home-joined-copy` PR with a TODO citing the key
+## Parked: surfaces not being built
+
+Parked 2026-12-14 (Jason): Amendment isn’t running ballot or where-to-vote features, and the home rebuild removed the surfaces the rest were found on. These stay as written. Move one back to Open when its surface returns.
+
+### A list of rows inside one card
+- **kind:** spec silent
+- **found:** same branch. "Upcoming appearances" moved from one card per event to one card holding day groups, each a calendar tile with that day's rows stacked beside it, groups separated by `--border-hairline` dividers, the card padded by `--card-pad`. `components.card` covers a card and cards in a row (`foot-docks-in-a-row`); nothing says how rows inside one card divide, pad, or space (between groups vs. between rows of one group).
+- **evidence:** `Components/Candidates/CandidateAppearances` and `Components/Elections/BallotAppearancesView` stories, 390 and 1440, both schemes. Rows within a group are 1rem apart with no divider; groups are split by a hairline with 1rem above and below.
+- **divider difference:** `components.table` divides rows with `--border-subtle` (10%); this list divides day groups with `--border-hairline` (5%), which barely shows at 1440 in light.
+- **evidence (row span):** at 1440 the ballot card is about 1180px wide, so RSVP sits about 1000px from the time it belongs to.
+- **proposes:** a `components.card-list` entry (or a clause on `card`): divider token (`--border-subtle` as in `components.table`, or `--border-hairline`), row spacing, whether the first and last rows sit on `--card-pad` alone.
+- **blocks:** nothing
+
+### The candidate and ballot pages have no register, so the card's material is unsettled
+- **kind:** spec silent
+- **found:** same review. Neither the candidate page nor Your ballot is in the register table. The stories put the appearances card on the aurora (Live → `material-thin`), but the card is `material-regular`, and its sibling on the ballot page, Where to vote, is `material-thin`.
+- **evidence:** both modules' stories (which render in the page's own column since voyager dd3bd0ab), 390 and 1440, both schemes; the Where to vote cards beside them. Third review: the ballot card at 1440 is about 1184px wide (x 248–1432), so RSVP sits about 1000px from its time; render `Components/Elections/BallotAppearancesView` MichiganWithHome at 1440 (voyager 8849aa29).
+- **proposes:** place both pages in the register table, and say whether a card's material follows the page's register (placement) or the card's kind.
+- **blocks:** nothing
+
+### Does the status stamp rotate inside a list row
+- **kind:** spec silent
+- **found:** second design review of voyager's appearance rows (ecabec37). `rubber-stamp-status` is scoped to the bill page; `components.table` names "the status stamp" for a row without saying whether it keeps its rotation. `PositionEndorsePanel` and `AppearanceRow` already use the rotated `RubberStamp` off the bill page; on an appearance row it sits in line 1's trailing slot, or under the place line below 31.5rem of card.
+- **evidence:** `Components/Candidates/CandidateAppearances` CancelledVariant at 390 and 1440, both schemes, rotated (about 2°, as shipped). Not yet rendered at 0°.
+- **proposes:** render the row rotated and at 0°, both schemes; say whether a stamp in a list or table row rotates.
+- **blocks:** nothing
+
+### The stamp's ink for "cancelled"
+- **kind:** unowned default
+- **found:** same review. `rubber-stamp-status` lists colours for enacted, procedural, vetoed and dead only; "cancelled" falls through `RubberStamp`'s free-text mapping to its neutral register (`--text-secondary` ink, a 40% black or white ring).
+- **evidence:** CancelledVariant, both schemes, neutral register as shipped. Not yet rendered in procedural slate.
+- **proposes:** render "Cancelled" in the neutral register and in procedural slate; add the chosen register to `rubber-stamp-status`.
+- **blocks:** nothing
+
+### A whole-row link in a public list (card-link pattern on rows)
+- **kind:** production ahead
+- **found:** voyager `candidate-appearances` (363523b8). Each appearance row is its own RSVP link: the time is an external link with `data-card-link` whose `after:absolute after:inset-0` overlay covers the row; the row lifts on hover (`hover:bg-black/3`, ActionSummaryCard's row step inside a card) and outlines on keyboard focus through `has-[[data-card-link]:focus-visible]`. The street address stays a separate directions link above the overlay (`relative z-10`). `components.table` and `components.row-action` ratify no whole-row link for public rows; the only precedent is the unratified card-link on PositionCard and CandidateCard, applied there to cards, not to rows inside one card.
+- **evidence:** `Components/Candidates/CandidateAppearances` SeveralOnOneDay: hover at 1440 (row background `oklab(0 0 0 / 0.03)`), keyboard focus at 390 in dark (2px outline, -2px offset); a click at a row's blank right edge hits the row link and a click on the address hits the directions link, on every row. Accessible name: "<time>, <kind>, <place>: RSVP for <listing title> (opens Mobilize)".
+- **proposes:** ratify the card-link pattern for cards and for rows in a public list (target, hover step, focus ring, which children sit above the overlay), or name the row's act some other way.
+- **blocks:** nothing; it ships by Jason's decision
+
+### Third-party record text that arrives in caps
+- **kind:** spec silent
+- **found:** voyager Where to vote tab (`VotingLocationsView.tsx` `LocationCard`), signed-in Sarasota FL. Some election offices publish site names uppercased ("TWIN LAKES PARK (COMMUNITY BUILDING)") beside title-case ones. `typography.uppercase-has-two-homes` governs what the product sets by its own choice; `rules-bind-the-system-not-the-user` exempts user-authored text. A county's record is neither, and nothing says whether the UI restyles it.
+- **evidence:** not yet rendered. Render the Sarasota list as shipped (verbatim) and with a title-case transform in the UI, both schemes, 390 and 1440; include a name with an acronym or ordinal (YMCA, VFW Post, AME, 1st) to show what a heuristic title-caser does to it.
+- **proposes:** a record's own text renders verbatim in the UI; any case normalisation happens upstream, per source, where acronyms can be kept, never as a UI text-transform. Extends `rules-bind-the-system-not-the-user` to third-party records.
+- **blocks:** nothing; names ship verbatim until decided
+
+### A location kind the state doesn't publish: an empty group, or a line in the footnote
+- **kind:** spec silent
+- **found:** same tab. With zero drop boxes, the group renders its heading over "We don't have drop boxes for Florida yet." as bare secondary text, and reads as orphaned. `components.card-empty` covers content that did not arrive (the system looked and found none). A kind the state never publishes is known before the lookup, so it is a coverage fact about the page, not an empty result for this viewer. `emptyGroupMessage` already tells the two apart (state coverage vs. "for your address").
+- **evidence:** not yet rendered. Render the Sarasota page three ways, both schemes, 390 and 1440: (a) the drop box group as a `card-empty` (`role-ui-heading` title, `role-body` secondary message); (b) no group, the gap as a sentence in the closing `role-metadata-sans` note; (c) no group and no mention.
+- **proposes:** a coverage gap (the state publishes none) drops the group and is stated once in the closing note; a zero for this address keeps the group as a `card-empty`. Recommendation: (b) for the coverage case.
+- **blocks:** nothing; the bare-text group ships until decided
+
+### Location-kind markers once green and amber are out
+- **kind:** spec silent
+- **found:** same tab, `voting-location-kinds.ts`, shared by the list badges, the legend and the map pins. Early voting is a filled `--color-action` square (a green plate that cannot be pressed, against `color.action.fill-rule`; a location kind is not a counted crowd, and a pin is a category, not a quantity, so the map-fill exemption doesn't cover it). Drop box is a `--color-warning-soft` diamond (amber outside warning). Removing both is conformance; nothing says what a categorical marker palette is. Kinds are already told apart by shape plus number.
+- **evidence:** not yet rendered. Render the badges, legend and pins (a) all three in `--color-primary` with inverse numerals, distinguished by shape alone; (b) one neutral fill plus a `--border-subtle` ring variant per kind; on the Mapbox day and night presets and on the cards, both schemes, 390 and 1440. Measure each pin against both basemaps for the 3:1 non-text floor.
+- **evidence (voyager #938, reading a):** `--color-primary` has no dark value, so in dark the list badges and legend marks nearly vanish against the card and canvas (`found-390-dark`); the map pins read only because of their white ring. Reading (a) fails the non-text floor in dark. Also at legend size the early-voting square's radius rounds it to a circle, so the legend loses the shape channel.
+- **direction (Jason, 2026-10-19):** drop the shape encoding; it confuses more than it separates. Every site is a conventional map pin: the election-day polling place a larger pin, early-vote sites and drop boxes smaller pins (I Will Vote's pattern). The viewer's address is a conventional, distinct marker, not a house tile.
+- **proposes:** a location is a teardrop pin, its numeral in the head linking it to its card; size, not shape or colour, separates the election-day polling place from the rest; the card's badge is the same pin at the small size. Fill `--text-primary`, numeral and ring `--canvas` (provisional on #938, after `color.unread-is-ink`), so the pin flips with the scheme. Jason pointed to Phosphor's map-pin family (2026-10-19): sites take `MapPin` (fill); the address takes a different form from that family, rendered two ways for the ruling: `MapPinSimpleArea` and `MapPinSimple`. Colour must not be the address's only difference from the site pins. Rendered on #938 (f60b1806, voyager scratchpad `pins-a3/`, `pins-b/`): (b)'s thin stem reads as a site pin at map scale; (a)'s ellipse separates by form. Jason chose (b) `MapPinSimple` ("area pin isn't usable"; voyager 581dfb07). Its `--color-functional` fill fails the 3:1 non-text floor on the night basemap (2.49:1 land, 2.98:1 dark blocks, 1.42:1 roads); provisional fill `--text-secondary` with a `--canvas` ring (computed 5.4 / 6.1 / 3.6:1 night), pending a night render. Each pin carries a `--canvas` ring, without which overlapping pins merge into one shape. Overlap: when the polling place and an early-vote site are a block apart, the top pin covers the other's numeral at max zoom; provisional order puts the election-day pin on top; nudging is out, since it moves a pin off its place.
+- **blocks:** nothing; voyager #938 implements the direction
+
+### Does the colour rule bind a third-party basemap and its popup
+- **kind:** unowned default
+- **found:** design review of voyager #938 (34c15cde), `VotingLocationsMap.tsx`. Mapbox Standard draws red medical crosses and magenta/pink POI labels on the system's own map, against `color.rules` (no red except danger, no magenta). Its popup stays white with literal black ink in both schemes (lines 85, 88, 93, behind a lint ignore).
+- **evidence:** reviewer renders, `--found` at 1440 both schemes, popup open; scratchpad `r/`.
+- **proposes:** render the map with `showPointOfInterestLabels: false` (and a faded/monochrome theme) beside the current one, both schemes; render the popup in `material-regular` with role tokens against the night basemap. Say whether a third-party map is a system surface.
+- **blocks:** nothing
+
+### A numeral in a disc has no role
+- **kind:** spec silent
+- **found:** same review. The location pin's numeral is sans semibold at a 12px and a 14px literal, centred by the caps-box rule. `avatar-initials` is the nearest owned analogue.
+- **evidence:** voyager scratchpad `numerals3/sheet-3x.png`.
+- **proposes:** name the role (extend `avatar-initials` to a numeral in a disc, or a new one), at both pin sizes.
+- **blocks:** nothing
+
+### Does a group heading count as an empty card's title
+- **kind:** two readings
+- **found:** same review. An empty location group renders a `card-empty` under its serif `role-display-section` head with no `role-ui-heading` title of its own; `card-empty.typography` asks for title over message. At 1440 that card spans the full column while location cards are a third of it.
+- **evidence:** `--state-without-drop-boxes` (zero-for-address variant), 390 and 1440, both schemes.
+- **proposes:** render (a) the group head standing as the title, message only, one location-card width; (b) a full card-empty with its own title; pick one.
+- **blocks:** nothing
+
+### A disabled-until-valid CTA at rest
+- **kind:** unowned default
+- **found:** voyager #943 hero. The page's one plate renders as a grey disabled slab until the user types, so at rest the only green on `/` is the navbar. `components.button-cta.governs-form-submits` says nothing about disabled-until-valid submits.
+- **evidence:** `scratchpad/shots/home-1440-light-fold.png`, `home-390-light-fold.png`
+- **proposes:** render the at-rest fold with the submit enabled (validating on press) and disabled, both schemes, and rule which one `governs-form-submits` means
+- **blocks:** nothing
+
+### A count opposite a row title
+- **kind:** unowned default (`justify-between`)
+- **found:** voyager #943 ask rows. At 1440 each row's `role-metadata-sans` count sits about 600px from its title; at 390 it wraps beneath it. `count-beside-is-not-count-opposite` covers section headers only.
+- **evidence:** `scratchpad/shots/home-1440-light.png`, `home-390-light.png`
+- **proposes:** render the 1440 list with the count at the far end and inline after the title, and extend `count-beside-is-not-count-opposite` to rows
+- **blocks:** nothing
+
+### Columns inside a card: aligned rows, or independent stacks
+- **kind:** unowned default
+- **found:** the same card puts two candidates side by side at ≥34rem of container width. A missing statement is shorter than a quote, so the two "No answer yet" slots land at different heights.
+- **evidence:** the 1440 render: the left slot's top sits about 110px above the right one's
+- **proposes:** say whether sibling columns in one card align by row (subgrid), as cards in a row do, or stack independently
+- **blocks:** the home record hero
+
+### Designation for a covered race that isn’t a House seat
+- **kind:** spec silent
+- **found:** statehouse and statewide races have no “WA-3”-style code. Voyager falls back to `race.title`.
+- **evidence:** resistbot/voyager#948
+- **proposes:** define the `role-designation` text for non-House races, e.g. chamber and district number
+- **blocks:** nothing
+
+### No role for a 14px race-card candidate line
+- **kind:** production ahead
+- **found:** `ElectionRaceCard` and the home LatestDelivery set candidate names in `text-sm leading-relaxed`. No `role-*` sits at that size in primary ink; `role-metadata-sans` is secondary.
+- **evidence:** voyager `components/home/HomePushSections.tsx:328`, `app/(elections)/elections/[year]/components/ElectionRaceCard.tsx:77`
+- **proposes:** render the list in `role-body` and in `role-metadata-sans` with primary ink at 390, then pick one or name a role.
+- **blocks:** nothing
+
+### Support / Oppose: a district position control on bill pages
+- **parked (Jason, Nov 3, 2026):** scope cut. Bill pages ship no position control. Take action offers co-sign the bill’s existing ask, write your senators, or start an ask. Nothing to rule until a position control returns.
+- **kind:** spec ahead
+- **found:** the spec has no entry for a position control. Three questions are open:
+  - Is it a `segmented-control` (holds a state) or two `button-secondary` (each commits an act)?
+  - May the oppose side be counted and shown?
+  - Does the district tally fall under `a-count-row-is-reach`?
+  The caption “Counted and shown by congressional district, never as a national poll” is currently doing work a rule should own. The product case is a gateway to Co-sign, Write and Follow, not a poll. It is measured against the ~0.3% baseline of follows plus co-signs per bill-page session, and comes out if it doesn’t lift that.
+- **evidence:** Paper “Bill page · Support / Oppose — before a pick” and “— after a pick”, all four variants each
+- **proposes:**
+  - The control is neutral and never green.
+  - Tallies show only in the viewer’s own district, never as a national total.
+  - A position is counted, not sent.
+  - Render the segmented and two-button forms side by side and rule from that render.
+- **blocks:** any voyager build of the control
+
+### /campaigns: the claim page for a candidate we haven’t named
+
+- **kind:** spec silent
+- **found:** Jason, 2026-11-07: candidates need a page of their own, built from the live claim page (`oversight/politicians/[id]/claim`) and made generic. Live, 2026-11-07: 18 upcoming elections have candidates (Louisiana’s Dec 12 runoffs, and 2027 races in Kentucky, Mississippi and Wisconsin). No 2028 race exists, so a next-cycle candidate who searches today mostly finds nothing to claim.
+- **evidence:** `preview/campaigns.html` (`?state=results` shows the result rows), rendered at 390 and 1440 in both schemes. The hero swaps the candidate’s name for a find-your-page search, which is the page’s one green plate; a hit routes to `DATA_ROUTES.politicianClaim(id)`. The benefit sections are the claim page’s copy. A “Not on a ballot we cover yet?” card collects the office and district. The donation example’s “Give $50” drops from CTA to secondary under the one-plate rule.
+- **proposes:** the route `/campaigns`, matching the `campaigns` audience key and the claim page’s “For campaigns” eyebrow. Pricing follows the fundraiser’s economics one-pager (rev. 2026-11-03): free to claim, $10 once per new donor met through an ask, and that donor’s later gifts free. The claim tiers, the fee waiver and the texting card’s “claiming is included” all go. `messaging.value.campaigns` gains the results line.
+- **blocks:** voyager’s `/campaigns` route. Production checkout still charges the $200–$1,000 tiers (a $1,000 quote on a Kentucky governor page, 2026-11-07), and counsel has not reviewed the donor fee. The page can’t say “free” until deepspace stops charging, and can’t print $10 until counsel clears it. Pricing is the fundraiser’s call; this entry renders it.
+
+### A closing band with one door at 1440
+- **kind:** unowned default
+- **found:** with the org door gone, one 460-wide door and its hairline sit in an 1152-wide Doors row. The right two-thirds are empty.
+- **evidence:** same board › Close
+- **proposes:** render two versions: the single door folded into one column under the head, and the slot kept as is. Then rule.
+- **blocks:** the voyager home-page handoff (Close)
 
 ## Needs a person — cannot close from inside the toolchain
 
@@ -1180,6 +1105,7 @@ they stop reading as actionable to the next session that opens this file.
 
 ## Recently ratified
 
+- v2026.12.14.1: write-ups of decided entries: `profilesSocialVideo`; a secondary beside a CTA takes 48; a depicted third-party UI takes that party's values; `messaging.home.eyebrow` and `messaging.home.joined`. Closed as settled: law stamp vocabulary, hosted vote bars, depicted chat frame, sample-question chips. Routed to voyager: the momentum badge's caps, the hero secondary act. 19 entries parked.
 - v2026.12.14: interface versus explanation. `registers.explanation-is-outside-the-table` replaces the marketing entry; explanation motion is free in kind within four bounds; the bill marquee drifts, the /data carousel advances only on a click, and explainer loops keep their own values.
 - v2026.12.12.1: `role-body-lead` carries `measure.lead` (34rem) and `text-wrap: pretty`; a callout under the lead is the lead in `--text-primary`.
 - v2026.12.12: `messaging.lede` names most state codes (MESSAGING.md Headline).

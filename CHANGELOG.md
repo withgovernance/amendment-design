@@ -8,6 +8,22 @@ keeping. See `DESIGN.md` → **Governance**.
 
 ---
 
+## 2026-12-14 (v2026.12.14.1) — Decided entries written up; the queue triaged
+
+**Written up, as Jason decided them (no new decisions):**
+- `profilesSocialVideo`, the 9:16 clip: role sizes scale by frame width ÷ 390, so the floor is 33px at 1080. The safe area is measured from the published clip. Words change ink as they're spoken (decided 2026-11-04 and 2026-11-05). Under v2026.12.14 a clip is explanation, so its caption highlighting needs no motion sanction.
+- `a11y.targetSize.component-sizes`: a `button-secondary` beside a `button-cta` takes 48 and the pair shares a width (decided 2026-12-10).
+- Governance: a depicted third-party UI takes that party's published values, raw, in one scoped utility with each line citing its source (decided 2026-12-10).
+- MESSAGING.md: `messaging.home.eyebrow` (“Legal data with the money attached”) and `messaging.home.joined` (decided 2026-12-11). The homepage doesn't name the category.
+
+**Closed as already settled:** the law stamp vocabulary (`rubber-stamp-status.vocabulary`), hosted vote bars (Governance, “A hosted card's shape”), the depicted chat frame (Governance, “Conversation hosts”) and sample-question chips (`components.chip.filter-controls-only`).
+
+**Routed as conformance:** voyager's momentum badge in caps (`typography.uppercase-has-two-homes`) and the hero's secondary act (`MESSAGING.md` Headline names Data & API pricing). Two stylesheet gaps in this repo stay queued for a stylesheet pass: `--material-*-bg`/`--measure-body` and the `emphasis-serif-inline` class.
+
+**Parked (Jason, 2026-12-14):** 19 entries for ballot, where-to-vote and removed home-page surfaces move to “Parked” in `RATIFY.md`, unchanged. A new open entry asks whether `messaging.boilerplate.short` should follow the eyebrow.
+
+---
+
 ## 2026-12-14 (v2026.12.14) — Interface versus explanation
 
 **Decided (Jason, 2026-12-14):**

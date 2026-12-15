@@ -3,7 +3,7 @@
 # PROVENANCE — check this before citing anything below.
 #
 # canonical-repo: withgovernance/amendment-design
-# spec-version:   v2026.12.14
+# spec-version:   v2026.12.14.1
 # authored-in:    Claude Design project 151c8ef0-0bee-488c-a286-bb4aeda9470b
 #
 # This file has TWO homes, which is the condition that produced every drift in
@@ -5317,6 +5317,32 @@ profilesPrint:
     proposed/design-system/patterns/print.md. Its `* { color: #000 }` and
     "restore solid surfaces" lines are wrong per `ink` and `canvas` above.
 
+profilesSocialVideo:
+  status: canonical       # RATIFIED 2026-12-14; decided by Jason 2026-11-04 and 2026-11-05
+  scope: >-
+    A 9:16 clip for Reels, TikTok and Shorts (the floor-audio audiogram),
+    authored at 1080x1920. Explanation, not interface
+    (registers.explanation-is-outside-the-table), so its motion is free in
+    kind within that entry's bounds.
+  scale: >-
+    ROLE SIZES SCALE BY FRAME WIDTH / 390, because a 1080-wide frame plays
+    at about 390pt. The 12px floor is 33px at 1080. No role is set below it.
+  safe-area: >-
+    MEASURED on the published clip against the Reels tab and the home feed
+    (2026-11-05): content sits in y 280-1500; the quote column in x 72-880,
+    under the Reels right rail; a plate may run to x 940, because the rail
+    starts below it. The playing frame carries no lockup; the end card does.
+  quote-pages: >-
+    A quote page is laid out whole from its first frame, at most 4 lines,
+    broken at a sentence. The attribution follows the quote.
+  captions: >-
+    WORDS CHANGE INK AS THEY ARE SPOKEN, never appear as spoken (Jason,
+    2026-11-04): spoken words --text-primary, unspoken --text-secondary,
+    never dimmer, because unspoken words are still text.
+  waveform: >-
+    A static amplitude profile whose fill advances: a progress meter, under
+    the meter rules.
+
 loading:
   rule: >-
     A LOADING STATE PROMISES THE SHAPE OF WHAT IS COMING, NEVER HOW MUCH OF
@@ -5507,6 +5533,11 @@ a11y:
       makes them. A control's entry is the only place its size is stated.
       A NEW CONTROL CHOOSES ITS SIZE IN ITS OWN ENTRY and clears the floor;
       44 is not inherited by anything that did not choose it.
+      A PAIR TAKES THE CTA'S SIZE (RATIFIED 2026-12-14, decided by Jason
+      2026-12-10 on the voyager home hero): a button-secondary set beside a
+      button-cta takes the cta's 48 and the pair shares a width. A lone
+      button-secondary keeps 44. This lives in the Button component, not
+      in a page override.
     units: >-
       Target sizes are CSS pixels. On a mobile viewport with a correct meta
       viewport, 1pt = 1 CSS px, so a size measured at 390pt and specified in
@@ -7159,6 +7190,17 @@ host's own design guidelines are stricter (Claude's inline card holds at
 most two actions), the host's guideline binds. On our own pages a
 depicted conversation is the host, and a card inside it takes the
 frame's ground. Ratified 2026-11-09.
+
+**A depicted third-party UI takes that party's values.** Where an
+Amendment page illustrates someone else's interface (a Claude
+conversation on a marketing page), the depiction takes that party's
+published structural values (text, borders, type) inside one bounded
+window with a plain text label, never the party's logo or wordmark.
+Amendment's status, action and chart colours and the record stay ours.
+The values live raw in one scoped utility, each line citing the source
+token it copies, and are exempt from the no-raw-value rule. Ratified
+2026-12-14, decided by Jason 2026-12-10 on the voyager home's readers
+band.
 
 **A hosted card's shape.** The card takes its colour scheme from the
 theme the host reports, on load and on change, never from the operating

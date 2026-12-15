@@ -403,7 +403,7 @@ a.link-text, .link-text { color: var(--text-primary); text-decoration: underline
     <div class="rail">
       <div class="rail-head">
         <h2 class="role-ui-heading" id="rail-h">Add it in Claude</h2>
-        <button class="playbtn role-metadata-sans" type="button" aria-pressed="false"><i class="ph ph-pause" aria-hidden="true"></i><span>Pause</span></button>
+        <button class="playbtn role-metadata-sans" type="button"><i class="ph ph-pause" aria-hidden="true"></i><span>Pause</span></button>
       </div>
 
       <ol class="wsteps role-body" data-steps="claude">
@@ -851,9 +851,9 @@ function syncBtn() {
   playbtn.hidden = !show;
   const state = !playing || userPaused ? 'stopped' : held() ? 'held' : 'running';
   playbtn.dataset.state = state;
-  playbtn.setAttribute('aria-pressed', String(state !== 'running'));
   playbtn.querySelector('i').className = 'ph ' + (state === 'running' ? 'ph-pause' : 'ph-play');
-  playbtn.querySelector('span').textContent = { running: 'Pause', held: 'Paused', stopped: 'Play' }[state];
+  // The label is the verb a press performs, never the state: Pause and Paused read as one word.
+  playbtn.querySelector('span').textContent = state === 'running' ? 'Pause' : state === 'held' || (playing && userPaused) ? 'Resume' : 'Play';
   if (state === 'held') {
     stage.dataset.held = '';
     stage.querySelector('.held-note .why').textContent = keyFocused() && !stage.matches(':hover') ? 'Tab away to resume' : 'Move away to resume';

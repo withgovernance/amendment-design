@@ -943,6 +943,13 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** a hover rule for disclosure lists (`<details>` and accordions): the hover ground goes on the item, never on the summary alone.
 - **blocks:** nothing; voyager #1045 adopts it.
 
+### A control's label is the verb a press performs
+- **kind:** spec silent
+- **found:** `preview/connect-setup-motion.html`, the walkthrough's play control. The held state was labelled "Paused" beside a running "Pause": the same verb, so the two are hard to tell apart, and a screen reader hears a state where it expects an action.
+- **decided (Jason, 2026-12-15):** the label names what pressing it will do: Play, Pause, Resume. A state is said elsewhere (the held note), never on the button. A button whose label changes carries no `aria-pressed`, or it is read twice.
+- **proposes:** a labelling rule for toggle and media controls: the visible label and accessible name are the action, not the state.
+- **blocks:** nothing; voyager #1045 already ships "Resume".
+
 ## Parked: surfaces not being built
 
 Parked 2026-12-14 (Jason): Amendment isn’t running ballot or where-to-vote features, and the home rebuild removed the surfaces the rest were found on. These stay as written. Move one back to Open when its surface returns.

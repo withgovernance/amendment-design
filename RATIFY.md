@@ -741,17 +741,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** “A depicted third-party channel (SMS, email) takes that channel's shape in system tokens; the conversation voice rule does not bind it. Green-free still binds.”
 - **blocks:** nothing
 
-### Homepage audience order: what is still open
-- **kind:** spec silent (`MESSAGING.md` Audiences, Headline)
-- **found:** the order, headline, lede and primary act were ratified at v2026.12.09 (Jason, 2026-11-23). Still open from the same proposal (Paper, Marketing Pages › “Data & Home — current” › “Home — 1440 · PROPOSAL data first (2026-11-23)”):
-  1. `messaging.tagline` and `<title>` following the hero. Candidate: “Cite the law. See who lobbied on it.”
-  2. `messaging.dataset.district-demand` (“What each district asked, beside how its member votes.”) With no org pitch on the home until the org page relaunches, it waits on that page. (Jason cut `messaging.from-january` on 2026-12-09.)
-  3. Positioning keeps one category, “a nonpartisan, permissioned civic network”. The board's eyebrow names the buyer instead. Does the category line leave the homepage, or is the category itself revisited?
-  4. Does the constituent co-sign row stay in the hero or move below the fold?
-  5. The hero ask row ends “From Resistbot.” Is creator attribution allowed under “Resistbot stays background, never a co-brand”?
-- **constraints for any copy that lands:** never claim investment advice or market prediction. Lobbying is complete from 2022 and partial back to 2013. Data-license and resale framing is federal-only.
-- **blocks:** voyager homepage rebuild; 390 and dark renders of the boards.
-
 ### Finance as a variant of `legal-data`
 - **kind:** spec silent (`MESSAGING.md` Audiences, `messaging.benefit.legal-data`)
 - **found:** `MESSAGING.md` names no finance or investment-research reader. Two agent memos from 2026-11-23 disagree on timing. amendment-growth (`~/agents/amendment-growth/memos/amendment-finance-decisions-brief-2026-11-23.md`, option 1A) wants a finance line now, as a variant of `legal-data`, because the one finance prompt Amendment wins (ChatGPT ranks it #1) is “which companies are exposed to a bill and who lobbies on it”, the join `legal-data` already sells. Sales (the audience-order entry above, item 2) holds investment research as an empty slot until a live demo runs company → bills → stage → U.S. Code/C.F.R. Both agree: no fifth audience key, no investment-advice claim, lobbying stated from 2022.
@@ -777,43 +766,17 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** a categorical map fills active states with `--ribbon-active` under `--canvas` ink and inactive states with `--ribbon-track`, stepped or ringed in dark so the tile clears the 3:1 non-text floor. No idle animation. Every state link carries an `aria-label` naming the state and its status. Below the width where tiles fall under the target floor, a list or picker stands in for the map. Render both schemes at 390 and 1440 and rule. The aurora dot is the open “A green mark on the bare aurora” entry; decide them together.
 - **blocks:** the `/oversight/bills` conformance pass
 
-### The home page without an organizations pitch: the hero's copy keys
-- **kind:** spec silent
-- **found:** the rule was ratified at v2026.12.09: until the org page relaunches (target after 2027-01-03), the home leads with `legal-data` plus the free follow-a-bill path. The new boards set the hero headline from the live “Track the law” column head, which no `messaging.*` entry holds, and it differs from the ratified `messaging.headline`.
-- **evidence:** Paper Marketing Pages, page “Home — no org pitch (2026-12-09)” (`app.paper.design/file/01M61ZPHHVGQ26KXYFQ3FAFBJZ/Pb4`), boards at 1440 and 390, both schemes, and the notes board.
-- **proposes:** once Jason approves the boards, the hero's headline and lede become entries (or replace `messaging.headline` and `messaging.lede`).
-- **blocks:** voyager citing keys on the rebuilt home
-
-### Home page, round 2: the network layer and the callout for individuals (`messaging.dataset.district-demand`, new `messaging.individuals`)
-- **kind:** spec silent → new copy on a decided surface
-- **found:** Jason’s second round, 2026-12-09, relayed by amendment-growth: cut “After November 3” (asks go to officeholders since 11-03; campaign framing returns for 2027–28 on campaign and election pages). Rebuild “Written by the network” so it carries the network point alone: district demand joined to the bill, the law, the lobbying, the official and the vote. Add a low-priority callout for the SEO-acquired individual, below the legal/AI offer, never competing with Connect the MCP, folding in the one free link.
-- **evidence:** Paper Marketing Pages `01M61ZPHHVGQ26KXYFQ3FAFBJZ/Pb4`, “Home — 1440 · no org pitch (2026-12-09)” › Three layers › Panel — the network, and › Close › For individuals (also on 1440 dark, 390, 390 dark).
-- **proposes (MESSAGING.md):** reuse the keys the audience-order entry above already proposed rather than add parallel ones:
-  1. `messaging.dataset.district-demand`, panel title: “The ask, next to the vote.” The section lede names the layer: “The third is what people want: asks and co-signs, counted by district and set beside how their officials vote.”
-  2. ~~`messaging.from-january`~~: cut by Jason, 2026-12-09, as copy that says nothing. No key is proposed; voyager removed `fromJanuary` from `lib/messaging.ts`.
-  3. New `messaging.individuals` (constituents’ one line, Headline item 116): “Here for your own district? See what your neighbors are asking, co-sign what you agree with, and hear when the bill or official you follow moves.” Link: “Follow a bill or an official, free.” It is the page’s only free path: the hero’s “Or follow one bill, free” and the Readers “Free for everyone” line are gone, so the hero carries only Connect the MCP and Search bills.
-- **open:**
-  1. The 2026-11-10 ruling bars co-sign maps and totals as homepage proof. The board drops the hex map and the 48,353 total, but shows one district’s count (56px, `--ink-success`) as the subject of the join. Does a single district count beside a vote sit inside that ruling?
-  2. The example is a placeholder join: Gabe Amo (D, RI-1) did vote Yea on H.R. 6644 (Amendment roll calls), but no ask on H.R. 6644 exists, so “RI-1 asked 1,204” and the ask text are invented. Live code must source a real ask, or the panel can’t ship.
-  3. How a low-priority callout is set (unowned default, design-reviewer): the callout body is `role-body` in primary ink, the same voice as the legal door’s lede, so only the door’s hairline, heading and plate rank it lower. Render the body in `--text-secondary` beside the current version at 390 in both schemes, check the link still clears 4.5:1 on the dark canvas, and rule.
-  4. Is a constituent’s quoted ask “quoted human voice”? The panel sets “Let our towns build more homes.” in sans 600 at 16px inside curly quotes; `role-quote` is serif italic at 1.125rem or more. The open entry on illustrative prompts covers a prompt, not a constituent’s ask. Render both at the panel’s 335px width and rule.
-- **blocks:** the voyager home-page handoff (Three layers, Close)
-
-### The closing tagline on a page with no orgs and no campaigns (`messaging.tagline`)
-- **kind:** spec ahead of a newer decision
-- **found:** the close still reads “Ask together. Amend the law.” With the org door, the org hero column and the election timeline all cut, the only “ask together” left on the page is the individuals callout, and it sits below the close head. The boards keep the tagline unchanged, per Jason.
-- **evidence:** same board › Close
-- **proposes:** decide whether the home close keeps `messaging.tagline` or takes a close that the page now earns (the audience-order entry’s candidate, “Cite the law. See who lobbied on it.”, is one option). The tagline stays elsewhere either way.
-- **blocks:** nothing (the boards ship with the current tagline)
+### The individuals callout's body ink
+- **kind:** unowned default (design-reviewer)
+- **found:** the home's individuals callout (`messaging.individuals`) sets its body in `role-body` primary ink, the same voice as the legal-data lede above it, so only its hairline, heading and plate rank it lower.
+- **proposes:** render the body in `--text-secondary` beside the current version at 390 in both schemes, check the link still clears 4.5:1 on the dark canvas, and rule.
+- **blocks:** nothing; the live home ships primary ink.
 
 ### Home page, round 3: a connection map replaces the record card as the hero image (`messaging.hero-map.*`, new)
 - **kind:** spec silent → new component and copy on a decided surface
 - **found:** Jason, 2026-12-09, relayed by amendment-growth: a table can’t be the hero image, because the product’s value is the connections. Show one real bill as a small map of what it touches (law, money, people, demand), with one traceable path, and fold “The ask, next to the vote” into the hero so the page makes its point once.
 - **evidence:** Paper Marketing Pages `01M61ZPHHVGQ26KXYFQ3FAFBJZ/Pb4`, board “Hero map options — round 3 (2026-12-09)”: Option A — Bill at the center, Option B — Path through the record (recommended; 390 at “Option B — Path through the record · 390”), Option C — Columns, one kind of record each, Option D — The record as one sentence. Notes at “Hero map options — notes (2026-12-09)”.
-- **proposes (MESSAGING.md, for whichever option Jason picks):**
-  1. `messaging.hero-map.stops`, the labels for B’s six stops: “What the district asked”, “Their representative”, “How they voted”, “On the bill”, “Law it changed”, “Who lobbied on it”.
-  2. The hero map’s foot line holds only “Open H.R. 6644 →” (the bill’s page). Jason cut `messaging.from-january` on 2026-12-09.
-  3. Retire the round-2 panel title `messaging.dataset.district-demand` (“The ask, next to the vote.”) from the home page if the map ships. The Three layers section loses its network panel.
+- **messaging (v2026.12.19):** the stop labels are record state, not `messaging.*` keys; the demand stop waits on the organizations page.
 - **open:**
   1. Which option. The recommendation is B: one pass left to right; at 390 the same six stops become a vertical chain; and a flex layout with fixed slots can be filled for any bill.
   2. How the traced path is drawn (unowned default). The boards draw it as a 2px rule in `--text-primary` with a matching ring on its stops, and every other link at 12% black. No token names a highlighted link. Does the path need a token, and does it ever take a hue? The green fill rule keeps green off it.
@@ -842,7 +805,7 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **evidence:** Paper Marketing Pages `01M61ZPHHVGQ26KXYFQ3FAFBJZ/Pb4`, “Home — 1440 · handoff (light)”, “Home — 1440 · handoff (dark)”, “Home — 390 · handoff (light)”, “Home — 390 · handoff (dark)”. Page order: nav, hero (copy, both acts, the map, its caption and the “Open H.R. 6644 →” foot line), What ties it together (the bill-to-law-and-money panel), Moving now (bill cards), For legal and AI teams, Ask together (individuals), as-of footer. At 390 the map turns into a vertical sequence with its labels to the right of each figure.
 - **decided on the boards (to confirm in /ratify):**
   1. The hero map replaces the answer card as the hero image (round 3 above).
-  2. The network panel is gone, so the Three layers intro still names a third layer it no longer shows (“The third is what people want: asks and co-signs, counted by district…”). That line needs a copy decision: keep it as the bridge to the hero's district stop, or cut it.
+  2. ~~The Three layers intro line~~: moot, the live home has no Three layers section (v2026.12.19).
   3. The legal-and-AI pitch appears once, in For legal and AI teams; the duplicate door in the closing section is removed at both widths.
   4. Motion per 3a above: the path draws itself in sequence order and the district's windows fill. Static at `prefers-reduced-motion`.
 - **open:**
@@ -895,12 +858,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **ruled (in part):** Jason, 2026-12-10 (relayed by the voyager #1036 session): the binary delivered/gathering tilegram ships by the close, and per-district co-sign counts are allowed there, scoped to the close; asks are already the subject of that section. The scale itself is still open.
 - **blocks:** a count scale needs a Deepspace aggregate of public co-signs or co-signers per House district; none exists publicly yet
 - **ruled (Jason, 2026-12-11):** the home close keeps a district map. Asks still exist in the product and the map is the page's nod to them. Constituent demand joined to the record is the part that scales: a page for organizations and constituents follows once letter delivery exists, and a full org offering after that. The map is the close's subject, not hero proof, so the 2026-11-10 co-sign ruling doesn't remove it. Still open: the close's copy never mentions the map, and the legend's “Still gathering” state barely shows (design-reviewer, 2026-12-11); see also “The closing tagline on a page with no orgs and no campaigns”. A close line that says who receives the asks must follow delivery as it stands (Jason, 2026-12-11): asks go to the incoming officials-elect now, and to sitting officials after January 1, 2027. Word it so it stays true across that switch, or swap it by date.
-
-### Should the footer boilerplate follow the home eyebrow
-- **kind:** two readings (copy)
-- **found:** `messaging.home.eyebrow` (2026-12-11) moved the hero off “A nonpartisan record of U.S. law”, the wording `messaging.boilerplate.short` (2026-12-10) still opens with.
-- **proposes:** keep the footer as decided, or reopen it to match the eyebrow.
-- **blocks:** nothing
 
 ### A depicted host control on an explanation page: the key-path chip
 - **kind:** spec silent
@@ -959,13 +916,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **evidence:** `?client=claude|code|chatgpt&step=0..3`, 1440 and 390 (in a 390px iframe), both schemes. A live run at 1440 holds a 27-second loop that pauses on hover, focus or the control. Under reduced motion it doesn't autoplay, and a tapped step cuts to its frame.
 - **proposes:** rule that an explainer may sketch a host's interface in the host's colours and type, drawn schematically (placeholder bars, no real data) so it reads as a drawing without a caption, with no Amendment action colour inside it, and with labels checked against the live client before ship. The ChatGPT colours are approximated until they are read from `@openai/apps-sdk-ui`.
 - **blocks:** the /connect walkthrough in voyager
-
-### `messaging.bio.x`: the @amendmentapp profile bio
-- **kind:** spec silent
-- **found:** refreshing the social covers (2026-12-19). `MESSAGING.md` has no bio entry for any network, and the X bio is public copy written by hand. The covers carry `messaging.home.eyebrow` and the `messaging.home.joined` heading, so the bio should come from the same decided entries, not be retyped.
-- **evidence:** Paper “Marketing Pages”, page “Social covers (2026-12-19)”: X header, LinkedIn profile banner, LinkedIn company cover. Exports in `~/Downloads/amendment-social-2026-12-19/`. The fan counts (47 U.S. Code sections, 30 public companies on H.R. 6644) were read from the live record on 2026-12-19.
-- **proposes:** `messaging.bio.x`: `messaging.headline` + the `messaging.home.joined` heading + “Nonpartisan.”: “Current, cited U.S. law and who lobbied on it. Every bill, tied to the law it changed and the money behind it. Nonpartisan.” (123 of 160 characters). Alternate, with the act: end on “Ask Claude through our MCP.” in place of “Nonpartisan.” (138). The website field takes amendment.app. Say whether Bluesky (@amendment.app) and Threads use the same line.
-- **blocks:** nothing; the live bio can change by hand meanwhile
 
 ## Parked: surfaces not being built
 
@@ -1118,13 +1068,6 @@ Parked 2026-12-14 (Jason): Amendment isn’t running ballot or where-to-vote fea
 - **proposes:** render two versions: the single door folded into one column under the head, and the slot kept as is. Then rule.
 - **blocks:** the voyager home-page handoff (Close)
 
-### The site's standalone description leads with the record, not the category
-- **kind:** spec silent → a decided copy key awaiting /ratify
-- **found:** `SITE_CONFIG.description` (fallback meta description, web app manifest, Organization and WebSite JSON-LD) read “Amendment is a nonpartisan, permissioned civic network.”, and `messaging.meta-description` (2026-11-09) still leads with asks and candidates. Neither speaks to the `legal-data` buyer the homepage now serves.
-- **decided (Jason, 2026-12-15):** move the site description off the category. Voyager PR #1042 ships `messaging.metaDescription`: “The U.S. Code, the C.F.R., most state codes and every bill in Congress, each federal section traced to the bill that changed it and who lobbied on it.” (150 characters, under the 155 limit), and `SITE_CONFIG.description` reads it.
-- **open for /ratify:** write it into MESSAGING.md as the replacement for `messaging.meta-description`, recounted against the limit. Also decided (Jason, 2026-12-15): `messaging.boilerplate.short` becomes the PR #1042 footer text, “Amendment traces every section of the U.S. Code and the C.F.R. to the bill that changed it, the roll calls that passed it and the companies that lobbied on it. Read it on the web, inside Claude or in your own product through our API. Its name is the right it builds on: anyone can petition their government here, alongside neighbors who want the same thing.” (the petition sentence added by Jason the same day, option A of three rendered in the footer at 1440 and 390; it nods to asks without an org pitch and names no recipient, so it holds across the January 1, 2027 switch from officials-elect to sitting officials). It drops the 2026-12-10 opening (“Amendment is a nonpartisan record of U.S. law.”) and the “never sells its members’ data” line; /ratify replaces the 2026-12-10 text with it.
-- **blocks:** nothing
-
 ### A section intro beside its content: paired or centred
 - **kind:** spec silent.
 - **found:** voyager `/data` redesign (worktree `voyager-data-redesign`, branch `data-page-redesign`), `components/mcp/sales/McpSalesSections.tsx`. The approved boards (Paper “Marketing Pages”, aT31/aZQ2/a11PJ/a12Y3) set five section intros left-aligned beside their content from `lg`: cards, field, alerts, trust, FAQ. `measure.placement` centres a lone intro from `sm` and says nothing of an intro that shares its row.
@@ -1252,25 +1195,6 @@ Parked 2026-12-14 (Jason): Amendment isn’t running ballot or where-to-vote fea
 - **proposes:** a callout that is also the only lede takes primary ink, or stays secondary as a lede. Render both, both schemes, 390 and 1440.
 - **blocks:** nothing.
 
-### The boilerplate and tagline trail the record-led headline
-- **kind:** spec behind (MESSAGING.md). Jason, 2026-12-16: “the messaging boilerplate must be stale.”
-- **found:** filling the Amendment LinkedIn page (tagline ≤120 chars, overview ≤2,000), the only decided text that fits is `messaging.boilerplate.short` (2026-12-10) and `messaging.headline`. Against the newer decisions:
-  - `boilerplate.short` names only “the U.S. Code and the C.F.R.”; `messaging.lede` (revised v2026.12.12) adds “most state codes”.
-  - `boilerplate.short` ends “Amendment never sells its members’ data”. “Members” comes from the network framing; the record-led homepage pitches no membership.
-  - `boilerplate.short` says “Every section … traces to the bill that changed it”. The lede limits the traces to federal sections; nobody has measured whether *every* federal section has a traced bill.
-  - The long boilerplate draft still carries the ballot line and the “permissioned civic network” category (already flagged Open in MESSAGING.md).
-  - `messaging.tagline` “Ask together. Amend the law.” (2026-11-05) predates the 2026-11-23 record-led headline; the Headline section's Open line already names a replacement candidate, “Cite the law. See who lobbied on it.”
-- **evidence:** Amendment `get_coverage` on 2026-12-16 lists parsed state statute codes in every state but Tennessee (Tennessee holds only regulations and its constitution), some partial, matching the lede's “most”. On the live LinkedIn page the tagline reads “Legislative data, and the tools to act on it.” and the overview reads “tracks 281,986 bills across 57 jurisdictions, from Congress to city councils … take a position, publish an ask … endorse, and fundraise”. Neither text comes from MESSAGING.md.
-- **proposes:** one decision for Jason, with options set side by side: (a) a refreshed `boilerplate.short` that tracks `messaging.lede` (state codes, the federal-only traces, a data line without “members”); (b) a refreshed long boilerplate, or retire it; (c) a tagline that replaces “Ask together. Amend the law.” or confirms it. Then add a `messaging.profile` entry for third-party profiles (LinkedIn, Crunchbase, ChatGPT Business Hub): a ≤120-char tagline plus an overview that cites (a), so every profile quotes one decided source.
-- **blocks:** the Amendment LinkedIn page copy (social agent) and the ChatGPT Business Hub profile.
-
-### The data-sale sentence is a mandatory rule, not a draft line
-- **kind:** spec behind (MESSAGING.md). Mandatory copy rule, 2026-12-15.
-- **found:** voyager `lib/messaging.ts` `boilerplate.long` (read by llms.txt) now ends “No one’s name or contact information is sold or shared without their consent.” in place of “Amendment never sells its members’ data.” (diligence-fixes branch). The long draft in MESSAGING.md (`messaging.boilerplate.long`, the **Draft:** line) still carries the old sentence; a `/ratify` sync from it would bring the old sentence back.
-- **evidence:** MESSAGING.md `boilerplate.long` Draft line; voyager `lib/messaging.ts` carries a pending-`/ratify` TODO on `long`.
-- **proposes:** write the sentence into MESSAGING.md as a mandatory rule: any copy that speaks to data use says “No one’s name or contact information is sold or shared without their consent.” verbatim, and “never sells its members’ data” is retired everywhere. Replace it in the long draft. Folds into the boilerplate refresh entry above.
-- **blocks:** nothing; voyager already ships the new sentence.
-
 ## Needs a person — cannot close from inside the toolchain
 
 Not a ratification queue. These do not resolve by deciding; they resolve by
@@ -1283,6 +1207,7 @@ they stop reading as actionable to the next session that opens this file.
 
 ## Recently ratified
 
+- v2026.12.19: MESSAGING.md catches up with the shipped home: `messaging.lede`, `tagline` (“Cite the law. See who lobbied on it.”), `boilerplate.short`/`reference`/`long`, `meta-description`, `individuals`, new `profile` and `bio.social`; the data sentence in Words. Homepage audience-order items closed as shipped.
 - v2026.12.15.4: `one-scheme-per-page`. No inverted section; a full-bleed band sets a group apart. Closed as settled: a table on a marketing page takes `components.table`'s card, as live `/data` already ships.
 - v2026.12.15.3: `navbar.marketing-pages-take-the-public-header`. No marketing header or menu; page links live in the footer.
 - v2026.12.15.2: `serif-belongs-to-the-canvas`. A full-bleed band with no inset ring is canvas; its heads are serif.

@@ -8,6 +8,25 @@ keeping. See `DESIGN.md` → **Governance**.
 
 ---
 
+## 2026-12-19 (v2026.12.19) — MESSAGING.md catches up with the shipped home
+
+**Decided (Jason):**
+- `messaging.tagline` is “Cite the law. See who lobbied on it.” “Ask together. Amend the law.” moves to `messaging.individuals.title`, the head over the home’s individuals callout. The home `<title>` is `messaging.headline`.
+- `messaging.lede` names state bills, as voyager ships it (“… most state codes and the bills in Congress and all 50 states.”).
+- `messaging.boilerplate.short` is the footer voyager ships since PR #1042 (decided 2026-12-15), with `messaging.boilerplate.reference` as its cut without the petition sentence. `messaging.meta-description` is the 150-character record line, also decided 2026-12-15.
+- `messaging.boilerplate.long` is refreshed. It opens “Amendment is legal data with the money attached” and ends on the data sentence. It serves llms.txt, press and profile overviews.
+- New `messaging.profile` (tagline “Current, cited U.S. law and who lobbied on it, for you or your agent.”; overview is the long boilerplate) and `messaging.bio.social` for X, Bluesky and Threads.
+- “No one’s name or contact information is sold or shared without their consent.” is the preferred data sentence (Words). It is guidance and may be reworded to fit, so it is not a verbatim rule.
+- `messaging.individuals` is written as shipped. The homepage audience-order items close: the category stays in Positioning and off the home; the hero has no co-sign row and no creator attribution; `messaging.dataset.district-demand` and the hero map’s demand stop wait for the organizations page.
+
+**Why:** the home was rebuilt record-first, and voyager’s `lib/messaging.ts` carried six pending-`/ratify` TODOs ahead of this file. The LinkedIn and social profiles were being written by hand because no entry fit a 120- or 160-character field. The old tagline invited constituents to ask together on a page that now sells the record. It still fits the one section where constituents are invited. The profile tagline names no AI host, so it stays true for any client.
+
+**Unmeasured:** `boilerplate.short` claims *every* U.S. Code and C.F.R. section traces to the bill that changed it. Nobody has counted that, and C.F.R. sections change by agency rule. It was kept as decided. Narrow it if a count shows gaps.
+
+**Retires:** the 2026-12-10 footer cut (“Amendment is a nonpartisan record of U.S. law.”), the 2026-11-09 meta description, the civic-network long draft with its ballot line, “never sells its members’ data”, and the open question on whether the footer follows the home eyebrow (moot).
+
+---
+
 ## 2026-12-15 (v2026.12.15.4) — One scheme per page
 
 **Decided (Jason):** a page renders in one colour scheme, and no section inverts (`one-scheme-per-page`). A marketing page sets a group of sections apart with a full-bleed material band, which is canvas for its heads.

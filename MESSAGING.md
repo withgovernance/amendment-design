@@ -1,6 +1,6 @@
 # Amendment message architecture
 
-**Status: ratified at v2026.11.05, decided by Jason 2026-11-05; Audiences and Headline revised at v2026.12.09; the footer boilerplate decided at v2026.12.10.7; the lede revised at v2026.12.12; the home eyebrow and joined section decided at v2026.12.14.1.** Each section shows what was **in use** (with its source), where sources **conflicted**, and the **decision**. Lines marked *draft to test* are approved for use until buyer evidence confirms or replaces them. Tactical sections with no decision line (dinner-party, elevator pitch, boilerplate, backgrounder) are drafts derived from the decided strategy. The file versions with `DESIGN.md`’s `spec-version`, and `/ratify` is its one writer.
+**Status: ratified at v2026.11.05, decided by Jason 2026-11-05; Audiences and Headline revised at v2026.12.09; the footer boilerplate decided at v2026.12.10.7; the lede revised at v2026.12.12; the home eyebrow and joined section decided at v2026.12.14.1; the lede, tagline, boilerplate, meta description, profiles and the individuals callout decided at v2026.12.19.** Each section shows what was **in use** (with its source), where sources **conflicted**, and the **decision**. Lines marked *draft to test* are approved for use until buyer evidence confirms or replaces them. Tactical sections with no decision line (dinner-party, elevator pitch, boilerplate, backgrounder) are drafts derived from the decided strategy. The file versions with `DESIGN.md`’s `spec-version`, and `/ratify` is its one writer.
 
 Strategic sections decide; tactical sections derive from them.
 
@@ -108,7 +108,8 @@ Internal, unifies the team: what we do, for whom, how, and the value.
 - **In use:** “Put your demand on the record. See who answers.” (`voyager/lib/site-config.ts`, the brand title and the Product Hunt tagline).
 - **Decided for now (Jason, 2026-11-05):** “Ask together. Amend the law.” The name as a verb, matching the mission; “the law” reaches `legal-data`. An invitation, not an outcome claim.
 - **Held:** “From your ask to the amendment.” It promises the record follows an ask to a law. Today an ask can name a bill (`bill_id`) and the bill page links back, but no outcome is tracked. Revisit when it is.
-- **Not yet conformed:** voyager still ships the previous tagline in `lib/site-config.ts` (brand title, meta description, OG alt). A code-session change.
+- **Superseded 2026-12-19** (was decided 2026-11-05): “Ask together. Amend the law.” as the tagline. It now heads the individuals callout (`messaging.individuals.title`, Headline).
+- **Decided (Jason, 2026-12-19):** `messaging.tagline`: “Cite the law. See who lobbied on it.” It follows the record-led headline, and serves the brand title and third-party profiles. The home page’s `<title>` is `messaging.headline`.
 
 ## Headline
 
@@ -120,7 +121,9 @@ Internal, unifies the team: what we do, for whom, how, and the value.
 - **Decided (Jason, 2026-12-10):** `messaging.lede` names state codes: “The U.S. Code, the C.F.R., most state codes and every bill in Congress. Each federal section traces to the bill that changed it, the roll calls that passed it and the companies that lobbied on it. Inside Claude or your product, through the MCP or the API.” Prod holds parsed state codes for every state but Tennessee, some partial; drop “most” when they are complete. The traces sentence says federal because lobbying data is federal LDA.
 - **Decided (Jason, 2026-12-11):** `messaging.home.eyebrow`, the hero eyebrow above `messaging.headline`: “Legal data with the money attached”. The homepage doesn’t name the category; the category (Positioning) is unchanged.
 - **Decided (Jason, 2026-12-11):** `messaging.home.joined`, the section that shows the join under the hero. Eyebrow: “The record, joined”. Heading: “Every bill, tied to the law it changed and the money behind it.” Lede: “Statutes, bills and lobbying filings are public, but they’re kept in separate places. We join them, so one bill shows every section of code it amended and every company that lobbied on it.” The section draws two layers, law and lobbying money, and names no third.
-- **Open:** the tagline and `<title>` following the hero (candidate “Cite the law. See who lobbied on it.”); the copy for the 2026-12-09 boards. Tracked in `RATIFY.md`.
+- **Decided (Jason, 2026-12-19):** `messaging.lede` names state bills, as voyager ships it: “The U.S. Code, the C.F.R., most state codes and the bills in Congress and all 50 states. Each federal section traces to the bill that changed it, the roll calls that passed it and the companies that lobbied on it. Inside Claude or your product, through the MCP or the API.”
+- **Decided (Jason, 2026-12-19):** `messaging.individuals`, the low-priority callout for a reader here for their own district, below the legal-data offer. Title: “Ask together. Amend the law.” Body: “Here for your own district? See what your neighbors are asking, co-sign what you agree with, and hear when the bill or official you follow moves.” Link: “Follow a bill or an official, free.” It is the home page’s one free path.
+- **Decided (Jason, 2026-12-19):** the home page names no category; the category stays in Positioning. The hero carries no co-sign row and no creator attribution. `messaging.dataset.district-demand` and a demand stop in the hero map wait for the organizations page to relaunch.
 
 ## Benefits
 
@@ -164,18 +167,29 @@ For investors, 30 seconds.
 One paragraph. Company name, verb, what it does, why it matters.
 
 - **In use (Product Hunt, October):** “Amendment is a nonpartisan, permissioned civic network. People choose the issues they follow. Candidates and groups ask permission to reach them, and a yes opens a two-way conversation. Amendment neither gives away nor sells its data.”
-- **Draft:** “Amendment is a nonpartisan, permissioned civic network. Voters co-sign asks to the candidates on their ballot, organizations bring their members and are counted in the districts where they live, and campaigns reach only the people who said yes. Every ask, answer and roll call lands on one public record, built on current law and bills from every U.S. legislature. Its name is the right it builds on: the First Amendment’s “right of the people peaceably to assemble, and to petition the Government for a redress of grievances.” Amendment never sells its members’ data. It is built by The Governance Company.”
-- **The name:** the boilerplate and backgrounder carry the First Amendment hook; quote its text from the record (`/us/const/amend/I`), never from memory.
-- **Decided (Jason, 2026-12-10):** `messaging.boilerplate.short`, the footer cut: “Amendment is a nonpartisan record of U.S. law. Every section of the U.S. Code and the C.F.R. traces to the bill that changed it, the roll calls that passed it and the companies that lobbied on it. Read it on the web, inside Claude or in your own product through our API. Amendment never sells its members’ data.” It leads with the record, following `messaging.headline`, and carries no ballot or candidate line, because Amendment isn’t running ballot features now. The category (Positioning) is unchanged; the footer just doesn’t name it.
-- **Open:** the long draft above still carries the ballot line (“Voters co-sign asks to the candidates on their ballot”). Refresh it before it’s used.
+- **Superseded 2026-12-19:** the long draft that opened “Amendment is a nonpartisan, permissioned civic network.” and carried the ballot line.
+- **Decided (Jason, 2026-12-19):** `messaging.boilerplate.long`, for llms.txt, press and profile overviews: “Amendment is legal data with the money attached. It holds the U.S. Code, the C.F.R., most state codes and the bills in Congress and all 50 states, and traces each federal section to the bill that changed it, the roll calls that passed it and the companies that lobbied on it. Teams read it on the web, inside Claude through our MCP, or in their own product through our API. Anyone can also petition their government here, alongside neighbors who want the same thing. No one’s name or contact information is sold or shared without their consent. Amendment is built by The Governance Company.”
+- **The name:** the backgrounder carries the First Amendment hook; quote its text from the record (`/us/const/amend/I`), never from memory.
+- **Superseded 2026-12-15** (was decided 2026-12-10): the footer cut that opened “Amendment is a nonpartisan record of U.S. law.”
+- **Decided (Jason, 2026-12-15, written 2026-12-19):** `messaging.boilerplate.short`, the footer cut: “Amendment traces every section of the U.S. Code and the C.F.R. to the bill that changed it, the roll calls that passed it and the companies that lobbied on it. Read it on the web, inside Claude or in your own product through our API. Its name is the right it builds on: anyone can petition their government here, alongside neighbors who want the same thing.” The petition sentence nods to asks without an org pitch and names no recipient, so it holds when asks switch from officials-elect to sitting officials on January 1, 2027.
+- `messaging.boilerplate.reference`, the footer cut on the data, pricing, company and law pages: `boilerplate.short` without its petition sentence.
+- **Unmeasured:** “every section … traces to the bill that changed it” has not been checked against the record, and a C.F.R. section changes by agency rule, not by bill. Narrow the sentence if a count shows sections with no traced bill.
 
 ## Meta description
 
 The site's description when it stands alone: the search snippet for any page without its own, the web app manifest, and the Organization and WebSite structured data. A searcher reads it with no other context, so it says what a visitor does here.
 
 - **In use:** the boilerplate's first sentence, which names the category but not what the site does or why to visit.
-- **Decided (Jason, 2026-11-09):** `messaging.meta-description`: “Ask for what you want with your neighbors, see what candidates promise and how they vote, and search current U.S. law and bills. One nonpartisan record.”
+- **Superseded 2026-12-15** (was decided 2026-11-09): “Ask for what you want with your neighbors, see what candidates promise and how they vote, and search current U.S. law and bills. One nonpartisan record.” It led with asks and candidates, not the record the home page sells.
+- **Decided (Jason, 2026-12-15, written 2026-12-19):** `messaging.meta-description`: “The U.S. Code, the C.F.R., most state codes and every bill in Congress, each federal section traced to the bill that changed it and who lobbied on it.” (150 characters.)
 - Search engines show about 150–160 characters. A revision is recounted against that limit before it ships.
+
+## Profiles
+
+Copy for pages Amendment doesn’t host: LinkedIn, Crunchbase, the ChatGPT Business Hub, and the social networks. Each field cites one decided entry, so no profile is written by hand.
+
+- **Decided (Jason, 2026-12-19):** `messaging.profile.tagline` (fields capped at 120 characters): “Current, cited U.S. law and who lobbied on it, for you or your agent.” (69). It names no AI host. `messaging.profile.overview` is `messaging.boilerplate.long`.
+- **Decided (Jason, 2026-12-19):** `messaging.bio.social`, the bio on X (@amendmentapp), Bluesky and Threads: “Current, cited U.S. law and who lobbied on it. Every bill, tied to the law it changed and the money behind it. Nonpartisan.” (123 of X’s 160). It joins `messaging.headline` and the `messaging.home.joined` heading. The website field is amendment.app.
 
 ## Plan labels
 
@@ -205,6 +219,7 @@ What we say, and what we don’t. Copy rules that are not visual and so have no 
 | threshold reached; the next stage opens | done, finished, complete, “the crowd is in” | A threshold opens the push; it never ends it |
 | permission, said yes | opt-in list, audience, leads | Permission is the product |
 | the record | our database, our data | The record is public and belongs to the people on it |
+| “No one’s name or contact information is sold or shared without their consent.” | never sells its members’ data | Preferred wherever copy speaks to data use, and may be reworded to fit. It covers names and contact details, not only a sale, and the record-led site has no members |
 | nonpartisan | bipartisan, neutral | Open to any campaign under the acceptance policy; not a claim of balance |
 | Resistbot’s record (attributed) | Amendment’s letters | Resistbot’s numbers are Resistbot’s |
 | reach (“You earned 50 reach”, “Spend reach to put this ask in front of more people”) | coins, credits, tokens, stamps, points; votes, voice, weight, clout, influence | The one reward unit: acting is free, so the unit names what it buys, and a power word on a public record reads as a co-sign that counts more when you pay. Campaigns’ prepaid reach is reach too. “Credit” in the attribution sense stays (decided by Jason, 2026-11-21) |

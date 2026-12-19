@@ -50,6 +50,30 @@ Anything still open after a pass stays here with a note on what it's waiting for
 
 ## Open
 
+### The setup card at desktop width: an unlabelled ribbon over a two-column step
+- **kind:** spec silent. **Decided by Jason, 2026-12-15;** awaiting the `/ratify` write-up.
+- **found:** voyager, Home v3 (worktree `voyager-home-v3`, branch `home-v3-governing-season`). The expanded setup card (`components/onboarding/OnboardingLadder.tsx`, Show state) fills the home column (`max-w-5xl`) while its copy and field stop at `measure-lede`, so most of the card is empty at 1440. No entry covers the card's layout or its progress mark.
+- **evidence:** `preview/ladder-deck.html`, light and dark at 1440 and 390. P4 (`?only=p4`) is the decision. Rejected, with renders kept on the same page: compact and spread decks (A–G), because a textless stack that doesn't open breaks the expectation set by grouped notifications, and the spec bans faux-3D; a blurred payoff preview (H); a checklist card (J, Shopify's setup-guide shape), because its step list exists so people can pick a step, and these steps go in order; radio-like circle markers (J2), which read as controls; and folder tabs (P3), which read as navigation.
+- **proposes:**
+  - `components.setup-card`: one card the width of the column, two columns once the card itself is 42rem wide (a container query, as `progress-ribbon.below-width` switches on its own width, because the sidebar narrows the card at `md` viewports). The lede takes `role-body` (`typography.roles.body-lead.use`: a lede inside a container); the specimen's 14px was hand-set and is wrong. The card plates its own act (`fill-rule-one-per-surface`: a card is a surface), except at Share your link, which takes `button-secondary` (a share act beside per-card plates is neutral). Across its top runs a `progress-ribbon` with no markers. Under it the current step sits in two columns: `role-ui-heading` and lede on the left, the field or act on the right. No count text: the ribbon's segments carry “N of 4”. Collapsed, the strip shows the same ribbon at a short width, then “Next: …”, the act and Show. Below `md` the step stacks and the field and act go full width. The ribbon has no markers, so the 38rem caption switch does not apply.
+  - `progress-ribbon` scope: the ribbon draws any ordered journey, a member's setup as well as a bill's. Without markers it needs no caption at any width.
+  - `progress-ribbon.rounded`: replaces “full per segment”. **A segmented bar is one bar:** only its outer ends are round, and the joins between segments are flat, keeping the 1px gap. This binds every ribbon, the bill ribbon included, and the setup card's shipped meter pills.
+- **blocks:** the ladder change in the Home v3 PR (its builder has the ruling). Voyager's bill `ProgressRibbon` conforms after the pass.
+
+### A field that acts on selection, alone in its column
+- **kind:** spec silent
+- **found:** voyager Home v3, setup card at 0 of 4. `AddressCapture` acts when an address is picked from its suggestions and has no submit button, so the right column holds only the field. In light it reads grey, close to disabled. Its input is `h-9`, below the 44 that `a11y.targetSize.component-sizes` gives inputs: conformance, fixed in the build.
+- **evidence:** render in the design-reviewer pass, `/private/tmp/claude-501/s/482705671832/scratchpad/ladder/`
+- **proposes:** a field may stand alone when choosing a suggestion is the act, provided Enter selects and a hint says so. Its ground is the form-field entry's, not `--canvas` on `material-regular`, so it never reads as disabled. Render both grounds in light before deciding.
+- **blocks:** nothing; the build ships the field at 44
+
+### The setup card's Show and Hide toggle: text link or ghost button
+- **kind:** two readings
+- **found:** voyager Home v3. The specimen draws Show and Hide as underlined text; the build uses a bordered ghost `sm` button. Folds into the open question on the disclosure control's own entry.
+- **evidence:** both in the design-reviewer renders above, and in `preview/ladder-deck.html`
+- **proposes:** a ghost button. Show and Hide change state on the page, so they are a control, and underlined text reads as navigation. The control declares its size in its entry (`component-sizes`).
+- **blocks:** nothing
+
 ### Does --card-pad cover the featured card
 - **kind:** spec silent
 - **found:** voyager, after v2026.10.17.16. The featured `AskSummaryCard` pads one step larger than the standard card at both sizes (`p-5 sm:p-6`). `components.card.padding-steps-with-the-card` names one card padding and says nothing about a featured variant.
@@ -936,6 +960,13 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** rule that an explainer may sketch a host's interface in the host's colours and type, drawn schematically (placeholder bars, no real data) so it reads as a drawing without a caption, with no Amendment action colour inside it, and with labels checked against the live client before ship. The ChatGPT colours are approximated until they are read from `@openai/apps-sdk-ui`.
 - **blocks:** the /connect walkthrough in voyager
 
+### `messaging.bio.x`: the @amendmentapp profile bio
+- **kind:** spec silent
+- **found:** refreshing the social covers (2026-12-19). `MESSAGING.md` has no bio entry for any network, and the X bio is public copy written by hand. The covers carry `messaging.home.eyebrow` and the `messaging.home.joined` heading, so the bio should come from the same decided entries, not be retyped.
+- **evidence:** Paper “Marketing Pages”, page “Social covers (2026-12-19)”: X header, LinkedIn profile banner, LinkedIn company cover. Exports in `~/Downloads/amendment-social-2026-12-19/`. The fan counts (47 U.S. Code sections, 30 public companies on H.R. 6644) were read from the live record on 2026-12-19.
+- **proposes:** `messaging.bio.x`: `messaging.headline` + the `messaging.home.joined` heading + “Nonpartisan.”: “Current, cited U.S. law and who lobbied on it. Every bill, tied to the law it changed and the money behind it. Nonpartisan.” (123 of 160 characters). Alternate, with the act: end on “Ask Claude through our MCP.” in place of “Nonpartisan.” (138). The website field takes amendment.app. Say whether Bluesky (@amendment.app) and Threads use the same line.
+- **blocks:** nothing; the live bio can change by hand meanwhile
+
 ## Parked: surfaces not being built
 
 Parked 2026-12-14 (Jason): Amendment isn’t running ballot or where-to-vote features, and the home rebuild removed the surfaces the rest were found on. These stay as written. Move one back to Open when its surface returns.
@@ -1093,6 +1124,152 @@ Parked 2026-12-14 (Jason): Amendment isn’t running ballot or where-to-vote fea
 - **decided (Jason, 2026-12-15):** move the site description off the category. Voyager PR #1042 ships `messaging.metaDescription`: “The U.S. Code, the C.F.R., most state codes and every bill in Congress, each federal section traced to the bill that changed it and who lobbied on it.” (150 characters, under the 155 limit), and `SITE_CONFIG.description` reads it.
 - **open for /ratify:** write it into MESSAGING.md as the replacement for `messaging.meta-description`, recounted against the limit. Also decided (Jason, 2026-12-15): `messaging.boilerplate.short` becomes the PR #1042 footer text, “Amendment traces every section of the U.S. Code and the C.F.R. to the bill that changed it, the roll calls that passed it and the companies that lobbied on it. Read it on the web, inside Claude or in your own product through our API. Its name is the right it builds on: anyone can petition their government here, alongside neighbors who want the same thing.” (the petition sentence added by Jason the same day, option A of three rendered in the footer at 1440 and 390; it nods to asks without an org pitch and names no recipient, so it holds across the January 1, 2027 switch from officials-elect to sitting officials). It drops the 2026-12-10 opening (“Amendment is a nonpartisan record of U.S. law.”) and the “never sells its members’ data” line; /ratify replaces the 2026-12-10 text with it.
 - **blocks:** nothing
+
+### A section intro beside its content: paired or centred
+- **kind:** spec silent.
+- **found:** voyager `/data` redesign (worktree `voyager-data-redesign`, branch `data-page-redesign`), `components/mcp/sales/McpSalesSections.tsx`. The approved boards (Paper “Marketing Pages”, aT31/aZQ2/a11PJ/a12Y3) set five section intros left-aligned beside their content from `lg`: cards, field, alerts, trust, FAQ. `measure.placement` centres a lone intro from `sm` and says nothing of an intro that shares its row.
+- **evidence:** renders of `/data` at 1440, light and dark; the paired intros sit in a 30rem left column, the content takes the rest.
+- **proposes:** `measure.placement`: an intro that shares its row with its content is left-aligned at every width; only a lone intro centres from `sm`.
+- **blocks:** nothing; `/data` ships as drawn.
+
+### The comparison matrix below `sm`
+- **kind:** spec silent.
+- **found:** voyager `/data`, `components/mcp/sales/CapabilityMatrix.tsx`. At 390 the board keeps all five columns (row name, Amendment, three vendor groups) and wraps the row names to three lines. No spec entry covers a comparison table on a phone.
+- **evidence:** 390 render: column heads fit with no padding (Amendment 86px, each vendor 60px); row names wrap to 3 lines in a 26% column.
+- **proposes:** a `components.comparison-matrix` entry: keep the columns below `sm`, head type `role-field-label`, the row name column takes the remainder; or stack each row as a card below `sm`. Decide by render.
+- **update (2026-12-16, `/pricing` design pass):** a third reading is drawn. Below the width where the columns fit, a select labelled “Plan” sits on the canvas above the card and the card shows one value column: label left, value right. Linear and Vercel ship this at 390 (rendered 2026-12-16). Against it, the four-column reading with the label on its own line: in a card at 390 each plan column is about 80px, “Professional” breaks mid-word at `role-metadata-sans` semibold and three “Coming soon” cells run together. Boards on Paper “Marketing Pages”: “Pricing — 390 · PROPOSAL design pass (2026-12-16)”, “Pricing — 390 dark · compare + questions”, “Pricing compare — 390 · ALTERNATIVE B four columns”. Also to decide: whether the select sticks under the navbar while the table is in view, and on which material.
+- **blocks:** nothing.
+
+### Third-party client marks in the install picker
+- **kind:** two readings.
+- **found:** voyager `/data`, `components/mcp/sales/ClientMarks.tsx` and `InstallPicker.tsx`. The board's segmented control carries each AI client's own mark: Claude, ChatGPT (Phosphor `OpenAiLogoIcon`), Cursor and VS Code (brand paths). The icon rule says Phosphor only; a client's mark is identity, like a jurisdiction flag, not an icon.
+- **evidence:** the picker at 390 and 1440; two of the four marks have no Phosphor glyph.
+- **proposes:** the icon rule names an exception: a third party's own mark, beside its name, where it identifies the product the reader must open.
+- **blocks:** nothing.
+
+### A second caps eyebrow inside a section
+- **kind:** spec silent.
+- **found:** voyager `/data`, trust section: the section eyebrow “Built not to guess” and, in the right column, a second `role-label-caps` eyebrow “What we hold” over the state-code map.
+- **evidence:** 1440 render: two caps eyebrows at one level, one per column.
+- **proposes:** either allow one eyebrow per column of a paired section, or demote the column's label to `role-ui-heading` sentence case (per the caps-overuse rule).
+- **blocks:** nothing.
+
+### The role for mono step tags in a figure
+- **kind:** spec silent.
+- **found:** voyager `/data` hero figure, `components/mcp/sales/RecordChain.tsx`: each step carries a tag such as “2 · neighbors · LOBBIES_ON” naming the connector call. Built with `role-code` in `--text-secondary`.
+- **evidence:** 390 render: the tags wrap to two lines in the narrow label columns.
+- **proposes:** name `role-code` (secondary ink) as the role for a tool or call name inside a figure label, or add a smaller code-caption role.
+- **blocks:** nothing.
+
+### A depicted host's own tertiary text and 4.5:1
+- **kind:** two readings.
+- **found:** voyager `/data`, the Claude windows (`ClaudeWindow.tsx`, `host-claude`): metadata in a depicted conversation takes the host's own secondary and tertiary values, which the contrast rule may or may not bind, since the window depicts another product.
+- **evidence:** the windows render on `--host-ground`; the brief puts metadata there on the host's secondary text.
+- **proposes:** state whether `a11y.contrast` binds text inside a depicted third-party surface. Recommendation: it binds; a depiction is still read on our page.
+- **blocks:** nothing.
+
+### A count-up on coverage figures
+- **kind:** unowned default.
+- **found:** voyager `/data` numbers row: `AnimatedCounter` climbs to each coverage figure, showing interim figures (“67,145”, “1.8M”) on the way. `motion.rules` says explanation motion never changes a record's values; it is silent on whether a coverage figure is a record.
+- **evidence:** a mid-climb render shows numbers the data never held.
+- **proposes:** decide whether coverage figures may count up; render the final frame and a mid-climb frame side by side and ask whether a screenshot of the second misquotes the data.
+- **blocks:** nothing.
+
+### Two chromes for a depicted Claude window
+- **kind:** production ahead.
+- **found:** voyager: `AmendmentChatDemo` (home page) draws a header bar with a hairline and no host ground; `ClaudeWindow` (`/data`) uses a plain label on `--host-ground`, per the `/data` brief.
+- **evidence:** both components in `components/mcp/sales/`.
+- **proposes:** one depicted-window chrome under `components`; fold the other into it.
+- **blocks:** nothing.
+
+### Underlined text in a depiction that cannot be pressed
+- **kind:** spec silent.
+- **found:** voyager `/data`, `DemoCard.tsx`: the ask-next line (“Who is affected by this bill?”) carries link styling, as on the real card, but does nothing in the depiction.
+- **evidence:** the card stage and the side-by-side at 1440.
+- **proposes:** depict it as plain text, or as the real card's chip without a link style.
+- **blocks:** nothing.
+
+### Does the hero take section-y above itself
+- **kind:** unowned default.
+- **found:** voyager `/data`: the hero sits 48px under the navbar at 390 and 96px at 1440. The sections below take 64 and 128. `spacing.rhythm.section-y-is-one-gap` says a section takes its rhythm above itself, and doesn't say whether the first section under the header counts.
+- **evidence:** design-reviewer renders of `/data` at 390 and 1440, 2026-12-15.
+- **proposes:** render the hero top at 48/96 against 64/128 at 390 and 1440, and say whether the header-to-hero gap is section-y.
+- **blocks:** nothing.
+
+### Where a page note after the last section sits
+- **kind:** unowned default.
+- **found:** voyager `/data`: `McpFooterNote` (the recording date and the coverage as-of date) follows the close's 128px bottom gap and leaves 48px to the footer. So the last section's rhythm falls between the close and the note, not before the footer.
+- **evidence:** design-reviewer renders of `/data` at 390 and 1440, 2026-12-15.
+- **proposes:** either the note belongs to the footer (it takes the rhythm above it and none below) or to the last section (it moves inside the close). Render both at 390 and 1440.
+- **blocks:** nothing.
+
+### The gap between a hero heading and its lede
+- **kind:** unowned default.
+- **found:** voyager `/pricing` sets 4px (`mb-1`) between its `role-display-hero` and the lede. `/data` sets 24px, `/connect` 20px, home 24 to 32px. With the hero at 60px from `typography.roles.display-hero`, pricing's lede sits 4px under the descenders. No spec key names this gap.
+- **evidence:** design-reviewer renders of `/pricing` at 1440, light and dark, 2026-12-15.
+- **proposes:** one hero-to-lede gap for every page. Render 4px against 24px at 390 and 1440.
+- **blocks:** nothing.
+
+### A section heading in a narrow column
+- **kind:** spec gap.
+- **found:** `typography.roles.display-section.marketing-size` tracks the viewport, not the column. In voyager `/organizations` “Why it grows” (a 340px column at 1440), the 40px heading runs five lines and its first line is one word, “Every”. `wrap: balance` only governs the last line.
+- **evidence:** design-reviewer renders of `/organizations` at 1440, 2026-12-15.
+- **proposes:** either the clamp reads the container (`cqi` in place of `vw`), or a paired intro column takes the product size. Render 40px against 28px in that column.
+- **blocks:** nothing.
+
+### A heading inside a chat answer
+- **kind:** spec gap.
+- **found:** voyager's markdown renderer sets a streamed answer's `#` in `role-display-hero`. With the hero at `clamp(2rem, 4.5vw, 3.75rem)` it renders 60px at 1440, 2.5 times the `##` beneath it. `typography.roles` says display-hero is “for a page that leads with a hero”; a chat answer is not one.
+- **evidence:** the `MarkdownRenderer` Headers story at 1440, 2026-12-15.
+- **proposes:** a markdown `#` takes `role-display-section` and `##` steps down to `role-display-minor`, or `#` keeps the hero rung. Render both in a conversation at 390 and 1440.
+- **blocks:** the hero rung's clamp reaching conversations.
+
+### A rule that opens a section
+- **kind:** spec silent.
+- **found:** voyager `/pricing` (worktree `voyager-pricing-shared`), `components/home/marketing-section.tsx` `RhythmSection` and `SectionHead`. Three left-aligned sections follow each other on one ground. Each one ends in `--text-secondary` sans text and the next opens with a `role-label-caps` eyebrow in the same ink on the same edge, so the heading reads as the end of the section above. `spacing.rhythm` sets the gap between sections and names no mark inside it. `/data` and `/organizations` separate sections by alternating alignment or a band; `/pricing` has neither.
+- **evidence:** Paper “Marketing Pages”, board “Section heads — DECISION A spacing only vs B ruled · 1440 and 390”: today, A (the gap alone, with the conformance fixes) and B (a `--border-subtle` hairline inside the same gap). Full pages: “Pricing — 1440 · PROPOSAL design pass (2026-12-16)” and its 390 and dark boards. At 390 the gap is `section-y` mobile and A still reads as continuous; design-reviewer picked B on 2026-12-16.
+- **proposes:** `spacing.rhythm`: a section that follows another on the same ground with the same alignment opens with a `--border-subtle` hairline the width of the content column. The hairline sits inside section-y and adds no height: the larger share of the gap above it, the smaller below. A band, the hero and the first section under it take none.
+- **blocks:** nothing; the conformance fixes ship without it.
+
+### A comparison matrix with grouped rows
+- **kind:** spec silent.
+- **found:** voyager `/pricing`, `components/pricing/PlanComparison.tsx`. `components.table` describes a record table: a row's title is `role-ui-heading`, its other cells `role-metadata-sans`. A plan matrix has group rows over feature rows that carry a note, and cells that hold a figure, a mark or a word. Production sets the group title in `role-metadata-sans`, smaller than the `role-body` rows it heads.
+- **evidence:** Paper “Marketing Pages”, “Pricing — 1440 · PROPOSAL design pass (2026-12-16)” and “Pricing — 1440 dark · compare + questions”.
+- **proposes:** in a matrix, the group row takes `role-ui-heading`; a feature row's label takes `role-body` with its note in `role-metadata-sans`; a figure takes `role-body` at `--sans-semibold` with tabular numerals, and any qualifier before it takes `role-metadata-sans`; a mark takes `--text-primary` when present and `--text-secondary` when absent. Column heads stay as `components.table` has them.
+- **blocks:** nothing.
+
+### A column that repeats another column
+- **kind:** spec silent.
+- **found:** voyager `/pricing`, `components/pricing/PlanComparison.tsx`. When one plan's column matches another's in every row of a group, the code prints one merged cell, “Same as Professional”. Not live yet.
+- **evidence:** Paper “Marketing Pages”, “Pricing compare — STATE Data matches Professional · 1440” and “… · 390”. At 1440 the merged cell stops that column's row hairlines; design-reviewer read it as a blank. At 390 it is one row in `--text-secondary` under the group title.
+- **proposes:** render the merged cell against printing the values again, both widths. If the merge holds: one cell spanning the group, text centred in `role-metadata-sans`; in the one-column form, one row in `--text-secondary`.
+- **blocks:** nothing.
+
+### A callout with no lead above it
+- **kind:** spec gap.
+- **found:** voyager home's close, “Here for your own district? …”, is the example `typography.roles.body-lead.callout` gives, and the callout takes `--text-primary` “under the lead”. On home no lead sits above it: the paragraph is the section's lede and the callout at once, and it renders in secondary ink.
+- **evidence:** design-reviewer renders of `/` at 390 and 1440, light and dark, 2026-12-16.
+- **proposes:** a callout that is also the only lede takes primary ink, or stays secondary as a lede. Render both, both schemes, 390 and 1440.
+- **blocks:** nothing.
+
+### The boilerplate and tagline trail the record-led headline
+- **kind:** spec behind (MESSAGING.md). Jason, 2026-12-16: “the messaging boilerplate must be stale.”
+- **found:** filling the Amendment LinkedIn page (tagline ≤120 chars, overview ≤2,000), the only decided text that fits is `messaging.boilerplate.short` (2026-12-10) and `messaging.headline`. Against the newer decisions:
+  - `boilerplate.short` names only “the U.S. Code and the C.F.R.”; `messaging.lede` (revised v2026.12.12) adds “most state codes”.
+  - `boilerplate.short` ends “Amendment never sells its members’ data”. “Members” comes from the network framing; the record-led homepage pitches no membership.
+  - `boilerplate.short` says “Every section … traces to the bill that changed it”. The lede limits the traces to federal sections; nobody has measured whether *every* federal section has a traced bill.
+  - The long boilerplate draft still carries the ballot line and the “permissioned civic network” category (already flagged Open in MESSAGING.md).
+  - `messaging.tagline` “Ask together. Amend the law.” (2026-11-05) predates the 2026-11-23 record-led headline; the Headline section's Open line already names a replacement candidate, “Cite the law. See who lobbied on it.”
+- **evidence:** Amendment `get_coverage` on 2026-12-16 lists parsed state statute codes in every state but Tennessee (Tennessee holds only regulations and its constitution), some partial, matching the lede's “most”. On the live LinkedIn page the tagline reads “Legislative data, and the tools to act on it.” and the overview reads “tracks 281,986 bills across 57 jurisdictions, from Congress to city councils … take a position, publish an ask … endorse, and fundraise”. Neither text comes from MESSAGING.md.
+- **proposes:** one decision for Jason, with options set side by side: (a) a refreshed `boilerplate.short` that tracks `messaging.lede` (state codes, the federal-only traces, a data line without “members”); (b) a refreshed long boilerplate, or retire it; (c) a tagline that replaces “Ask together. Amend the law.” or confirms it. Then add a `messaging.profile` entry for third-party profiles (LinkedIn, Crunchbase, ChatGPT Business Hub): a ≤120-char tagline plus an overview that cites (a), so every profile quotes one decided source.
+- **blocks:** the Amendment LinkedIn page copy (social agent) and the ChatGPT Business Hub profile.
+
+### The data-sale sentence is a mandatory rule, not a draft line
+- **kind:** spec behind (MESSAGING.md). Mandatory copy rule, 2026-12-15.
+- **found:** voyager `lib/messaging.ts` `boilerplate.long` (read by llms.txt) now ends “No one’s name or contact information is sold or shared without their consent.” in place of “Amendment never sells its members’ data.” (diligence-fixes branch). The long draft in MESSAGING.md (`messaging.boilerplate.long`, the **Draft:** line) still carries the old sentence; a `/ratify` sync from it would bring the old sentence back.
+- **evidence:** MESSAGING.md `boilerplate.long` Draft line; voyager `lib/messaging.ts` carries a pending-`/ratify` TODO on `long`.
+- **proposes:** write the sentence into MESSAGING.md as a mandatory rule: any copy that speaks to data use says “No one’s name or contact information is sold or shared without their consent.” verbatim, and “never sells its members’ data” is retired everywhere. Replace it in the long draft. Folds into the boilerplate refresh entry above.
+- **blocks:** nothing; voyager already ships the new sentence.
 
 ## Needs a person — cannot close from inside the toolchain
 

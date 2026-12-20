@@ -915,7 +915,22 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **found:** `preview/connect-setup-motion.html`. The /connect walkthrough draws each client's own setup screens: Claude's settings and connector dialog, a Claude Code terminal, and ChatGPT's plugin form. A cursor clicks through them in step with the rail. Each window takes its host's colours and type. Its placeholder bars and bare controls mark it as a drawing; it carries no caption. Governance, “Conversation hosts”, covers an Amendment card inside a host. It does not cover us drawing the host's own interface. The depicted consent dialog's Approve is a neutral `--host-text-primary` plate, not `color.action`, because a pictured button can't be pressed.
 - **evidence:** `?client=claude|code|chatgpt&step=0..3`, 1440 and 390 (in a 390px iframe), both schemes. A live run at 1440 holds a 27-second loop that pauses on hover, focus or the control. Under reduced motion it doesn't autoplay, and a tapped step cuts to its frame.
 - **proposes:** rule that an explainer may sketch a host's interface in the host's colours and type, drawn schematically (placeholder bars, no real data) so it reads as a drawing without a caption, with no Amendment action colour inside it, and with labels checked against the live client before ship. The ChatGPT colours are approximated until they are read from `@openai/apps-sdk-ui`.
+- **decided (Jason, 2026-12-15):** the windows abstract how each host works; they need not match the host exactly. Host colours are approximate and need no verification against the live apps.
 - **blocks:** the /connect walkthrough in voyager
+
+### A disclosure's hover tints the whole item
+- **kind:** spec silent
+- **found:** `preview/connect-setup-motion.html`, troubleshooting. When an item was open, the hover band on its question ended exactly where the answer began, so the answer sat against the band's edge.
+- **decided (Jason, 2026-12-15):** reading A of three drawn readings (`?trouble=open-hover`). Hover tints the item as one unit: closed, that is the question; open, the question and its answer together. The rejected readings were ink only, with an underline and no band (it read as a link), and an inset rounded band (each row read as a button).
+- **proposes:** a hover rule for disclosure lists (`<details>` and accordions): the hover ground goes on the item, never on the summary alone.
+- **blocks:** nothing; voyager #1045 adopts it.
+
+### A control's label is the verb a press performs
+- **kind:** spec silent
+- **found:** `preview/connect-setup-motion.html`, the walkthrough's play control. The held state was labelled "Paused" beside a running "Pause": the same verb, so the two are hard to tell apart, and a screen reader hears a state where it expects an action.
+- **decided (Jason, 2026-12-15):** the label names what pressing it will do: Play, Pause, Resume. A state is said elsewhere (the held note), never on the button. A button whose label changes carries no `aria-pressed`, or it is read twice.
+- **proposes:** a labelling rule for toggle and media controls: the visible label and accessible name are the action, not the state.
+- **blocks:** nothing; voyager #1045 already ships "Resume".
 
 ## Parked: surfaces not being built
 

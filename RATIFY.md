@@ -917,6 +917,108 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** rule that an explainer may sketch a host's interface in the host's colours and type, drawn schematically (placeholder bars, no real data) so it reads as a drawing without a caption, with no Amendment action colour inside it, and with labels checked against the live client before ship. The ChatGPT colours are approximated until they are read from `@openai/apps-sdk-ui`.
 - **blocks:** the /connect walkthrough in voyager
 
+### The trace claim is false as written, in five messaging entries
+- **kind:** two readings, now measured (`MESSAGING.md` Boilerplate, “Unmeasured”)
+- **found:** `messaging.boilerplate.short` and `.reference` say Amendment “traces every section of the U.S. Code and the C.F.R. to the bill that changed it, the roll calls that passed it and the companies that lobbied on it.” `messaging.lede` and `messaging.boilerplate.long` say the same of “each federal section”, and `messaging.meta-description` claims the bill and the lobbying. They render in the home hero, the `/data` hero, both footers, search snippets and structured data; `llms.txt` carries the long boilerplate.
+- **evidence:** live record, 2026-12-22. Samples, not a census.
+  - **U.S. Code:** 3 of 40 sampled sections (31 titles) link an enacted bill; 35 of the other 37 link only a public law. A separate sample of 77 sections linked no enacted bill. The only federal bills held are the 119th Congress’s, so a section last changed by an earlier law has no bill to link.
+  - **C.F.R.:** 0 of 44 sampled sections (24 titles) link a bill. All 44 cite the Federal Register in their source note; 2 link the rule itself.
+  - **Roll calls:** 96 of the 166 enacted bills held have none recorded. The 8 checked by hand passed by voice vote or unanimous consent.
+  - **Companies:** 14 of 33 sampled U.S. Code sections have no linked company.
+  - **What holds:** the other direction. An enacted bill lists code sections it amends, its roll calls where there were any, and lobbying on it.
+- **proposes:** start from the bill, and drop “every” and “each”.
+  - `messaging.lede`: “The U.S. Code, the C.F.R., most state codes and the bills in Congress and all 50 states. See which laws changed a section of the U.S. Code, which bills in Congress would amend it and which companies lobbied on those bills. Inside Claude or your product, through the MCP or the API.”
+  - `messaging.boilerplate.short` and `.reference`, first sentence: “Amendment holds the U.S. Code and the C.F.R., and ties bills in Congress to the code they amend, the votes members cast and the companies that lobbied on them.”
+  - `messaging.boilerplate.long`, second sentence: “It holds the U.S. Code, the C.F.R., most state codes and the bills in Congress and all 50 states, and ties bills in Congress to the code they amend, the votes members cast and the companies that lobbied on them.”
+  - `messaging.meta-description`: “The U.S. Code, the C.F.R., most state codes and bills from Congress and all 50 states, with the code federal bills amend and who lobbied on them.” (145 characters.) It also adds the state bills the current line leaves out.
+  - Delete the “Unmeasured” note, and the 2026-12-10 note’s sentence explaining why the traces sentence says federal.
+- **blocks:** nothing technically; the false sentence is in voyager #1058 and #1059, both open
+
+### “Every bill” and “every company” in the joined section and the social bio
+- **kind:** two readings, now measured (`messaging.home.joined`, `messaging.bio.social`)
+- **found:** the heading says “Every bill, tied to the law it changed and the money behind it.” The lede says one bill shows “every section of code it amended and every company that lobbied on it.” `messaging.bio.social` repeats the heading.
+- **evidence:** live record, 2026-12-22. State bills have no lobbying data (it is federal LDA), and a bill that isn’t enacted has changed no law. On seven enacted bills, the company list counts only clients linked to an SEC filer: H.R. 1 shows 500 and leaves out 2,166 trade groups, nonprofits and private firms; H.R. 1190 shows none and leaves out 2. H.R. 1’s section list read 200 of 218 law units.
+- **proposes:**
+  - heading: “One bill, the law it changes and the money behind it.”
+  - lede, last sentence: “We join them, so one bill shows the code it amends and the companies that lobbied on it.”
+  - `messaging.bio.social`: “Current, cited U.S. law and who lobbied on it. One bill, the law it changes and the money behind it. Nonpartisan.” (113 of X’s 160.)
+- **blocks:** nothing
+- **decide with:** the trace claim, above
+
+### “Who lobbied on it” is most of what each surface says
+- **kind:** spec silent (which entry owns the lobbying line)
+- **found:** the join to lobbying is the point of `messaging.home.eyebrow`, `.headline`, `.lede`, `.home.joined` (heading and lede), `.benefit.legal-data`, `.tagline`, `.profile.tagline`, `.bio.social`, `.meta-description` and all three boilerplates. A reader scrolling the home page meets it in the hero three times, in the joined section twice, and in the readers section twice. What a team would do with it is said once, in copy with no key.
+- **evidence:** `RecordHomeSections.tsx` at voyager 201d7b42.
+- **proposes:** the repetition across separate surfaces is right: a profile, a snippet and a tab title are each read alone. On one page, each section says one thing. The hero owns the lobbying line, the joined section shows it, and the readers section moves to the job (next entry).
+- **blocks:** nothing
+
+### The home page and `/data` open their pitch with the same two lines
+- **kind:** spec silent; new evidence for “The Data & MCP hero” above
+- **found:** `messaging.benefit.legal-data` heads the home page’s readers section and the `/data` hero. `messaging.lede` sits under the home hero and the `/data` hero. The home hero’s “Connect the MCP” opens `/data`, so a buyer who clicks it lands on two lines the home page already carries.
+- **evidence:** `RecordHomeSections.tsx` and `McpSalesSections.tsx` at voyager 201d7b42.
+- **proposes:** `/data` keeps `messaging.benefit.legal-data` as its hero, which settles the entry above in favour of the benefit. The home readers section gets its own key, `messaging.home.readers`:
+  - eyebrow, as shipped: “For legal and AI teams”
+  - title: “Ask Claude about a bill. Get the answer with its source.”
+  - lede, from the shipped line: “Connect the Amendment MCP. Ask about a bill or a section of code and get its stage, what it changes and who lobbied, with sources.”
+  - `/data` gets a lede of its own, `messaging.data.lede`: “Connect it to Claude, or build on the API. Your agent looks up the section, the bill or the filing, and cites it.”
+- **blocks:** nothing
+
+### The category in Positioning and the category the copy states
+- **kind:** two readings (`MESSAGING.md` Positioning)
+- **found:** Positioning decides “a nonpartisan, permissioned civic network” with `legal-data` inside it. `messaging.boilerplate.long`, the press and profile overview, opens “Amendment is legal data with the money attached.” The 2026-12-19 ruling says only that the home page names no category. The positioning statement opens “For organizations and the people they move”, and the home page carries no `organizations` pitch. Voyager declares `messaging.category` and nothing reads it.
+- **evidence:** `MESSAGING.md` Positioning, Headline and Boilerplate at v2026.12.19; `lib/messaging.ts` at voyager 201d7b42. No buyer evidence for either category was reviewed.
+- **proposes:** one of
+  1. Keep the network as the category and say in Positioning that it is internal: public copy describes the record until the organizations page relaunches. Name the evidence that triggers the existing **Revisit**. (Recommended: the 2027 organizations bet stands and nothing measured has overturned it.)
+  2. Make legal data the category, and the network a use of it. Positioning, the statement and the elevator pitch are then rewritten.
+- **blocks:** the dinner-party and elevator entry below
+
+### The spoken pitches describe a different product from the site
+- **kind:** spec silent (undecided drafts in Tactical)
+- **found:** both dinner-party lines are about asking candidates. The elevator pitch opens on Resistbot letters and reaches cited law in its last sentence. Someone who hears either and opens the site finds legal data.
+- **proposes:** a dinner-party statement that covers both: “You can look up a bill and see what law it would change and which companies lobbied on it. And if you want a say, you and your neighbors can ask for something together.” Leave the elevator pitch to the fundraiser agent, marked investor-only, and settle it with the category entry above.
+- **blocks:** nothing
+
+### “Petition” in the boilerplates, against the Words table
+- **kind:** two readings (`MESSAGING.md` Words, ask row)
+- **found:** Words bans “petition” except when “quoting the First Amendment’s own text”. `messaging.boilerplate.short` says “anyone can petition their government here” and `.long` says “Anyone can also petition their government here”. Neither is a quotation. Both were decided after the row.
+- **proposes:** one of
+  1. Widen the exception: “petition” as a verb, for the right to petition the government; never as a noun for an ask. (Recommended: the row’s reason, “a petition is a count”, is about the noun, and the short line explains the name.)
+  2. Change both to “ask their government”.
+- **blocks:** nothing
+
+### “In use” notes and superseded copy that no longer describe anything live
+- **kind:** production ahead (stale record in `MESSAGING.md`)
+- **found:** an agent that greps the file for current copy finds these first:
+  - **Audiences:** “the homepage speaks only to `constituents`”; “No public surface does that yet”; the 2026-11-05 and 2026-11-23 homepage orders, both superseded by 2026-12-09.
+  - **Value propositions:** “(live homepage)” on the `constituents` row; the co-sign and races counters credited to the homepage. The `legal-data` row’s “every U.S. legislature” and the proof point “every legislature plus statutes and regulations” read as complete, while Headline says a state code is missing.
+  - **Vision:** “the homepage hero compresses it”.
+  - **Tagline:** the “In use” line, the “Decided for now” line and the superseded line.
+  - **Headline:** the “In use” and “Conflict” lines; the superseded 2026-11-05 headline; the 2026-11-23 and 2026-12-10 wordings of `messaging.lede`, both marked decided.
+  - **Benefits:** the five “Live homepage section heads, as shipped”.
+  - **Boilerplate and Meta description:** the “In use” and superseded lines.
+  - **Status paragraph:** lists the boilerplate as an undecided draft.
+  - **Open questions:** seven of the eight are closed.
+- **evidence:** `app/(home)/page.tsx` and `RecordHomeSections.tsx` at voyager 201d7b42 render none of it. The old home survives only at `/homepage`, which is noindex.
+- **proposes:** treat `MESSAGING.md` as the entry points are treated: a retirement is a deletion, and the history goes to `CHANGELOG.md`. Each section keeps its current copy, key, date and any live constraint. Keep the brand hold under Tagline and the one open question.
+- **blocks:** nothing
+
+### Page heads and section copy on `/data` with no key
+- **kind:** spec silent (what `MESSAGING.md` covers)
+- **found:** `/data` ships an eyebrow, “Amendment for legal and AI teams”, and section heads that no entry holds, among them “Jobs that take three vendors today, in one flow.” and “The mistakes a model makes reading web pages, closed off in the data.” Both are claims about competitors or models, and `MESSAGING.md` holds neither the line nor its evidence. “How this file is used” says code cites the entry, never the words, and doesn’t say where that stops.
+- **evidence:** `McpSalesSections.tsx` at voyager 201d7b42.
+- **proposes:** key copy that appears on more than one surface, or that makes a claim about Amendment, a competitor or a model. A section head that only labels what is under it stays in code. By that test, `messaging.data.eyebrow` and the two claims above get keys, and each claim names its evidence.
+- **blocks:** nothing
+
+### The individuals callout’s link doesn’t go where its body points
+- **kind:** two readings (`messaging.individuals`)
+- **found:** the body says “See what your neighbors are asking, co-sign what you agree with, and hear when the bill or official you follow moves.” The link, “Follow a bill or an official, free.”, opens the bills index, which shows no asks. The spec’s link ends in a period; voyager ships it without one.
+- **evidence:** `RecordHomeSections.tsx` and `lib/messaging.ts` at voyager 201d7b42.
+- **proposes:** one of
+  1. Keep the link and add a second to `/asks`: “See what your neighbors are asking”. (Recommended: it keeps the free follow path decided 2026-12-09 and gives the title’s “Ask together” somewhere to go. The sentence “It is the home page’s one free path” is then deleted.)
+  2. Keep the one link and trim the body to it: “Here for your own district? Follow a bill or an official and hear when it moves.”
+  - Either way, a link label takes no closing period.
+- **blocks:** nothing
+
 ## Parked: surfaces not being built
 
 Parked 2026-12-14 (Jason): Amendment isn’t running ballot or where-to-vote features, and the home rebuild removed the surfaces the rest were found on. These stay as written. Move one back to Open when its surface returns.

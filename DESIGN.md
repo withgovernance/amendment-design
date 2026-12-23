@@ -3,7 +3,7 @@
 # PROVENANCE — check this before citing anything below.
 #
 # canonical-repo: withgovernance/amendment-design
-# spec-version:   v2026.12.19
+# spec-version:   v2026.12.23
 # authored-in:    Claude Design project 151c8ef0-0bee-488c-a286-bb4aeda9470b
 #
 # This file has TWO homes, which is the condition that produced every drift in
@@ -104,8 +104,31 @@ color:
     1440 and 4.78:1 at 390; dark 5.95:1 and 6.11:1. The margin over 4.5:1 is
     narrow, so ANY change to the aurora band or to material-thin's opacity
     re-measures this before it ships. The carve-out is this one token: every
-    other coloured ink still needs --canvas in the band. A material thinner
-    than material-thin re-opens the question.
+    other coloured ink still needs --canvas in the band, except
+    --ink-eyebrow at its one site (eyebrow-ink-is-one-site). A material
+    thinner than material-thin re-opens the question.
+  eyebrow-ink-is-one-site: >-
+    RATIFIED 2026-12-23, decided by Jason from preview/marketing-prose.html
+    (?eb=secondary against ?eb=blue, both schemes, 390 and 1440). The
+    section-divider eyebrow on a marketing page takes --ink-eyebrow, a
+    blue-indigo with its own dark value. It makes a long page scannable:
+    the eye finds each section's start without reading the headings. IT IS
+    LICENSED ON THE BARE AURORA, the second carve-out from
+    ink-needs-an-opaque-ground. MEASURED on a browser render of the band
+    alone, page content hidden, worst pixel on a 4px grid: DARK binds at
+    5.28:1 at 1440 and 5.34:1 at 390; light 5.69:1 and 5.72:1. It clears
+    the band by more than --text-secondary does on the same pixels. Any
+    change to the aurora re-measures it. WHY BLUE AND NOT GREEN: green ink
+    means "this happened", so a green eyebrow read as a claim about its
+    section (v2026.12.10.4). Blue carries no status meaning in this
+    palette, and its hue sits inside the Blue Hour. ONE SITE: the
+    section-divider eyebrow on a marketing page (registers.marketing-is-
+    outside-the-table). It is not a link, a nav state, a status stamp, a
+    numeral, a tag, a year or a stroke, and product rooms keep
+    role-label-caps' own --text-secondary. A second site is a ratification.
+    THE STYLESHEET'S HOOK: [data-register="marketing"]
+    .role-label-caps.eyebrow-section. Consumers take the class, never the
+    colour.
   ink-ground-is-a-placement: >-
     RATIFIED 2026-08-28. ON THE LIVE CANVAS, CONTRAST IS A FUNCTION OF WHERE
     THE ELEMENT SITS, NOT OF THE TOKEN PAIR. The canvas carries the aurora,
@@ -298,8 +321,9 @@ color:
       material and does not depend on hue separation. Anything carrying a
       semantic hue as text — status, error, success, a stamp, a count —
       needs an opaque plate, and inside the aurora band it needs one
-      regardless of scheme. ONE EXCEPTION, measured: --ink-success on
-      material-thin or thicker (green-ink-is-one-token).
+      regardless of scheme. TWO EXCEPTIONS, each measured: --ink-success on
+      material-thin or thicker (green-ink-is-one-token), and --ink-eyebrow
+      at its one site, on the bare band (eyebrow-ink-is-one-site).
       This is trap 3 collecting: the rule had no specimen, so it was wrong
       somewhere, and it was wrong exactly where it was most confidently
       cited.
@@ -1573,6 +1597,25 @@ typography:
         another reader. Not role-body: at body size under the lead it read
         as fine print. RATIFIED 2026-12-12, decided by Jason from both,
         both schemes, 390 and 1440.
+    body-prose:
+      family: sans
+      fontVariationSettings: '"wdth" 104'   # --sans-body
+      size: "clamp(1.125rem, 3.125vw, 1.25rem)"   # body-lead's clamp
+      weight: 400           # --sans-normal
+      lineHeight: 1.625     # body-serif's leading
+      measure: measure.lead  # in the role, with text-wrap: pretty
+      color: text-primary
+      use: >-
+        THE PARAGRAPHS AFTER A role-body-lead ON A MARKETING CANVAS
+        (RATIFIED 2026-12-23, decided by Jason from preview/marketing-prose.html,
+        ?p=body, ?p=callout and ?p=prose, both schemes, 390 and 1440). Argued,
+        multi-paragraph prose had no role and fell to role-body, which is
+        product text and read as fine print under the lede. The callout form
+        (body-lead in --text-primary) was rendered and passed over: at light
+        weight and 1.5 leading it reads thin over several paragraphs. The
+        lede keeps its own role, light and secondary, and reads as a
+        standfirst over the prose. Inside a container, paragraphs take
+        role-body, as a container's lede does.
     body:
       family: sans
       size: 1rem
@@ -3818,13 +3861,15 @@ registers:
     ("10% of every credit…") takes --text-primary at --sans-semibold, the
     same as the pay terms beside it. Contrast did not decide this, because
     both inks clear 4.5:1 on the band; meaning did.
-    EYEBROWS TAKE ONE INK, role-label-caps's own --text-secondary, on every
-    marketing page (RATIFIED 2026-12-10, decided by Jason from
-    preview/eyebrow-inks.html, both schemes, 390 and 1440). Rendered mixed,
-    a green eyebrow in one of two panels read as a claim that its panel was
-    the crowd's, and a green section eyebrow on the bare band is coloured
-    ink on the aurora (ink-needs-an-opaque-ground). One neutral ink removes
-    both failures and costs nothing an eyebrow needs to say.
+    EYEBROWS TAKE ONE INK ON A PAGE, and it is never green (RATIFIED
+    2026-12-10 from preview/eyebrow-inks.html; ink amended 2026-12-23 from
+    preview/marketing-prose.html, both decided by Jason in both schemes at
+    390 and 1440). A section-divider eyebrow takes --ink-eyebrow
+    (color.eyebrow-ink-is-one-site). An eyebrow inside a panel or card is
+    not a section divider and keeps role-label-caps' --text-secondary.
+    Rendered mixed, a green eyebrow in one of two panels read as a claim
+    that its panel was the crowd's. Blue makes no claim, and it is measured
+    on the band.
   live:
     rooms: [reading-room, commons]
     material: material-thin
@@ -4017,8 +4062,9 @@ profiles:
         text at reading size, which is the failure this avoids.
         IT LIVES HERE, NOT IN colors_and_type.css, for the same reason
         `viewport` does: a hex in the token file is a hex someone will use
-        on the aurora. The product has no blue and should not acquire one by
-        way of the email profile.
+        on the aurora. The product's one blue is --ink-eyebrow, at one site
+        (color.eyebrow-ink-is-one-site). This link blue is a different value
+        for a different job and does not leave the email profile.
         BLUE IS FOR A LINK THE READER MUST FIND, NOT EVERY LINK —
         RATIFIED 2026-09-10, narrowing the rule above rather than
         contradicting it. "A reader decides what is clickable from colour

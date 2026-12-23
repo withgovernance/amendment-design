@@ -95,7 +95,7 @@ Not guidance: [`proposed/`](./proposed/) (an unratified draft), `github.md` (a d
 - **Momentum green** (`--color-action*`; `--color-momentum` aliases it) is every action and the crowd, one colour. Its label is ink, `--color-action-label`; flat, never a gradient; the same in both schemes (`color.action.label-rule`). Every action plate takes a 1px `--color-action-active` ring (`components.button-cta.ring`).
 - **The fill rule.** A green plate is a control; green ink is a report. Meters, ribbons and map fills are exempt (`color.action.fill-rule`): they climb the ribbon ladder and turn momentum green when the threshold is reached (`color.action.climbing-is-slate-threshold-is-green`). A tint is never a plate; status is ink on neutral material (`color.action.tint-is-not-a-plate`).
 - **Semantic inks are pairs:** the base token on light, its `-soft` counterpart inverted (`color.ink-switch-is-palette-wide`). Green ink is `--ink-success`, one token for both schemes; action green as text is forbidden (`color.action.fill-rule-which-green`, `color.green-ink-is-one-token`). A green tint under green ink caps at 10%.
-- **Coloured ink needs an opaque ground** (`--canvas`), not glass (`color.ink-needs-an-opaque-ground`). The one exception is `--ink-success` on `material-thin` or thicker (`color.green-ink-is-one-token`). A contrast figure names its position (`color.ink-ground-is-a-placement`).
+- **Coloured ink needs an opaque ground** (`--canvas`), not glass (`color.ink-needs-an-opaque-ground`). Two exceptions: `--ink-success` on `material-thin` or thicker (`color.green-ink-is-one-token`), and `--ink-eyebrow` on a marketing page's section-divider eyebrow, through the `eyebrow-section` class (`color.eyebrow-ink-is-one-site`). A contrast figure names its position (`color.ink-ground-is-a-placement`).
 - **The seal** is a blind emboss, `.seal-emboss`: no colour, issued artifacts only, on paper (`color.seal`).
 - **Slate Blue** (`--color-functional*`): focus, progress, icon-button hover. Never brand meaning.
 - **Semantic** `--color-success`, `--color-warning`, `--color-danger`: conventional only. No red but danger, no amber but warning, no violet, pink or magenta.
@@ -116,7 +116,7 @@ Not guidance: [`proposed/`](./proposed/) (an unratified draft), `github.md` (a d
 |---|---|
 | `role-display-hero` · `-section` · `-minor` | Serif canvas headings, by outline depth |
 | `role-ui-heading` | Sans heading inside a container |
-| `role-body` · `role-body-serif` · `role-body-lead` · `role-lede` | Body text; the newcomer’s lede |
+| `role-body` · `role-body-serif` · `role-body-lead` · `role-body-prose` · `role-lede` | Body text; marketing prose under the lead; the newcomer’s lede |
 | `role-label-caps` | Chrome label: the section divider and the status stamp only (`typography.chrome-sites-are-closed`) |
 | `role-designation` | Bill slug or jurisdiction code, leading a row or trailing a line |
 | `role-calendar-month` | The month over a calendar tile’s day numeral |

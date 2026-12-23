@@ -1297,6 +1297,34 @@ Parked 2026-12-14 (Jason): Amendment isn’t running ballot or where-to-vote fea
 - **proposes:** a callout that is also the only lede takes primary ink, or stays secondary as a lede. Render both, both schemes, 390 and 1440.
 - **blocks:** nothing.
 
+### Is the hero eyebrow a section divider
+- **kind:** unowned default (design-reviewer, v2026.12.23)
+- **found:** `color.eyebrow-ink-is-one-site` names “the section-divider eyebrow on a marketing page”. `preview/marketing-prose.html` gives `--ink-eyebrow` to the eyebrow over `role-display-hero` (`messaging.home.eyebrow`) as well. The spec doesn’t say whether the hero’s eyebrow counts.
+- **evidence:** `preview/marketing-prose.html`, both schemes, 390 and 1440. The specimen chose.
+- **proposes:** render the hero eyebrow in `--ink-eyebrow` and in `--text-secondary`, under ratified section eyebrows, both schemes, 390 and 1440. Then rule.
+- **blocks:** nothing; voyager can add `eyebrow-section` to section dividers first.
+
+### `--ink-eyebrow` under prefers-contrast: more
+- **kind:** unowned default (design-reviewer, v2026.12.23)
+- **found:** the `prefers-contrast: more` block in `colors_and_type.css` raises `--text-secondary` and leaves `--ink-eyebrow` alone. The ruling’s argument, that the eyebrow clears the band by more than `--text-secondary` does, may reverse for a reader who asked for more contrast.
+- **evidence:** not yet measured.
+- **proposes:** measure `--ink-eyebrow` against the raised `--text-secondary` on the same bare-band pixels, both schemes, under emulated `prefers-contrast: more`. Then either the eyebrow takes a stronger value there or it falls back to `--text-secondary`.
+- **blocks:** nothing.
+
+### The gap between `role-body-prose` paragraphs
+- **kind:** unowned default (design-reviewer, v2026.12.23)
+- **found:** `typography.roles.body-prose` gives leading and measure but no paragraph gap, and no gap from the lead to the first paragraph. The specimen uses `1em` and `--space-6`, so every consumer will choose its own.
+- **evidence:** `preview/marketing-prose.html`.
+- **proposes:** render `1em` against a `--space-*` step between paragraphs, and the lead-to-prose gap, at 390 and 1440. Write the winner into the role.
+- **blocks:** nothing.
+
+### A section heading's measure on a marketing canvas
+- **kind:** unowned default (design-reviewer, v2026.12.23)
+- **found:** at 1440 a `role-display-section` sets as one line across the whole `--container-wide` box, while the lead and prose under it stop at `measure.lead`. Neither display rung carries a measure. Related: “A section heading in a narrow column”.
+- **evidence:** `preview/marketing-prose.html`, 1440, both schemes. At 390 the container binds first.
+- **proposes:** render the heading uncapped and capped near the hero's wrap width, against the lead's left-aligned column, at 1440. Then rule.
+- **blocks:** nothing.
+
 ## Needs a person — cannot close from inside the toolchain
 
 Not a ratification queue. These do not resolve by deciding; they resolve by

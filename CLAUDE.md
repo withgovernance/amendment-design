@@ -58,7 +58,7 @@ Full list in `DESIGN-HARD-RULES.md`.
 - **12px type floor**, no chrome exception. Headings never ALL CAPS — uppercase has four homes: `role-label-caps`, `role-designation`, `role-ceremonial`, `role-calendar-month`.
 - **Targets clear 24px by size or spacing**; a target is a hit area, never open space that pads a list apart. Control sizes live in their entries, never reached by padding.
 - **No transform transitions, no `scale()`, no `brightness()`** on hover. Motion lives on exactly three surfaces: Receipt bloom, Commons accrual, the map locator. Streaming is not motion.
-- **Text may sit on the aurora; coloured ink may not.** The band is bounded so `--text-secondary` clears 4.5:1 everywhere; coloured ink needs an opaque ground, except `--ink-success` on `material-thin` or thicker.
+- **Text may sit on the aurora; coloured ink may not.** The band is bounded so `--text-secondary` clears 4.5:1 everywhere; coloured ink needs an opaque ground, except `--ink-success` on `material-thin` or thicker and `--ink-eyebrow` on a marketing section-divider eyebrow.
 - **Serif italic is quoted human voice ≥1.125rem.** Below that, roman 600 (`emphasis-serif-inline`).
 - **`ch` is banned from length tokens and from spec prose.** Intent as a counted line, value in rem.
 - Icons are **Phosphor**, never Lucide.

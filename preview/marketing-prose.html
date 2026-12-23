@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Surfaces" name="Marketing — prose under the lede, and eyebrow ink" subtitle="Ratified v2026.12.23: role-body-prose under the lede, --ink-eyebrow on section dividers (defaults) · ?p=body|callout and ?eb=secondary are the readings passed over · ?dark" viewport="1440x900" -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amendment specimen — marketing prose and eyebrow ink</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+/* Ratified v2026.12.23: role-body-prose (typography.roles.body-prose) and
+   --ink-eyebrow at its one site (color.eyebrow-ink-is-one-site), both from
+   colors_and_type.css. ?p=body and ?p=callout and ?eb=secondary keep the
+   readings that were passed over. Copy: messaging.home.eyebrow / headline /
+   lede, messaging.home.joined, messaging.boilerplate.long,
+   messaging.individuals. */
+html, body { margin: 0; }
+.wrap { box-sizing: border-box; max-width: var(--container-wide); margin: 0 auto; padding: var(--space-12) var(--space-4); position: relative; z-index: 1; }
+@media (min-width: 64rem) { .wrap { padding: var(--space-16) var(--space-8); } }
+h1, h2, p { margin: 0; }
+.eb { display: block; margin-bottom: var(--space-3); }
+.lead { margin-top: var(--space-4); }
+.body { margin-top: var(--space-6); }
+.body p + p { margin-top: 1em; }
+[data-p="body"] .body p { max-width: min(34rem, 100%); }
+section + section { margin-top: var(--space-16); }
+.variant { position: fixed; bottom: 8px; right: 8px; z-index: 5; margin: 0; }
+</style>
+</head>
+<body class="amendment-app" data-register="marketing">
+<p class="variant role-metadata-sans" id="vlabel"></p>
+<div class="wrap">
+  <section>
+    <span class="eb role-label-caps eyebrow-section">Legal data with the money attached</span>
+    <h1 class="role-display-hero">Current, cited U.S. law and who lobbied on it.</h1>
+    <p class="lead role-body-lead">The U.S. Code, the C.F.R., most state codes and the bills in Congress and all 50 states.</p>
+    <div class="body">
+      <p class="bp">Each federal section traces to the bill that changed it, the roll calls that passed it and the companies that lobbied on it. Teams read it on the web, inside Claude through our MCP, or in their own product through our API.</p>
+      <p class="bp">Anyone can also petition their government here, alongside neighbors who want the same thing. No one’s name or contact information is sold or shared without their consent.</p>
+    </div>
+  </section>
+  <section>
+    <span class="eb role-label-caps eyebrow-section">The record, joined</span>
+    <h2 class="role-display-section">Every bill, tied to the law it changed and the money behind it.</h2>
+    <p class="lead role-body-lead">Statutes, bills and lobbying filings are public, but they’re kept in separate places.</p>
+    <div class="body">
+      <p class="bp">We join them, so one bill shows every section of code it amended and every company that lobbied on it.</p>
+      <p class="bp">Here for your own district? See what your neighbors are asking, co-sign what you agree with, and hear when the bill or official you follow moves.</p>
+    </div>
+  </section>
+</div>
+<script>
+const q = new URLSearchParams(location.search);
+const p = (q.get('p') || 'prose').toLowerCase();
+const eb = (q.get('eb') || 'blue').toLowerCase();
+if (eb !== 'blue') document.querySelectorAll('.eb').forEach(n => n.classList.remove('eyebrow-section'));
+document.body.dataset.p = p;
+document.body.dataset.eb = eb;
+if (q.has('dark')) document.documentElement.classList.add('dark');
+document.querySelectorAll('.bp').forEach(n => {
+  n.classList.add(p === 'body' ? 'role-body' : p === 'callout' ? 'role-body-lead' : 'role-body-prose');
+  if (p === 'callout') n.style.color = 'var(--text-primary)';
+});
+document.getElementById('vlabel').textContent =
+  ({ body: 'Prose: role-body (today)', callout: 'Prose: role-body-lead in --text-primary (the callout form)' }[p] || 'Prose: role-body-prose (ratified)') + ' · ' +
+  (eb === 'blue' ? 'Eyebrow: --ink-eyebrow (ratified)' : 'Eyebrow: --text-secondary (passed over)');
+</script>
+</body>
+</html>

@@ -8,6 +8,24 @@ keeping. See `DESIGN.md` → **Governance**.
 
 ---
 
+## 2026-12-23 (v2026.12.23) — Marketing prose under the lead; section eyebrows take a blue
+
+**Decided (Jason, from `preview/marketing-prose.html`, both schemes, 390 and 1440):**
+- New `role-body-prose` (`typography.roles.body-prose`) for the paragraphs after a `role-body-lead` on a marketing canvas. It has the lead's size clamp and measure, `--sans-normal`, `--text-primary`, `role-body-serif`'s leading and `text-wrap: pretty`. Paragraphs inside a container keep `role-body`.
+- New `--ink-eyebrow` for the section-divider eyebrow on a marketing page, licensed on the bare aurora (`color.eyebrow-ink-is-one-site`). The hook is `[data-register="marketing"] .role-label-caps.eyebrow-section`. Eyebrows inside panels and cards, and every eyebrow in a product room, keep `--text-secondary`.
+
+**Why:** both came from the People’s Primary brief, which forks the system for a long argued pitch.
+- Its paragraphs read much better than the system’s. With no role for multi-paragraph marketing prose, those paragraphs fell to `role-body`, which read as fine print under the lead (`?p=body`). The callout form, the lead in primary ink (`?p=callout`), reads thin over several paragraphs at light weight. The new role keeps the fork’s weight and leading on the scale, with the lead’s measure instead of the fork’s long rail. The light, secondary lead now reads as a standfirst over the prose. That inversion was shown in the render and accepted.
+- Its coloured eyebrows make a long page scannable. v2026.12.10.4 rejected green eyebrows because green claims “this happened” and failed the band at 4.30:1. Blue makes no status claim, and its hue sits inside the Blue Hour. Measured on a browser render of the bare band, worst pixel, dark binds at 5.28:1 at 1440 and 5.34:1 at 390, light 5.69:1 and 5.72:1. That is above `--text-secondary` on the same pixels.
+
+**Not taken from the fork:** its blue on nav state, years, tags, step numerals and diagram strokes (one site only); the dash before each eyebrow; its 1.15rem size and 660px rail.
+
+**Amends:** `registers.marketing-is-outside-the-table`: eyebrows keep one ink per page and never green, but a section divider’s ink is `--ink-eyebrow`. `color.ink-needs-an-opaque-ground` and `green-ink-is-one-token`: two carve-outs instead of one. The email profile no longer says “the product has no blue”. Its link blue is a separate value and stays in email.
+
+**Conformance owed by voyager:** emit `--ink-eyebrow` (`node tools/build-tokens.mjs --target ~/git/voyager`), add `eyebrow-section` to marketing section dividers on `/`, `/data`, `/mcp` and `/organizations`, and implement `role-body-prose` where paragraphs follow a lead. Specimens that draw marketing section eyebrows in secondary ink conform when next touched.
+
+---
+
 ## 2026-12-19 (v2026.12.19) — MESSAGING.md catches up with the shipped home
 
 **Decided (Jason):**

@@ -204,6 +204,9 @@
 
   /* Green ink: a report, never a control (color.green-ink-is-one-token). */
   --ink-success:     var(--color-success);
+  /* Eyebrow ink: the section-divider eyebrow on a marketing page, its one site
+     (color.eyebrow-ink-is-one-site). Licensed on the aurora; nothing else takes it. */
+  --ink-eyebrow:     oklch(0.45 0.145 258);
   /* role-metadata-sans's line box, for a row that declares its height
      (components.card.eyebrow-declares-its-height). */
   --line-box-metadata-sans: calc(0.875rem * 1.4);
@@ -416,6 +419,7 @@
   --border-subtle:   rgb(255 255 255 / 10%);
   --wash-yours:      rgb(255 255 255 / 4%);
   --ink-success:     oklch(.74 .150 161);   /* a step lighter than the action fill, so a report never reads as a control */
+  --ink-eyebrow:     oklch(0.79 0.105 250);
   --border-dashed-empty: rgb(255 255 255 / 30%);
   --skeleton-block: rgb(255 255 255 / 8%);
   --spinner-ink:    rgb(255 255 255 / 38%);
@@ -532,6 +536,8 @@
 /* typography.display-section marketing-size: the section rung scales only on a
    marketing page shell; in the product it stays fixed (2026-12-10). */
 [data-register="marketing"] .role-display-section { font-size: clamp(1.75rem, 2.8vw, 2.5rem); }
+/* color.eyebrow-ink-is-one-site: the section-divider eyebrow on a marketing page, its one site. */
+[data-register="marketing"] .role-label-caps.eyebrow-section { color: var(--ink-eyebrow); }
 /* Minor display — the quieter serif rung: h3/h4 inside document content,
    sub-entries in a page outline. Ratified 2026-08-27, removed 2026-08-29 as
    a phantom, REINSTATED 2026-08-31: the removal conflated this with
@@ -559,6 +565,19 @@
   font-weight: var(--sans-light);  line-height: 1.5;
   color: var(--text-secondary);
   /* spacing.measure.lead-is-in-the-role (2026-12-12): 59–64 characters at 1440. */
+  max-width: min(34rem, 100%);
+  text-wrap: pretty;
+}
+/* typography.roles.body-prose (2026-12-23): the paragraphs after a
+   role-body-lead on a marketing canvas. The lede's size and measure, normal
+   weight in primary ink, role-body-serif's leading. Not inside a container. */
+.role-body-prose {
+  font-family: var(--font-sans);
+  font-variation-settings: var(--sans-body);
+  font-size: clamp(1.125rem, 3.125vw, 1.25rem);
+  font-weight: var(--sans-normal);
+  line-height: 1.625;
+  color: var(--text-primary);
   max-width: min(34rem, 100%);
   text-wrap: pretty;
 }
@@ -988,6 +1007,7 @@ em, i { font-style: italic; }  /* real Archivo italic in sans, real Newsreader i
   --ribbon-completed: rgb(100 116 139 / 70%);
   --ribbon-track:     rgb(148 163 184 / 20%);
   --ink-success:     var(--color-success);
+  --ink-eyebrow:     oklch(0.45 0.145 258);
 }
 [data-paper] { color: var(--text-primary); }
 

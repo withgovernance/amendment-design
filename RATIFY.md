@@ -352,15 +352,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** ratify count-as-emphasis for ranked relationship rows (ink plus weight, no meter), and rule whether a list whose rows share one agency names it once in the sub-line
 - **blocks:** voyager’s law section and CFR part pages
 
-### Ink on lamp-lit paper in dark
-- **kind:** unowned default. **Decided by Jason, 2026-12-24: option B, each hue darker;** awaiting the `/ratify` write-up.
-- **found:** against base `--paper-cream` in dark, without the lamp, `--ink-success` reaches 2.72:1 and `--text-secondary` 3.85:1 (design-reviewer). On lamp-lit paper, sampled beside the fold word counts, `--text-secondary` measures 4.34–4.40:1 near the lamp and 3.85:1 where it falls off; the long-section folds add a whole lane of secondary ink on the paper. The stamp sits top-right, where the lamp is weakest. Not yet painted at the stamp’s actual position.
-- **evidence:** `preview/law-section.html?dark`, 1440 and 390; to be sampled
-- **proposes:** paint the stamp ink and the paper’s secondary ink at their rendered positions, then rule the dark stamp ink
-- **blocks:** nothing until measured
-- **rendered (2026-12-24):** `preview/paper-dark-inks.html?q=stamp`, `&w=390` and `&w=1440`. All three coloured stamp inks fail today, not only green. Worst pixel, cream / parchment: `--ink-success` 2.71 / 2.61, `--color-warning` 3.51 / 3.38, `--color-danger` 3.20 / 3.08. B (each hue, darker): green 5.38 / 5.19, amber 5.32 / 5.13, red 5.26 / 5.07. Jason chose B.
-- **to apply in the pass:** under `[data-paper]` in dark only (`.dark` and `[data-theme="dark"]`), set the green, amber and red stamp inks to option B's values (`OPTS.stamp.b` in the specimen). Green is `--ink-success`. For amber and red, redefine `--color-warning` and `--color-danger` in that scope, so a stamp keeps naming one token; first check that nothing on paper uses either as a plate. Then delete the remaining lines from `PENDING` in `tools/check-contrast.mjs`, run it, and check voyager's `RubberStamp` rings and `dark:` inks against the ruling.
-
 ### Values the spec names but the stylesheet doesn’t expose
 - **kind:** spec ahead
 - **found:** the spec names hover and input fills by material tier (material-thick is the secondary-button hover; ultrathin is hover states and form backings), but those tiers are classes, not custom properties, so a `:hover` rule has to retype their values. `button-secondary` declares no hover of its own, while `button-ghost` says “material-thin alpha”. `measure.body` has no custom property either, so `.text` hand-types it.
@@ -565,16 +556,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **evidence:** on Resistbot, Promote buys reach that is delivered as promoted pushes (growth, `promotion-system-state-2026-09-27.md`). On Amendment the gift is a donation to the authoring org, and nothing delivers reach automatically; Jason promotes those Asks by hand from revenue.
 - **proposes:** `messaging.promote-*` entries for the strings above, with the org name as a variable. “Promote” is allowed only where the recipient org has committed to spend gifts promoting that Ask. Anywhere else the act reads “Donate to {org}”. The step always names the recipient before it asks for an amount.
 - **blocks:** the receipt Promote test in voyager.
-
-### Secondary ink on lamp-lit paper falls under 4.5:1
-- **kind:** spec ahead (the band is bounded for the aurora, not for paper). **Decided by Jason, 2026-12-24: option B;** awaiting the `/ratify` write-up.
-- **found:** on `paper-cream` in dark, `--text-secondary` at 12px measures 4.00:1 and 3.98:1 (the Receipt's place-of-issue line and the ledger line). Production's caption, `text-slate-700/90`, measures about 3.57–4.29:1 across the lamp gradient. Both fail 4.5:1 for small text.
-- **evidence:** `preview/ask-promote.html?dark`, certificate in both arms, 390 and 1440, measured by the design reviewer.
-- **proposes:** a paper-scoped secondary ink (e.g. `--text-secondary` redefined under `[data-paper]` in dark) that clears 4.5:1 at the darkest point of the lamp, or a rule that paper captions take `--text-primary`. Render both against the lamp.
-- **blocks:** the Receipt's small lines in dark; nothing new.
-- **update (2026-12-24, `node tools/check-contrast.mjs`):** worst pixel, dark, outside the lamp's pools at the left edge (0,672 at 390; 0,716 at 1440), same at both widths. `--text-secondary`: 3.85:1 on `paper-cream`, 3.80:1 on `paper-parchment`. `--ink-success`: 2.71:1 and 2.61:1 (see “Ink on lamp-lit paper in dark”). `--text-primary` holds at 8.54:1 or better. The check lists these pairs as pending on the two entries, so remove them from its `PENDING` list with the ruling.
-- **rendered (2026-12-24):** `preview/paper-dark-inks.html?q=ink`, `&w=390` and `&w=1440`. Worst pixel, cream / parchment: B 4.99 / 4.90, C 5.95 / 5.82, D is `--text-primary`. Jason chose B.
-- **to apply in the pass:** redefine `--text-secondary` to option B's value (`OPTS.ink.b` in the specimen) under `[data-paper]` in dark only, for `.dark` and `[data-theme="dark"]` both; daylight paper is unchanged. Then delete the `--text-secondary` line from `PENDING` in `tools/check-contrast.mjs`, run it, and regenerate voyager's tokens. Voyager's Receipt caption and ledger label use slate literals, so they conform by hand.
 
 ### Which family carries the Receipt's place of issue
 - **kind:** spec silent (two readings)
@@ -1395,6 +1376,13 @@ Parked 2026-12-14 (Jason): Amendment isn’t running ballot or where-to-vote fea
 - **proposes:** render the heading uncapped and capped near the hero's wrap width, against the lead's left-aligned column, at 1440. Then rule.
 - **blocks:** nothing.
 
+### The failure segment of a ribbon on lamp-lit paper
+- **kind:** two readings
+- **found:** `progress-ribbon.on-paper` says a ribbon on paper takes the light fills in both schemes, and `fill-failure` is `--color-danger`. `color.lamp-lit-paper-inks` darkens `--color-danger` under `[data-paper]` in dark, so a failure segment there would take the darker value while the other segments keep their light ones.
+- **evidence:** no ribbon sits on paper today. Voyager's ribbons sit on the aurora or on a material, and no specimen draws one on paper. Against dark paper the darker value measures 5.26:1 on cream and 5.07:1 on parchment; the daylight value measured 3.20:1 and 3.08:1.
+- **proposes:** let the failure segment follow the paper value and say so in `on-paper`, or strike the paper case from the ribbon until a surface needs it.
+- **blocks:** nothing.
+
 ## Needs a person — cannot close from inside the toolchain
 
 Not a ratification queue. These do not resolve by deciding; they resolve by
@@ -1407,6 +1395,7 @@ they stop reading as actionable to the next session that opens this file.
 
 ## Recently ratified
 
+- v2026.12.24: `color.lamp-lit-paper-inks`. On paper in dark, `--text-secondary`, `--ink-success`, `--color-warning` and `--color-danger` take darker values. Daylight paper is unchanged.
 - v2026.12.19: MESSAGING.md catches up with the shipped home: `messaging.lede`, `tagline` (“Cite the law. See who lobbied on it.”), `boilerplate.short`/`reference`/`long`, `meta-description`, `individuals`, new `profile` and `bio.social`; the data sentence in Words. Homepage audience-order items closed as shipped.
 - v2026.12.15.4: `one-scheme-per-page`. No inverted section; a full-bleed band sets a group apart. Closed as settled: a table on a marketing page takes `components.table`'s card, as live `/data` already ships.
 - v2026.12.15.3: `navbar.marketing-pages-take-the-public-header`. No marketing header or menu; page links live in the footer.

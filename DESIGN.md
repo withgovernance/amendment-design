@@ -3,7 +3,7 @@
 # PROVENANCE — check this before citing anything below.
 #
 # canonical-repo: withgovernance/amendment-design
-# spec-version:   v2026.12.23
+# spec-version:   v2026.12.24
 # authored-in:    Claude Design project 151c8ef0-0bee-488c-a286-bb4aeda9470b
 #
 # This file has TWO homes, which is the condition that produced every drift in
@@ -71,7 +71,9 @@ color:
       SO: a semantic ink is its base token on light and its -soft
       counterpart under inversion. color.action.fill-rule-which-green is now
       ONE INSTANCE of this rule, not the rule; green was simply the family
-      that got measured first.
+      that got measured first. PAPER DOES NOT INVERT, so a status ink on
+      paper is never the -soft token: in the dark room the base token takes
+      a darker value there (lamp-lit-paper-inks).
       NO CONTRAST TABLE IS RECORDED HERE ON PURPOSE. See
       ink-ground-is-a-placement, which is why any such table would be a
       false constant.
@@ -80,7 +82,8 @@ color:
     dark page, where the aurora is strongest, with the inverted ink at the
     action fill, one step lighter and two steps lighter. GREEN INK IS
     --ink-success, ONE TOKEN THAT CARRIES THE SCHEME SWITCH: --color-success
-    on light and on paper; under inversion a green ONE STEP LIGHTER THAN THE
+    on light and on daylight paper; on lamp-lit paper a darker green
+    (lamp-lit-paper-inks); under inversion a green ONE STEP LIGHTER THAN THE
     ACTION FILL, about the lightness of its hover. It replaces "--color-action
     under inversion" in fill-rule-which-green. Two reasons, both rendered:
     (1) the action fill as ink left the report line on a card's band at
@@ -129,6 +132,23 @@ color:
     THE STYLESHEET'S HOOK: [data-register="marketing"]
     .role-label-caps.eyebrow-section. Consumers take the class, never the
     colour.
+  lamp-lit-paper-inks: >-
+    RATIFIED 2026-12-24, decided by Jason from preview/paper-dark-inks.html
+    (?q=ink and ?q=stamp, 390 and 1440). LAMP-LIT PAPER TAKES DARKER INKS
+    THAN DAYLIGHT PAPER. The sheet stays light in the dark room but is
+    darker than the daylight sheet, so inks tuned for daylight fell under
+    4.5:1 on it. Under [data-paper] in dark, four tokens take their own
+    values: --text-secondary, --ink-success, --color-warning and
+    --color-danger. Each status ink keeps its hue. --text-primary already
+    held and does not change, and neither does anything on daylight paper.
+    MEASURED by tools/check-contrast.mjs, worst pixel, at the sheet's left
+    edge outside the lamp's pools (0,672 at 390; 0,716 at 1440; the same
+    ratios at both widths), cream / parchment: secondary 4.99 / 4.90:1,
+    success 5.38 / 5.19:1, warning 5.32 / 5.13:1, danger 5.26 / 5.07:1.
+    A STAMP NAMES ONE TOKEN: warning and danger are redefined in the scope,
+    so a consumer on paper writes the base token and no dark variant. That
+    holds while nothing on paper paints either as a plate, and nothing does.
+    Any change to a lamp-lit paper or its lamp re-measures all four.
   ink-ground-is-a-placement: >-
     RATIFIED 2026-08-28. ON THE LIVE CANVAS, CONTRAST IS A FUNCTION OF WHERE
     THE ELEMENT SITS, NOT OF THE TOKEN PAIR. The canvas carries the aurora,
@@ -4030,8 +4050,9 @@ profiles:
           paper-secondary  55% over paper  "#6f6d6a"   4.66:1
           tertiary         38% over paper   2.64:1 — NEVER ON PAPER, which
                            is why the print block promotes it to secondary.
-        NO DARK VARIANTS: paper does not invert, so these are the values in
-        both schemes.
+        NO DARK VARIANTS: email paper does not invert and has no lamp, so
+        these are the values in both schemes and color.lamp-lit-paper-inks
+        does not apply.
         WHY IT HAD TO BE WRITTEN DOWN: the first implementation inked the
         paper receipt from outside the ramp and missed twice. Its chrome
         label and LEDGER STAMP took a neutral secondary from the frame that
@@ -4864,7 +4885,7 @@ tactileAccents:
         status ink, with no ring and no rotation; the geometry above is the
         bill and law pages' (Governance, “A hosted card's shape”).
       owner: "Jason — head of product & design, The Governance Company"
-      colors: "Green ink for positive status (enacted, signed) — per color.action.fill-rule-which-green that is --ink-success (color.green-ink-is-one-token), NOT action green on light, which is 2.62:1 as text. Success and action are one hue, so a red ENACTED would contradict the palette; slate-700 for procedural (in committee, introduced, engrossed, enrolled); warning amber-700 for vetoed; danger red (--color-danger) only for truly dead/failed. Oxblood left the stamp palette in 2026-08. CORRECTED 2026-08-28: this field said \"action green\" flat, which the 08-28 which-green ratification forbids as ink."
+      colors: "Green ink for positive status (enacted, signed) — per color.action.fill-rule-which-green that is --ink-success (color.green-ink-is-one-token), NOT action green on light, which is 2.62:1 as text. Success and action are one hue, so a red ENACTED would contradict the palette; slate-700 for procedural (in committee, introduced, engrossed, enrolled); warning amber-700 for vetoed; danger red (--color-danger) only for truly dead/failed. On paper in the dark room the same tokens carry darker values (color.lamp-lit-paper-inks); a stamp writes no dark variant there. Oxblood left the stamp palette in 2026-08. CORRECTED 2026-08-28: this field said \"action green\" flat, which the 08-28 which-green ratification forbids as ink."
       implementation: "app/(data)/oversight/[jurisdiction]/bill/[bill]/components/RubberStamp.tsx"
       divergence-resolved: >-
         CLOSED 2026-08-28. This entry recorded oxblood (`text-red-900`) shipping
@@ -6567,7 +6588,7 @@ in `app/globals.css`:
 ```
 
 So `dark:` utility classes on anything inside a paper canvas are
-**inert**. Ink renders the same on paper in both modes. This is the
+**inert**. Ink on paper stays dark in both modes. This is the
 point — statutory text, composed letters, and long-form analysis
 should feel like paper under a lamp regardless of how the surrounding
 chrome is lit.
@@ -6580,7 +6601,9 @@ is what ships. The sheet stays light and **warms to lamp temperature** —
 light pools anchored to the viewport with `background-attachment: fixed`, so
 scrolling passes the page beneath a stationary desk lamp rather than dragging
 a cone of light along with it. Deep warm shadows, a warm inset ring. Ink stays
-dark on warm paper, which is the part the original rule got right. Source:
+dark on warm paper, which is the part the original rule got right. The lit sheet
+is darker than the daylight one, so its secondary and status inks take darker
+values under `[data-paper]` (`color.lamp-lit-paper-inks`). Source:
 voyager `globals.css`; see `RECONCILIATION-2026-08.md` §4.
 
 **Canvas pairing.** The body's canonical pair is `bg-slate-100` →
@@ -6706,8 +6729,8 @@ surface that deliberately echoes the physical legislative record.
   The column for body text holds to `measure.body`; metadata grids expand
   wider.
 - **Palette emphasis:** semantic status drives the color. Enacted bills
-  carry a green-ink **ENACTED** rubber stamp — `--color-success` here on
-  cream, `--color-action` under inversion, per the which-green switch;
+  carry a green-ink **ENACTED** rubber stamp, `--ink-success`
+  (`color.green-ink-is-one-token`);
   success and action are one hue, so a red ENACTED would contradict the
   palette. Vetoed bills carry a
   warning-amber **VETOED** stamp. In-committee bills carry a slate
@@ -7065,8 +7088,7 @@ a bug, and unlike a status typed from memory, it is greppable.
 - **Rubber-stamp status** — rectangular or oval border, 2 px stroke,
   2–4° rotation, chrome-width uppercase typography, used for bill status on
   Archive surfaces. One stamp per bill. Green ink for enacted/signed —
-  `--color-success` on light, `--color-action` inverted, never action
-  green as light-mode ink — amber for vetoed, slate for procedural,
+  `--ink-success`, never the action green — amber for vetoed, slate for procedural,
   --color-danger only for dead. It carries real information and it appears on
   every bill. *The oxblood divergence recorded here is closed: the code
   migrated 2026-08.*

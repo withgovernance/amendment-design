@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- @dsCard group="Open questions" name="Inks on lamp-lit paper" subtitle="Secondary ink and stamp ink on dark-room paper, options side by side" viewport="1720x1720" -->
+<!-- @dsCard group="Colors" name="Inks on lamp-lit paper" subtitle="Ratified v2026.12.24 (color.lamp-lit-paper-inks): option B, the stylesheet’s own values. The other options are the rejected readings, kept for comparison" viewport="1720x1720" -->
 <!-- Index: ?q=ink | ?q=stamp, &w=390 | 1440. One cell: ?cell=receipt|bill&q=…&o=… .
      Each cell is its own frame because the lamp is fixed to the viewport. -->
 <html lang="en">
@@ -34,25 +34,26 @@ p, h1, h2 { margin: 0; }
 .stamp { display: inline-flex; align-items: center; height: 28px; line-height: 29px; padding: 0 calc(var(--space-3) - var(--track-chrome)) 0 var(--space-3); border-radius: var(--radius-sm); box-shadow: inset 0 0 0 2px currentColor; white-space: nowrap; }
 .stamps { display: flex; flex-wrap: wrap; gap: var(--space-5); padding: var(--space-5) 0; border-top: 1px solid var(--border-subtle); }
 .green { color: var(--ink-success); transform: rotate(-3deg); }
-.amber { color: var(--stamp-warning, var(--color-warning)); transform: rotate(3deg); }
-.red { color: var(--stamp-danger, var(--color-danger)); transform: rotate(4deg); }
+.amber { color: var(--color-warning); transform: rotate(3deg); }
+.red { color: var(--color-danger); transform: rotate(4deg); }
 </style>
 </head>
 <body>
 <script>
+// B carries no override: it is colors_and_type.css as shipped.
 const OPTS = {
   ink: {
     day: ["Daylight, unchanged", ""],
-    a: ["A · today, black 55%", ""],
-    b: ["B · black 64%", "--text-secondary: rgb(0 0 0 / 64%);"],
-    c: ["C · black 70%", "--text-secondary: rgb(0 0 0 / 70%);"],
-    d: ["D · --text-primary", "--text-secondary: var(--text-primary);"],
+    a: ["A · rejected: the daylight ink", "--text-secondary: rgb(0 0 0 / 55%);"],
+    b: ["B · ratified", ""],
+    c: ["C · rejected: black 70%", "--text-secondary: rgb(0 0 0 / 70%);"],
+    d: ["D · rejected: --text-primary", "--text-secondary: var(--text-primary);"],
   },
   stamp: {
     day: ["Daylight, unchanged", ""],
-    a: ["A · today, the daylight inks", ""],
-    b: ["B · each hue, darker", "--ink-success: oklch(.35 .07 163); --stamp-warning: oklch(.37 .09 50); --stamp-danger: oklch(.38 .13 27);"],
-    c: ["C · one neutral ink", "--ink-success: var(--text-primary); --stamp-warning: var(--text-primary); --stamp-danger: var(--text-primary);"],
+    a: ["A · rejected: the daylight inks", "--ink-success: var(--color-success); --color-warning: #92400e; --color-danger: #b91c1c;"],
+    b: ["B · ratified: each hue, darker", ""],
+    c: ["C · rejected: one neutral ink", "--ink-success: var(--text-primary); --color-warning: var(--text-primary); --color-danger: var(--text-primary);"],
   },
 };
 const P = new URLSearchParams(location.search), q = P.get("q") === "stamp" ? "stamp" : "ink", cell = P.get("cell");
@@ -81,14 +82,13 @@ if (cell) {
   const o = P.get("o");
   if (o !== "day") document.documentElement.classList.add("dark");
   document.body.className = "amendment-app";
-  const ink = q === "stamp" && o !== "day" ? OPTS.ink.b[1] : ""; // stamps are judged beside the proposed secondary
-  document.head.insertAdjacentHTML("beforeend", `<style>.dark [data-paper], .dark [data-paper] * { ${ink}${OPTS[q][o][1]} }</style>`);
+  document.head.insertAdjacentHTML("beforeend", `<style>.dark [data-paper], .dark [data-paper] * { ${OPTS[q][o][1]} }</style>`);
   document.body.innerHTML = cell === "receipt" ? RECEIPT : BILL;
 } else {
   const w = +(P.get("w") || 390), cells = q === "ink" ? ["receipt", "bill"] : ["bill"], keys = Object.keys(OPTS[q]);
   const cols = w === 390 ? keys.length : 2, h = { receipt: w === 390 ? 560 : 900, bill: w === 390 ? 844 : 900 };
   document.body.innerHTML = `<main class="index"><h1 class="role-display-section">${q === "ink" ? "Secondary ink on lamp-lit paper" : "Stamp ink on lamp-lit paper"}</h1>
-  <p class="role-body sec">Dark room, ${w}px. Only the ink changes between options.</p>
+  <p class="role-body sec">Dark room, ${w}px. B is the ruling; only the ink changes between options.</p>
   <div class="grid" style="grid-template-columns:repeat(${cols},${w}px)">${cells.map((c) => (w === 390 ? keys : keys.filter((k) => k !== "day")).map((o) =>
     `<div><p class="role-ui-heading">${OPTS[q][o][0]}</p><iframe title="${c} ${o}" width="${w}" height="${h[c]}" src="?cell=${c}&q=${q}&o=${o}"></iframe></div>`).join("")).join("")}</div></main>`;
 }

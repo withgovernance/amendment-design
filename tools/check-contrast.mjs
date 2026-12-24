@@ -69,7 +69,7 @@ const GROUNDS = [
   })),
   ...["cream", "parchment"].map((t) => ({
     name: `paper-${t}`, html: plate(`paper-${t}`, "data-paper"),
-    inks: [...NEUTRAL, ...REPORT, "--color-warning", "--color-danger"], // stamps; paper keeps the light inks in both schemes
+    inks: [...NEUTRAL, ...REPORT, "--color-warning", "--color-danger"], // stamps; color.lamp-lit-paper-inks
   })),
   ...["--color-action", "--color-action-hover", "--color-action-active"].map((t) => ({
     name: t, html: fill(t), inks: ["--color-action-label"],
@@ -79,12 +79,7 @@ const GROUNDS = [
 // Failures waiting on a ruling. Each names its open RATIFY.md entry and holds
 // only while that heading is in the queue: when the entry is ratified away, the
 // pair must pass. Printed on every run, never silent.
-const PENDING = [
-  { ink: "--text-secondary", ground: /^paper-/, scheme: "dark", entry: "Secondary ink on lamp-lit paper falls under 4.5:1" },
-  { ink: "--ink-success", ground: /^paper-/, scheme: "dark", entry: "Ink on lamp-lit paper in dark" },
-  { ink: "--color-warning", ground: /^paper-/, scheme: "dark", entry: "Ink on lamp-lit paper in dark" },
-  { ink: "--color-danger", ground: /^paper-/, scheme: "dark", entry: "Ink on lamp-lit paper in dark" },
-];
+const PENDING = [];
 const queue = fs.readFileSync(path.join(root, "RATIFY.md"), "utf8").split("\n");
 const pendingFor = (r) =>
   PENDING.find((p) => p.ink === r.token && p.ground.test(r.ground) && p.scheme === r.scheme && queue.includes(`### ${p.entry}`));

@@ -30,9 +30,9 @@ html,body{background-color:#080c17;background-image:radial-gradient(ellipse 72% 
 /* --- ink on paper stays dark in both modes (paper is a light island) --- */
 .sheet{color:rgb(0 0 0/87%)}
 .bill-h{font-family:var(--font-serif);font-variation-settings:var(--serif-display);font-weight:800;font-size:26px;line-height:1.15;margin:0 0 6px;color:rgb(0 0 0/87%)}
-.bill-m{font-family:var(--font-sans);font-variation-settings:var(--sans-chrome);text-transform:uppercase;font-size:12px;letter-spacing:var(--track-chrome);font-weight:var(--sans-semibold);color:rgb(0 0 0/55%)}
+.bill-m{font-family:var(--font-sans);font-variation-settings:var(--sans-chrome);text-transform:uppercase;font-size:12px;letter-spacing:var(--track-chrome);font-weight:var(--sans-semibold);color:var(--text-secondary)}
 .rule{height:1px;background:rgb(0 0 0/12%);margin:18px 0 20px}
-.sec{font-family:var(--font-sans);font-variation-settings:var(--sans-chrome);text-transform:uppercase;font-size:12px;letter-spacing:var(--track-chrome);font-weight:var(--sans-semibold);color:rgb(0 0 0/55%);margin:24px 0 6px}
+.sec{font-family:var(--font-sans);font-variation-settings:var(--sans-chrome);text-transform:uppercase;font-size:12px;letter-spacing:var(--track-chrome);font-weight:var(--sans-semibold);color:var(--text-secondary);margin:24px 0 6px}
 .p{font-family:var(--font-serif);font-variation-settings:var(--serif-text);font-size:15px;line-height:1.62;color:rgb(0 0 0/87%);margin:0 0 12px;max-width:min(28rem, 100% - 2rem);text-wrap:pretty}
 .p em{font-style:italic}
 .ln{font-family:var(--font-mono);font-size:12px;color:rgb(0 0 0/38%)}
@@ -58,10 +58,10 @@ html,body{background-color:#080c17;background-image:radial-gradient(ellipse 72% 
 <div class="note"><b>Scroll to compare.</b> <span class="at-wide">Left holds its light. Right drags</span><span class="at-narrow">The upper sheet holds its light. The lower one drags</span> the pool up and out of frame, and the page below it goes dim.</div>
 </div>
 
-<div class="cols">
+<div class="cols dark">
   <div>
     <div class="colhd"><span class="eyeb ok">Correct — production</span><span class="colnote">background-attachment: fixed, fixed</span></div>
-    <div class="sheet lamp-fixed">
+    <div data-paper class="sheet lamp-fixed">
       <div class="bill-m">Texas · 89th Legislature</div>
       <h2 class="bill-h">HB 21 — Relating to public access to legislative records</h2>
       <div class="bill-m">Introduced version · as filed</div>
@@ -89,7 +89,7 @@ html,body{background-color:#080c17;background-image:radial-gradient(ellipse 72% 
 
   <div>
     <div class="colhd"><span class="eyeb bad">The regression</span><span class="colnote">attachment omitted → defaults to scroll</span></div>
-    <div class="sheet lamp-scroll">
+    <div data-paper class="sheet lamp-scroll">
       <div class="bill-m">Texas · 89th Legislature</div>
       <h2 class="bill-h">HB 21 — Relating to public access to legislative records</h2>
       <div class="bill-m">Introduced version · as filed</div>
@@ -119,7 +119,7 @@ html,body{background-color:#080c17;background-image:radial-gradient(ellipse 72% 
 <div class="foot">
 <div class="note"><b>Why this is the target and not a swatch.</b></div>
 <div class="caption" style="margin-top:6px">The two sheets differ by one declaration. A specimen card renders them identically, a screenshot diff passes, and the regression ships. <code>background-attachment</code> is the kind of property that gets dropped by a well-meaning refactor — it looks redundant next to <code>no-repeat</code>, and Tailwind has no arbitrary utility for a per-layer list, so it has to survive as raw CSS in the <code>.dark .paper-cream</code> block.</div>
-<div class="caption" style="margin-top:6px"><b>Also load-bearing here:</b> the <code>@custom-variant dark</code> at the top of globals.css excludes <code>.paper-cream</code>, <code>.paper-parchment</code> and their descendants, which is why ink on both sheets is <code>rgb(0 0 0/87%)</code> in a dark room. Paper is a light island. A refactor that "simplifies" that variant back to plain <code>&amp;:is(.dark *)</code> inverts every glyph on the page — and fails <i>silently</i>, since nothing errors. This design system deliberately does not copy that mechanism: it marks the canvas <code>[data-paper]</code> so the opt-out is explicit. That is a spec-ahead improvement, not a divergence to reconcile backwards.</div>
+<div class="caption" style="margin-top:6px"><b>Also load-bearing here:</b> the <code>@custom-variant dark</code> at the top of globals.css excludes <code>.paper-cream</code>, <code>.paper-parchment</code> and their descendants, which is why ink on both sheets stays dark in a dark room. Paper is a light island. A refactor that "simplifies" that variant back to plain <code>&amp;:is(.dark *)</code> inverts every glyph on the page — and fails <i>silently</i>, since nothing errors. This design system deliberately does not copy that mechanism: it marks the canvas <code>[data-paper]</code> so the opt-out is explicit. That is a spec-ahead improvement, not a divergence to reconcile backwards.</div>
 <div class="caption" style="margin-top:6px"><b>Parchment differs only in temperature</b> — <code>oklch(0.77 0.067 64)</code> against cream's <code>oklch(0.78 0.058 68)</code>, pools at hue 76/74 instead of 80/78, inset ring at 0.55 alpha instead of 0.5. Letterhead stock is warmer than archive parchment. Same lamp geometry, so the same target applies.</div>
 <div class="note" style="margin-top:14px">Status in this project: already landed. <code>colors_and_type.css</code> carries these values as <code>--paper-cream</code> / <code>--paper-parchment</code> plus <code>--paper-*-lamp</code>, and the near-black <code>oklch(.20 .010 70)</code> RECONCILIATION §4 flagged is gone. The remaining work is in the repo, not here.</div>
 </div>

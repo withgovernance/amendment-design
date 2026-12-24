@@ -1278,6 +1278,14 @@ Parked 2026-12-14 (Jason): Amendment isn’t running ballot or where-to-vote fea
 - **proposes:** `spacing.rhythm`: a section that follows another on the same ground with the same alignment opens with a `--border-subtle` hairline the width of the content column. The hairline sits inside section-y and adds no height: the larger share of the gap above it, the smaller below. A band, the hero and the first section under it take none.
 - **blocks:** nothing; the conformance fixes ship without it.
 
+### Limits on a plan card
+- **kind:** spec silent; direction decided by Jason 2026-12-22, wording of the rule open.
+- **found:** voyager `/pricing` printed each plan's limits in a comparison table, away from the choice, and the cards said only “Raises the limit”. An unscoped “up to 5 states” on a card read as plan-wide when it binds the app's chat only. Every plan has the same data, so most table rows held the same check on every plan. The table is dropped and the cards carry the limits.
+- **evidence:** `preview/pricing-plans.html`, both schemes, 390 and 1440; `proposed/pricing-2026-12-22-cards.png` and `-table.png`.
+- **proposes:** under the price, a plan card lists its limits grouped by the surface each applies to: the surface name in `role-metadata-sans`, its limits in `role-body` with the figure at `--sans-semibold` and tabular numerals. A limit never appears without its surface. A fact true of every plan is said once above the row, never per card.
+- **affects:** on `/pricing` this retires the evidence for “A comparison matrix with grouped rows”, “A column that repeats another column” and the `/pricing` updates under “Comparison table tiers” and “The comparison matrix below `sm`”. The `/data` matrix still needs the last two.
+- **blocks:** nothing; voyager builds it now.
+
 ### A comparison matrix with grouped rows
 - **kind:** spec silent.
 - **found:** voyager `/pricing`, `components/pricing/PlanComparison.tsx`. `components.table` describes a record table: a row's title is `role-ui-heading`, its other cells `role-metadata-sans`. A plan matrix has group rows over feature rows that carry a note, and cells that hold a figure, a mark or a word. Production sets the group title in `role-metadata-sans`, smaller than the `role-body` rows it heads.
@@ -1339,6 +1347,20 @@ Parked 2026-12-14 (Jason): Amendment isn’t running ballot or where-to-vote fea
   - The follow verb is Follow everywhere the button appears. Tracking… and Tracking become Following… and Following.
   - The signed-out sign-up step carries “Follow {bill}” over `messaging.bill.follow`’s line.
 - **blocks:** the same handoff
+
+### Is a page hero's eyebrow a section divider?
+- **kind:** two readings
+- **found:** voyager `/`, `/data`, `/organizations` and `/pricing`, conforming to v2026.12.23 (branch `design-v2026-12-23`). `color.eyebrow-ink-is-one-site` licenses `--ink-eyebrow` on “the section-divider eyebrow on a marketing page”, but `preview/marketing-prose.html` puts `eyebrow-section` on the hero's eyebrow (`messaging.home.eyebrow`) as well as on the second section's. Under one reading the hero opens the page's first section and takes the ink. Under the other it is the page's title block and keeps `--text-secondary`. Voyager holds every hero eyebrow at `--text-secondary` until this is decided. `components/organizations/OrganizationsSections.tsx` still carries a comment that the hero eyebrow stays neutral because the aurora under it was too light for green ink, which no longer applies.
+- **evidence:** computed styles on voyager `next dev`, both schemes, 390 and 1440. Hero eyebrows render at `--text-secondary`. Every section-divider eyebrow matches the specimen's `--ink-eyebrow`, light and dark. The specimen's hero eyebrow is `--ink-eyebrow` at both widths.
+- **proposes:** render the hero eyebrow both ways on `/` and `/data`, in both schemes at 390 and 1440. Then either name the hero eyebrow in `eyebrow-ink-is-one-site`'s one site, or drop `eyebrow-section` from the specimen's hero.
+- **blocks:** nothing. Voyager ships the section dividers now.
+
+### An eyebrow over a sub-block inside a section
+- **kind:** spec silent
+- **found:** voyager `/organizations`, “Why it grows”: under a `--border-subtle` hairline inside the section, an eyebrow, “Already running”, opens an h3 block (`role-display-minor`) about Resistbot. It isn't in a panel or a card, so the panel-and-card carve-out doesn't cover it, and it doesn't open a page section either. Voyager leaves it at `--text-secondary`. (The `/data` column eyebrow “What we hold” is the same question for a column, already queued as “A second caps eyebrow inside a section”.)
+- **evidence:** computed style on voyager `next dev`: `--text-secondary` in both schemes, 390 and 1440, below the section's own `--ink-eyebrow` eyebrow.
+- **proposes:** an eyebrow that opens a block below the section's heading level is not a section divider and keeps `--text-secondary`, or it takes `--ink-eyebrow` as a divider within the section. Render both.
+- **blocks:** nothing.
 
 ### Is the hero eyebrow a section divider
 - **kind:** unowned default (design-reviewer, v2026.12.23)

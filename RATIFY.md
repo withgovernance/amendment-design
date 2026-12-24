@@ -353,11 +353,13 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **blocks:** voyager’s law section and CFR part pages
 
 ### Ink on lamp-lit paper in dark
-- **kind:** unowned default
+- **kind:** unowned default. **Decided by Jason, 2026-12-24: option B, each hue darker;** awaiting the `/ratify` write-up.
 - **found:** against base `--paper-cream` in dark, without the lamp, `--ink-success` reaches 2.72:1 and `--text-secondary` 3.85:1 (design-reviewer). On lamp-lit paper, sampled beside the fold word counts, `--text-secondary` measures 4.34–4.40:1 near the lamp and 3.85:1 where it falls off; the long-section folds add a whole lane of secondary ink on the paper. The stamp sits top-right, where the lamp is weakest. Not yet painted at the stamp’s actual position.
 - **evidence:** `preview/law-section.html?dark`, 1440 and 390; to be sampled
 - **proposes:** paint the stamp ink and the paper’s secondary ink at their rendered positions, then rule the dark stamp ink
 - **blocks:** nothing until measured
+- **rendered (2026-12-24):** `preview/paper-dark-inks.html?q=stamp`, `&w=390` and `&w=1440`. All three coloured stamp inks fail today, not only green. Worst pixel, cream / parchment: `--ink-success` 2.71 / 2.61, `--color-warning` 3.51 / 3.38, `--color-danger` 3.20 / 3.08. B (each hue, darker): green 5.38 / 5.19, amber 5.32 / 5.13, red 5.26 / 5.07. Jason chose B.
+- **to apply in the pass:** under `[data-paper]` in dark only (`.dark` and `[data-theme="dark"]`), set the green, amber and red stamp inks to option B's values (`OPTS.stamp.b` in the specimen). Green is `--ink-success`. For amber and red, redefine `--color-warning` and `--color-danger` in that scope, so a stamp keeps naming one token; first check that nothing on paper uses either as a plate. Then delete the remaining lines from `PENDING` in `tools/check-contrast.mjs`, run it, and check voyager's `RubberStamp` rings and `dark:` inks against the ruling.
 
 ### Values the spec names but the stylesheet doesn’t expose
 - **kind:** spec ahead
@@ -565,11 +567,14 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **blocks:** the receipt Promote test in voyager.
 
 ### Secondary ink on lamp-lit paper falls under 4.5:1
-- **kind:** spec ahead (the band is bounded for the aurora, not for paper)
+- **kind:** spec ahead (the band is bounded for the aurora, not for paper). **Decided by Jason, 2026-12-24: option B;** awaiting the `/ratify` write-up.
 - **found:** on `paper-cream` in dark, `--text-secondary` at 12px measures 4.00:1 and 3.98:1 (the Receipt's place-of-issue line and the ledger line). Production's caption, `text-slate-700/90`, measures about 3.57–4.29:1 across the lamp gradient. Both fail 4.5:1 for small text.
 - **evidence:** `preview/ask-promote.html?dark`, certificate in both arms, 390 and 1440, measured by the design reviewer.
 - **proposes:** a paper-scoped secondary ink (e.g. `--text-secondary` redefined under `[data-paper]` in dark) that clears 4.5:1 at the darkest point of the lamp, or a rule that paper captions take `--text-primary`. Render both against the lamp.
 - **blocks:** the Receipt's small lines in dark; nothing new.
+- **update (2026-12-24, `node tools/check-contrast.mjs`):** worst pixel, dark, outside the lamp's pools at the left edge (0,672 at 390; 0,716 at 1440), same at both widths. `--text-secondary`: 3.85:1 on `paper-cream`, 3.80:1 on `paper-parchment`. `--ink-success`: 2.71:1 and 2.61:1 (see “Ink on lamp-lit paper in dark”). `--text-primary` holds at 8.54:1 or better. The check lists these pairs as pending on the two entries, so remove them from its `PENDING` list with the ruling.
+- **rendered (2026-12-24):** `preview/paper-dark-inks.html?q=ink`, `&w=390` and `&w=1440`. Worst pixel, cream / parchment: B 4.99 / 4.90, C 5.95 / 5.82, D is `--text-primary`. Jason chose B.
+- **to apply in the pass:** redefine `--text-secondary` to option B's value (`OPTS.ink.b` in the specimen) under `[data-paper]` in dark only, for `.dark` and `[data-theme="dark"]` both; daylight paper is unchanged. Then delete the `--text-secondary` line from `PENDING` in `tools/check-contrast.mjs`, run it, and regenerate voyager's tokens. Voyager's Receipt caption and ledger label use slate literals, so they conform by hand.
 
 ### Which family carries the Receipt's place of issue
 - **kind:** spec silent (two readings)

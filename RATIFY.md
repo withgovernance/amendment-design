@@ -1383,6 +1383,27 @@ Parked 2026-12-14 (Jason): Amendment isn’t running ballot or where-to-vote fea
 - **proposes:** let the failure segment follow the paper value and say so in `on-paper`, or strike the paper case from the ribbon until a surface needs it.
 - **blocks:** nothing.
 
+### Ink-break against 4.5:1 on lamp-lit paper
+- **kind:** spec ahead (production's `RubberStamp` draws no texture)
+- **found:** `rubber-stamp-status.ink-break` allows alpha noise up to 15%. On lamp-lit paper that takes all three status inks under 4.5:1 (`color.lamp-lit-paper-inks`).
+- **evidence:** on base `--paper-cream`, dark: at a uniform 85% alpha, green 4.18:1, amber 4.06:1, red 4.18:1. With the filters in `preview/rubber-stamp.html`, median 3.88 to 4.01:1 at 2x and 3x. To hold 4.5:1 on both papers, alpha stays above about 93%.
+- **proposes:** decide between a lower ink-break limit on lamp-lit paper, texture on the ring only, or no texture, which matches production. Render all three at the stamp's slot and on base paper. Darker inks are a poor fourth option: the hues already sit closer together than on daylight paper.
+- **blocks:** nothing until a texture ships.
+
+### Paper under prefers-contrast: more
+- **kind:** unowned default
+- **found:** the `prefers-contrast: more` block raises `--text-secondary` on `:root` and `.dark`, but `[data-paper]` redeclares it, so paper keeps its ordinary secondary ink in both schemes. Read from the stylesheet, not rendered.
+- **evidence:** `colors_and_type.css`, the `[data-paper]` scopes and the `prefers-contrast: more` block; `a11y.highContrast`. Related: “`--ink-eyebrow` under prefers-contrast: more”.
+- **proposes:** decide whether the preference reaches paper, then render both schemes with it on.
+- **blocks:** nothing.
+
+### `role-metadata` declares no line-height
+- **kind:** unowned default
+- **found:** a wrapped `role-metadata` line at 390 inherits its leading, and its two lines nearly touch. `role-metadata-sans` declares its own.
+- **evidence:** `preview/paper-dark-inks.html?cell=bill&q=stamp`, 390, the bill designation. `role-ceremonial` has the same gap on the Receipt caption; the open place-of-issue entry covers which role that line takes.
+- **proposes:** a line-height for `role-metadata`, and for `role-ceremonial` if it stays at that size.
+- **blocks:** nothing.
+
 ## Needs a person — cannot close from inside the toolchain
 
 Not a ratification queue. These do not resolve by deciding; they resolve by

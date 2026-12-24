@@ -75,6 +75,35 @@ Every run prints how many hits were exempted and lists each marker with the
 span it covers and its count; a marker that exempts nothing is flagged for
 removal. An exemption is visible, never implied by a check quietly not firing.
 
+## check-contrast.mjs
+
+Every licensed text ink against every ground it may sit on, both schemes, 390
+and 1440, with and without `prefers-reduced-transparency`. Run it before
+shipping any change to `--aurora`, a canvas, a `material-*` opacity, a paper or
+an ink (`color.green-ink-is-one-token`, `a11y.contrast.band-is-bounded`).
+
+```sh
+node tools/check-contrast.mjs                # exit 1 on a failure, 2 if it could not measure
+node tools/check-contrast.mjs --verbose      # every pair, not the binding one
+node tools/check-contrast.mjs --css <file>   # try a proposed stylesheet
+```
+
+Needs Chrome (`CHROME=<path>` to override) and nothing else. It paints each
+ground, reads the screenshot, composites the ink over every pixel and reports
+the worst one with its position. It exits 2 rather than pass when the aurora
+did not paint.
+
+**The pairs are the spec's.** `GROUNDS` in the script says which ink is
+licensed where; add a pair only when `DESIGN.md` licenses it. `--text-tertiary`
+is absent because it is decorative.
+
+**`PENDING`** lists failures waiting on a ruling. Each names an open `RATIFY.md`
+heading, prints on every run, and fails again once that heading leaves the queue.
+
+**Not covered:** the 3:1 non-text floor (rings, marks, meters), content
+scrolling behind chrome, and the running app, where a material is finally
+verified.
+
 ## The one rule these tools must obey
 
 **Never parse by layout.** Match selectors as patterns, not literal strings;

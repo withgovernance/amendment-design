@@ -81,6 +81,7 @@ Every dark-scoped rule in the stylesheet that touches a type metric is lighter-o
 3. **Literal-vs-token lint** — prose quoting a value where a token name exists. *No runner yet.*
 4. **Specimen coverage** — every role and sanctioned accent appears in at least one specimen. *No runner yet.*
 5. **Consumer extraction is current** — `node tools/build-tokens.mjs --target <consumer> --check` exits 1 on drift. The consumer's CI must run it and fail on a diff; **voyager's CI does not yet** — spec ahead. A stamped `spec-version` on a stale copy is worse than no stamp.
+6. **Ink on ground** — `node tools/check-contrast.mjs`. Exits 1 when a licensed text ink falls under its floor on a ground it may sit on. Run it on any change to the aurora, a canvas, a material, a paper or an ink.
 
 ## Traps
 

@@ -112,6 +112,7 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** render the matched state at 390 and 1440 three ways: "Sign up to save" plated, "Sign up to save" as `button-secondary`, and plated with the navbar Sign up demoted while logged out. Then write which surface owns the act.
 - **blocks:** the size fix on "Sign up to save" ships at CTA height meanwhile
 - **second call site (voyager `/mcp`, 390, both schemes):** the navbar's Sign up plate and the hero's Book a pilot plate share one screen, and they are two different acts. Rule both here.
+- **third call site (bill page, signed out, 2026-12-21):** on every bill page the navbar’s Sign up plate shares the first 390 screen with the page’s own plate. On the sign-up step after a signed-out Follow, it repeats the act that Continue already plates. `preview/bill-next-step.html`: compare each state with and without `&nav=neutral`, both schemes, 390 and 1440. Proposed reading: the header is its own surface and keeps its plate, except on the sign-up route itself, where it drops.
 
 ### Title case and a separator in the brand title
 - **kind:** unowned default (spec silent on casing and separators)
@@ -1296,6 +1297,47 @@ Parked 2026-12-14 (Jason): Amendment isn’t running ballot or where-to-vote fea
 - **evidence:** design-reviewer renders of `/` at 390 and 1440, light and dark, 2026-12-16.
 - **proposes:** a callout that is also the only lede takes primary ink, or stays secondary as a lede. Render both, both schemes, 390 and 1440.
 - **blocks:** nothing.
+
+### The bill page’s primary act when no ask names the bill
+- **kind:** spec silent; Jason decides
+- **found:** voyager `BillDetailHeader`, signed out. The page has one plate, Take Action, which opens the `/act` letter form, plus Track (`button-secondary`), which sends a signed-out reader to sign in. Neither says what it does. Most bill pages have no ask, so this is the act nearly every reader sees. Nov 3 note on the parked Support / Oppose entry: Take Action offers three things, co-signing the bill’s ask, writing your senators, or starting an ask. Production offers only writing.
+- **evidence:** `preview/bill-next-step.html`, `?state=noask` (Follow plated) against `?state=noask-act` (Write plated), both schemes, 390 and 1440. The page is NJ A5847 as it ships, with only the action row changed.
+- **proposes:** with no ask, the plate goes to **Write to your officials** (`TakeActionButton`, relabelled), with Follow this bill (`TrackBillButton`) as `button-secondary`. In a simulated reader panel on the corrected renders (2026-12-21, five blind personas), four of the five named Write as the one thing they would press. Both opponents read it as a way to say no, where “Take Action” had read as the other side’s campaign. Follow drew “follow it where?” and appealed only to the researcher, who wanted an email when the bill moves. The other reading plates Follow: it is the smaller step and brings the reader back. Both need an account. The specimen renders `?state=noask-act` (Write plated) against `?state=noask` (Follow plated). A panel is not a click rate; the read after ship settles it. Starting an ask from a bill is a third option; not drawn here.
+- **blocks:** the voyager bill-page next-step handoff (`~/agents/manager/inbox/filed/voyager-bill-page-next-step-2026-12-21.md`)
+
+### An ask outranks the bill’s own acts
+- **kind:** spec silent
+- **found:** voyager `BillAsksCalloutView`. Asks render as a link list, third in the rail, with no count and no act. At 390 the list starts about two screens down, at y=1,679 on H.R. 10826. Few public asks link a bill.
+- **evidence:** `preview/bill-next-step.html?state=ask` (H.R. 10826: one ask with 214 co-signs, two with none), both schemes, 390 and 1440. With Where it stands first, the Co-sign plate sits at y=860 at 390, just below an 844 screen (y=716 with the ask first).
+- **proposes:** when public asks name the bill, the most co-signed leads the rail as a card (`role-ui-heading` title, a count in `role-metadata-sans` only when above zero, the ask page’s own delivery line) with its own Co-sign plate (`fill-rule-one-per-surface`). The others follow under a hairline as text links. Asks 2 onward render as links. Several asks on one bill by different authors read as a feed, and the fill rule gives each card in a feed its own plate, so the lead-plus-links reading needs a ruling. Render the alternative with every ask as a plated card and measure, at 390, what it pushes below Where it stands. Below `lg`, Where it stands comes directly under the header and the card follows it; at `lg` both lead the rail in that order. Readers came for status, and two of five read an ask placed ahead of it as campaigning. Follow and Write take `button-secondary`. That is a second reading: `fill-rule-one-per-surface` keeps “the page’s own primary act” plated beside card plates, and its share/recruit exception doesn’t cover Follow. Render the ask state with Follow plated as well and count the plates on the first screen. At 390 the Follow/Write pair (y=241–345) and Where it stands sit above the ask card (Co-sign y=860). The card promises delivery, never an answer.
+- **blocks:** the same handoff
+
+### Analyze for Free on a signed-out bill page: its own surface, or the page’s second plate
+- **kind:** two readings
+- **found:** voyager `BillSummaryContent` `SignUpCta`: `button-cta` inside the summary card, on most of the bill pages checked signed out. `fill-rule-one-per-surface` lets a card plate its own act. “The Newcomer’s Lede” gives a bill page “One action. A single filled green plate.” The two readings disagree here.
+- **evidence:** `preview/bill-next-step.html?state=noask` (secondary) against `?state=noask&analyze=cta` (as shipped), both schemes, 390 and 1440.
+- **proposes:** the newcomer’s rule binds the bill page. Its summary card is the page’s content, not a card in a feed, so Analyze for Free takes `button-secondary`. Write the exception into `fill-rule-one-per-surface`: on a page whose register names one action, a content card does not plate its own.
+- **blocks:** the same handoff
+
+### Act before lede on a bill page at 390
+- **kind:** spec ahead (production has no lede under the title); this proposal moves further from the spec
+- **found:** “The thirty-second path” and `surfaces.archive.newcomer-lede` order the page as lede under the title, then three facts, then one plate. The specimen orders it as plate (y=307), then Where it stands (546), then the summary card (710, its lede just inside). The brief asks for the next step before the bill text.
+- **evidence:** `preview/bill-next-step.html?state=noask` and `?state=ask`, 390.
+- **proposes:** render the spec’s reading with a `role-lede` under the title, at the lengths of A5847’s and H.R. 10826’s ledes, and measure whether the plate still clears 844. If it does, the spec order holds and the summary card is no longer the first place the lede appears.
+- **blocks:** the order change (item 5) in the voyager handoff
+
+### Copy for the bill page’s acts, and Track or Follow
+- **kind:** spec silent (`MESSAGING.md`)
+- **found:** the bill page’s acts carry no line, and the follow button says “Track”. The nav names the same destination “Following (not Tracked)” (`navigation.labels`), and `messaging.individuals` links “Follow a bill or an official, free”. `/act` is titled “Take Action”.
+- **evidence:** `preview/bill-next-step.html`, every state
+- **proposes:**
+  - `messaging.bill.follow`: label “Follow this bill”, line “Free. See its latest action and how your officials voted on it each time you come back.” It follows the shipped `follow-bill` blurb (`lib/onboarding/ladder.ts`) without naming Home, which meant nothing to two of five panel readers. `messaging.individuals` promises more (“hear when the bill … you follow moves”), but nothing confirms that following a bill sends a notification. Settle that against deepspace’s follow jobs before the line promises one.
+  - `messaging.bill.write`: label “Write to your officials”, line “A letter or call script for your officials, or a letter to the editor, drafted for you. Free.” Source: `/act`’s description.
+  - Neither line names the account. On the first screen “Free with an account” read as “we want your email” to four of five panel readers (`~/agents/manager/inbox/filed/voyager-bill-page-next-step-2026-12-21.md`, Reader panel). The sign-up step’s context card names it instead.
+  - `messaging.bill.ask-delivery`: on a bill page the ask card says “Once enough people in your district co-sign, Amendment delivers this to everyone running for your seat. After the election, it goes to the winner.” The ask page’s line (“to the candidates for that seat, or to the winner once the race is decided”) confused three of five readers, who expected their sitting official.
+  - The follow verb is Follow everywhere the button appears. Tracking… and Tracking become Following… and Following.
+  - The signed-out sign-up step carries “Follow {bill}” over `messaging.bill.follow`’s line.
+- **blocks:** the same handoff
 
 ### Is the hero eyebrow a section divider
 - **kind:** unowned default (design-reviewer, v2026.12.23)

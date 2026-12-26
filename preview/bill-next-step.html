@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Surfaces" name="Bill page — the next step" subtitle="A first-time, signed-out reader's path from reading to acting, built from the components already on the page" viewport="1440x2400" -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amendment specimen — bill page next step</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="_card.css">
+<script>
+  // ?theme=dark renders the dark scheme; the stylesheet keys on .dark.
+  // ?state=noask | noask-act | ask | join renders one state as the page itself,
+  // at the viewport's own width. No state renders the overview.
+  // &analyze=cta renders the summary card's Analyze for Free as it ships today.
+  // &nav=neutral renders the header's Sign up without its plate.
+  const Q = new URLSearchParams(location.search);
+  if (Q.get("theme") === "dark") {
+    document.documentElement.classList.add("dark");
+    document.documentElement.dataset.theme = "dark";
+  }
+</script>
+<style>
+/* ---------------------------------------------------------------------------
+   The page, drawn as voyager ships it at b4ccbf09, with only the proposed
+   delta changed. Each block names the component it stands for.
+   --------------------------------------------------------------------------- */
+body.page { min-height: 100vh; }
+.page-wrap { position: relative; z-index: 1; }
+
+/* Navbar — components/global navbar, signed out. */
+.nav { display: flex; align-items: center; gap: 12px; padding: 8px 16px; max-width: 80rem; margin: 0 auto; box-sizing: border-box; }
+.nav .brand { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+.nav .brand img { height: 24px; display: block; }
+.nav .brand .wm { height: 12px; }
+.nav .search { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 40rem; margin: 0 auto; min-height: 32px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: var(--radius-md); box-shadow: inset 0 0 0 1px var(--border-subtle); background: var(--canvas); color: var(--text-secondary); font-size: 14px; }
+.nav .auth { display: flex; gap: 8px; flex: 0 0 auto; }
+.nav .login, .nav .signup { min-height: 32px; display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; border-radius: var(--radius-md); font-size: 13px; font-weight: var(--sans-semibold); }
+.nav .login { background: var(--canvas); box-shadow: inset 0 0 0 1px var(--border-subtle); }
+.nav .signup { background: var(--color-action); color: var(--color-action-label); box-shadow: inset 0 0 0 1px var(--color-action-active); }
+.nav.neutral .signup { background: var(--canvas); color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--border-subtle); }
+@media (max-width: 639px) { .nav .login, .nav .brand .wm { display: none; } .nav .signup { min-height: 40px; font-size: 15px; } .nav .search { min-height: 40px; } }
+
+.main { max-width: 80rem; margin: 0 auto; padding: 16px 16px 64px; box-sizing: border-box; }
+/* BillDetailBody's grid: one column below lg, summary beside the rail from lg. */
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+@media (min-width: 1024px) {
+  .grid { grid-template-columns: minmax(0, 40rem) minmax(0, 1fr); }
+  .grid > .header { grid-column: 1 / -1; }
+  .grid > .summary { grid-column: 1; grid-row: 2 / span 3; align-self: start; }
+  .grid > .rail { grid-column: 2; grid-row: 2; }
+}
+/* THE ORDER CHANGE. Below lg the rail's lead items (Where it stands, then an ask)
+   render between the header and the summary, instead of after it. */
+.lead { display: flex; flex-direction: column; gap: 16px; }
+@media (min-width: 1024px) { .grid > .lead { grid-column: 2; grid-row: 2; } .grid > .rail { grid-row: 3; } }
+
+/* BillDetailHeader — chrome row, identifier, title, ribbon, action row. */
+.header { display: flex; flex-direction: column; gap: 12px; padding: 0 16px; }
+@media (max-width: 1023px) { .header { padding: 0; } }
+.crumbs { display: flex; justify-content: space-between; align-items: center; }
+.crumbs ol { display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; font-size: 14px; color: var(--text-secondary); }
+.crumbs li:last-child { color: var(--text-primary); font-weight: var(--sans-semibold); }
+.crumbs .session { font-size: 14px; color: var(--text-secondary); }
+@media (max-width: 639px) { .crumbs .session { display: none; } }
+.ident { margin: 0; font-size: 1.5rem; }
+@media (min-width: 640px) { .ident { font-size: 1.875rem; } }
+@media (min-width: 768px) { .ident { font-size: 2.25rem; } }
+.btitle { margin: 0; font-family: var(--font-serif); font-variation-settings: var(--serif-text); font-size: 1rem; line-height: 1.375; text-wrap: balance; color: var(--text-primary); }
+@media (min-width: 768px) { .btitle { font-size: 1.125rem; } }
+
+.ribbon { container: ribbon / inline-size; margin-top: 4px; }
+.ribbon .bar, .ribbon .labels { display: flex; gap: 1px; }
+.ribbon .bar { height: 8px; margin-bottom: 8px; }
+.ribbon .bar > div { flex: 1; background: var(--ribbon-track); }
+.ribbon .bar > div:first-child { border-radius: 9999px 0 0 9999px; }
+.ribbon .bar > div:last-child { border-radius: 0 9999px 9999px 0; }
+.ribbon .bar > .completed { background: var(--ribbon-completed); }
+.ribbon .bar > .active { background: var(--ribbon-active); }
+.ribbon .labels > div { flex: 1; text-align: center; color: var(--text-secondary); }
+.ribbon .labels > .current { color: var(--text-primary); font-weight: var(--sans-semibold); }
+.ribbon .labels .when { display: block; font-weight: var(--sans-normal); color: var(--text-secondary); }
+.ribbon .narrow { display: none; text-align: center; }
+@container ribbon (width < 38rem) { .ribbon .labels { display: none; } .ribbon .narrow { display: block; } }
+
+/* The action row — THE DELTA. One plate, a secondary beside it, and one line
+   under the row that says what the plate does. */
+.acts { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.acts .left { display: flex; flex-direction: column; gap: 8px; }
+.acts .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.acts .why { margin: 0; max-width: 34rem; }
+.btn { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: var(--font-sans); font-variation-settings: var(--sans-body); font-weight: var(--sans-semibold); font-size: 1rem; line-height: 1; border: 0; border-radius: var(--radius-md); padding: 0 16px; cursor: pointer; text-decoration: none; color: var(--text-primary); }
+.btn svg { width: 16px; height: 16px; flex: 0 0 auto; fill: currentColor; }
+.btn.cta { min-height: 48px; background: var(--color-action); color: var(--color-action-label); box-shadow: var(--shadow-raised), inset 0 0 0 1px var(--color-action-active); }
+.btn.cta:hover { background: var(--color-action-hover); }
+/* button-secondary: neutral action on a material-regular plate. */
+/* Ground comes from .material-regular (colors_and_type.css); a secondary takes 44 alone, 48 in a pair with a CTA. */
+.btn.sec { min-height: 44px; box-shadow: var(--shadow-raised), inset 0 0 0 1px var(--border-subtle); }
+.acts .btns .btn { min-height: 48px; }
+@media (max-width: 639px) { .acts .btns { width: 100%; grid-template-columns: 1fr; } }
+.viewtoggle { display: inline-flex; gap: 2px; padding: 3px; border-radius: var(--radius-md); box-shadow: inset 0 0 0 1px var(--border-subtle); }
+.viewtoggle span { min-height: 36px; display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; border-radius: 6px; font-size: 14px; font-weight: var(--sans-medium); color: var(--text-secondary); }
+.viewtoggle span.on { background: var(--wash-yours); color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--border-subtle); }
+.viewtoggle svg { width: 14px; height: 14px; fill: currentColor; }
+
+/* Section heads on the canvas: the page's outline, serif, above the card. */
+.shead { margin: 0 0 8px; font-family: var(--font-serif); font-variation-settings: var(--serif-display); font-weight: 800; font-size: 1.25rem; line-height: 1.2; }
+.panel { border-radius: var(--radius-md); padding: 16px; }
+
+/* BillActionCallout — unchanged. */
+.stands dl { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.stands dt { margin-bottom: 2px; }
+.stands dd { margin: 0; font-size: 1rem; line-height: 1.3; }
+.stands dd.strong { font-weight: var(--sans-semibold); }
+
+/* BillAsksCalloutView — recomposed. The most co-signed ask leads, as a card
+   with its own Co-sign plate; the rest are links under a hairline. */
+.ask .top { display: flex; flex-direction: column; gap: 6px; }
+.ask .top .role-ui-heading { margin: 0; }
+.ask .top .role-body { margin: 0; color: var(--text-secondary); }
+.ask .top .role-metadata-sans { margin: 0; }
+.ask .top .btn.cta { align-self: flex-start; margin-top: 8px; }
+@media (max-width: 639px) { .ask .top .btn.cta { align-self: stretch; } }
+.ask .more { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border-subtle); }
+.ask .more p { margin: 0 0 4px; }
+.ask .more a { display: block; color: var(--text-secondary); text-decoration: underline; text-underline-offset: 2px; }
+
+/* BillSummaryContent, signed out — ConcisePrimer, UnlockPreview, SignUpCta. */
+.summary { border-radius: var(--radius-md); overflow: hidden; }
+.summary .primer { padding: 32px 24px 16px; display: flex; flex-direction: column; gap: 16px; }
+@media (min-width: 640px) { .summary .primer { padding: 32px 32px 16px; } }
+.summary .primer .lede { margin: 0; font-size: 1.25rem; line-height: 1.4; font-weight: var(--sans-semibold); }
+.summary .primer .body { margin: 0; color: var(--text-secondary); line-height: 1.65; }
+.summary .unlock { padding: 0 24px; }
+@media (min-width: 640px) { .summary .unlock { padding: 0 32px; } }
+.summary .unlock ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border-subtle); }
+.summary .unlock li { padding: 12px 0; border-bottom: 1px solid var(--border-subtle); color: var(--text-secondary); font-weight: var(--sans-bold); font-size: 1.125rem; }
+.summary .gen { padding: 24px 24px 48px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+@media (min-width: 640px) { .summary .gen { padding: 24px 32px 48px; } }
+.summary .gen p { margin: 0; max-width: 28rem; font-size: 14px; color: var(--text-secondary); }
+
+.rail { display: flex; flex-direction: column; gap: 16px; }
+.starter { min-height: 104px; border-radius: var(--radius-md); padding: 12px; box-sizing: border-box; position: relative; color: var(--text-secondary); }
+.starter .send { position: absolute; right: 12px; bottom: 12px; width: 44px; height: 44px; border-radius: var(--radius-md); box-shadow: inset 0 0 0 1px var(--border-subtle); display: grid; place-items: center; }
+.starter .send svg { width: 14px; height: 14px; fill: currentColor; }
+.sponsors .counts { display: flex; justify-content: space-between; }
+.history li { padding: 4px 0; }
+.history ul { list-style: none; margin: 0; padding: 0; }
+
+/* Sign-up, signed-out press (state=join): Clerk's card under a context line. */
+.join { max-width: 28rem; margin: 48px auto; padding: 0 16px; display: flex; flex-direction: column; gap: 16px; }
+.join .context { border-radius: var(--radius-md); padding: 16px; }
+.join .context p { margin: 0; }
+.join .clerk { border-radius: 12px; padding: 32px 24px; display: flex; flex-direction: column; gap: 12px; }
+.join .clerk .f { min-height: 44px; border-radius: var(--radius-md); box-shadow: inset 0 0 0 1px var(--border-subtle); background: var(--canvas); display: flex; align-items: center; padding: 0 12px; color: var(--text-secondary); }
+.join .clerk .btn.cta { width: 100%; }
+.join .clerk .center { text-align: center; margin: 0; }
+
+/* Proposal marks, specimen chrome only: a dashed outline on what changed. */
+.chg { outline: 1px dashed var(--text-tertiary); outline-offset: 4px; border-radius: var(--radius-md); }
+body.clean .chg { outline: 0; }
+
+/* ---------------------------------------------------------------------------
+   Overview chrome
+   --------------------------------------------------------------------------- */
+.ov h2.q { font-family: var(--font-serif); font-variation-settings: var(--serif-display); font-weight: 800; font-size: 17px; margin: 40px 0 4px; }
+.ov .note2 { font-family: var(--font-serif); font-variation-settings: var(--serif-text); font-size: 14px; line-height: 1.55; color: var(--text-secondary); margin: 0 0 12px; max-width: 44rem; }
+.ov .note2 b { color: var(--text-primary); font-weight: 600; }
+.ov .frames { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+.ov figure { margin: 0; }
+.ov figcaption { font-family: var(--font-mono); font-size: 12px; color: var(--text-secondary); margin: 0 0 6px; }
+.ov iframe { border: 0; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--border-subtle); background: transparent; display: block; }
+.ov .f390 { width: 390px; height: 844px; }
+.ov .f1440 { width: 1440px; height: 900px; zoom: 0.5; }
+.ov table { border-collapse: collapse; font-size: 14px; max-width: 60rem; }
+.ov td, .ov th { text-align: left; vertical-align: top; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--border-subtle); }
+.ov th { font-weight: var(--sans-semibold); color: var(--text-secondary); font-size: 13px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const ICON = {"Eye":["M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z"],"Megaphone":["M248,120a48.05,48.05,0,0,0-48-48H160.2c-2.91-.17-53.62-3.74-101.91-44.24A16,16,0,0,0,32,40V200a16,16,0,0,0,26.29,12.25c37.77-31.68,77-40.76,93.71-43.3v31.72A16,16,0,0,0,159.12,214l11,7.33A16,16,0,0,0,194.5,212l11.77-44.36A48.07,48.07,0,0,0,248,120ZM48,199.93V40h0c42.81,35.91,86.63,45,104,47.24v65.48C134.65,155,90.84,164.07,48,199.93Zm131,8,0,.11-11-7.33V168h21.6ZM200,152H168V88h32a32,32,0,1,1,0,64Z"],"EnvelopeSimple":["M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"],"Sparkle":["M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z"],"MagnifyingGlass":["M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"],"ArrowUp":["M205.66,117.66a8,8,0,0,1-11.32,0L136,59.31V216a8,8,0,0,1-16,0V59.31L61.66,117.66a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0l72,72A8,8,0,0,1,205.66,117.66Z"],"CaretDown":["M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"],"FileText":["M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z"],"Key":["M216.57,39.43A80,80,0,0,0,83.91,120.78L28.69,176A15.86,15.86,0,0,0,24,187.31V216a16,16,0,0,0,16,16H72a8,8,0,0,0,8-8V208H96a8,8,0,0,0,8-8V184h16a8,8,0,0,0,5.66-2.34l9.56-9.57A79.73,79.73,0,0,0,160,176h.1A80,80,0,0,0,216.57,39.43ZM224,98.1c-1.09,34.09-29.75,61.86-63.89,61.9H160a63.7,63.7,0,0,1-23.65-4.51,8,8,0,0,0-8.84,1.68L116.69,168H96a8,8,0,0,0-8,8v16H72a8,8,0,0,0-8,8v16H40V187.31l58.83-58.82a8,8,0,0,0,1.68-8.84A63.72,63.72,0,0,1,96,95.92c0-34.14,27.81-62.8,61.9-63.89A64,64,0,0,1,224,98.1ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"]};
+const svg = (n) => `<svg viewBox="0 0 256 256" aria-hidden="true">${(ICON[n] || []).map(d => `<path d="${d}"/>`).join("")}</svg>`;
+
+/* Two real bills, read from the live pages signed out on 2026-12-21. */
+const BILLS = {
+  a5847: {
+    crumbs: ["Bills", "New Jersey", "A5847"], session: "2026-2027 Regular Session", ident: "A5847",
+    title: "“COLA Relief for PFRS Retirees Act”; reinstates automatic COLAs for retirement benefits of certain PFRS members who have been retired for 10 or more years.",
+    step: 1, stepDate: "12/3/26",
+    current: "State and Local Government Committee", next: "Committee decision",
+    lede: "Reinstates automatic cost-of-living adjustments for certain PFRS retirees.",
+    body: "Reinstates automatic cost-of-living adjustments (COLAs) for retirement benefits of certain Police and Firemen’s Retirement System (PFRS) members who have been retired for 10 or more years and their beneficiaries. The COLAs vary based on the number of years retired, with retirees who have been retired for 20 or more years receiving $450 per month, those retired for 15 to 19 years receiving $300 per month, and those retired for 10 to 14 years receiving $200 per month. The bill establishes the “COLA Relief for PFRS Retirees Fund” to manage the funding for these adjustments.",
+    sponsors: [8, 17], history: [["Dec 3", "Introduced, Referred to Assembly State and Local Government Committee"]],
+    textCtl: "versions", asks: [],
+  },
+  hr10826: {
+    crumbs: ["Bills", "Federal", "House", "HR10826"], session: "119th Congress", ident: "H.R.10826",
+    title: "Justice for Citizens Wrongfully Detained by ICE Act",
+    step: 1, stepDate: "10/15/26",
+    current: "Judiciary Committee", next: "Committee decision",
+    lede: "Justice for Citizens Wrongfully Detained by ICE Act provides compensation and legal recourse for U.S. citizens wrongfully detained by ICE.",
+    body: "The Justice for Citizens Wrongfully Detained by ICE Act establishes a private right of action for U.S. citizens wrongfully arrested and detained by immigration officers or law enforcement officers without a warrant or probable cause. The court may award damages, attorney's fees, and other relief. The act also rescinds certain immigration enforcement funds. The period of limitations for a civil action is five years, and no immunity defense is allowed.",
+    sponsors: [4, 0], history: [["Oct 15", "Introduced in House"], ["Oct 15", "Referred to the House Committee on the Judiciary"]],
+    textCtl: "toggle",
+    asks: [
+      { title: "Pass the Justice for Citizens Wrongfully Detained Act", cosigns: 214 },
+      { title: "Support the Justice for Citizens Wrongly Detained by ICE Act", cosigns: 0 },
+      { title: "Support H.R. 10826 and Strengthen ICE Accountability", cosigns: 0 },
+    ],
+  },
+};
+
+/* Copy. Every line is either shipped today (source named) or proposed in
+   RATIFY.md as a messaging entry; none is retyped positioning. */
+const COPY = {
+  // Proposed: after lib/onboarding/ladder.ts follow-bill blurb (shipped); the account is named on the sign-up step, not here.
+  followWhy: "Free. See its latest action and how your officials voted on it each time you come back.",
+  // app/(member)/act metadata description — shipped, shortened. Proposed: messaging.bill.write.
+  writeWhy: "A letter or call script for your officials, or a letter to the editor, drafted for you. Free.",
+  // Proposed for bill pages (messaging.bill.ask-delivery); the ask page ships “When enough people in a district co-sign…”.
+  delivery: "Once enough people in your district co-sign, Amendment delivers this to everyone running for your seat. After the election, it goes to the winner.",
+};
+
+const STEPS = ["Prefiled", "Introduced", "Chamber passed", "Final passage", "Complete"];
+function ribbon(b) {
+  const segs = STEPS.map((_, i) => `<div class="${i < b.step ? "completed" : i === b.step ? "active" : ""}"></div>`).join("");
+  const labels = STEPS.map((s, i) => i === b.step
+    ? `<div class="role-metadata-sans current">${s}<span class="when role-metadata-sans">${b.stepDate}</span></div>`
+    : `<div class="role-metadata-sans">${s}</div>`).join("");
+  return `<div class="ribbon"><div class="bar">${segs}</div><div class="labels">${labels}</div>
+    <div class="narrow"><div class="role-metadata-sans" style="color:var(--text-primary);font-weight:var(--sans-semibold)">${STEPS[b.step]}</div><div class="role-metadata-sans">${b.stepDate}</div></div></div>`;
+}
+
+function nav() {
+  const dark = document.documentElement.classList.contains("dark");
+  return `<nav class="nav ${Q.get("nav") === "neutral" ? "neutral" : ""}">
+    <span class="brand"><img src="../assets/${dark ? "mark-cutout" : "mark"}.svg" alt="Amendment"><img class="wm" src="../assets/${dark ? "wordmark-cutout" : "wordmark"}.svg" alt=""></span>
+    <span class="search">${svg("MagnifyingGlass").replace("<svg", '<svg width="16" height="16" style="fill:currentColor"')}Search bills or officeholders…</span>
+    <span class="auth"><span class="login">${svg("Key").replace("<svg", '<svg width="14" height="14" style="fill:currentColor"')}Log in</span><span class="signup">${svg("Sparkle").replace("<svg", '<svg width="14" height="14" style="fill:currentColor"')}Sign up</span></span>
+  </nav>`;
+}
+
+/* The action row. mode: "follow" (no ask, recommended), "write" (no ask,
+   the other reading), "ask" (an ask holds the page's plate). */
+function actions(b, mode) {
+  const follow = (cls) => `<a class="btn ${cls}" href="#">${svg("Eye")}Follow this bill</a>`;
+  const write = (cls) => `<a class="btn ${cls}" href="#">${svg("EnvelopeSimple")}Write to your officials</a>`;
+  let btns, why;
+  if (mode === "follow") { btns = follow("cta") + write("sec material-regular"); why = COPY.followWhy; }
+  else if (mode === "write") { btns = write("cta") + follow("sec material-regular"); why = COPY.writeWhy; }
+  else { btns = follow("sec material-regular") + write("sec material-regular"); why = COPY.followWhy; }
+  const ctl = b.textCtl === "toggle"
+    ? `<span class="viewtoggle"><span class="on">${svg("Sparkle")}Summary &amp; analysis</span><span>${svg("FileText")}Read bill text</span></span>`
+    : `<a class="btn sec material-regular" href="#">${svg("FileText")}Bill Text Versions ${svg("CaretDown")}</a>`;
+  return `<div class="acts"><div class="left chg"><div class="btns">${btns}</div><p class="why role-metadata-sans">${why}</p></div>${ctl}</div>`;
+}
+
+function stands(b) {
+  return `<section><h2 class="shead">Where it stands</h2><div class="panel material-thin stands"><dl>
+    <div><dt class="role-caption">Current</dt><dd class="strong">${b.current}</dd></div>
+    <div><dt class="role-caption">Next</dt><dd>${b.next}</dd></div></dl></div></section>`;
+}
+
+function asks(b) {
+  if (!b.asks.length) return "";
+  const [top, ...rest] = [...b.asks].sort((x, y) => y.cosigns - x.cosigns);
+  const count = top.cosigns > 0 ? `<p class="role-metadata-sans">${top.cosigns.toLocaleString()} co-signs</p>` : "";
+  const more = rest.length ? `<div class="more"><p class="role-metadata-sans">${rest.length === 1 ? "Another ask names" : `${rest.length} more asks name`} this bill</p>${rest.map(a => `<a class="role-body" href="#">${a.title}</a>`).join("")}</div>` : "";
+  return `<section class="chg"><h2 class="shead">${b.asks.length > 1 ? "Public asks" : "Public ask"}</h2>
+    <div class="panel material-regular ask"><div class="top">
+      <h3 class="role-ui-heading">${top.title}</h3>${count}
+      <p class="role-body">${COPY.delivery}</p>
+      <a class="btn cta" href="#">Co-sign</a></div>${more}</div></section>`;
+}
+
+function summary(b) {
+  const plated = Q.get("analyze") === "cta";
+  return `<article class="summary material-regular">
+    <div class="primer"><p class="lede">${b.lede}</p><p class="body">${b.body}</p></div>
+    <div class="unlock"><p class="role-label-caps" style="margin:0 0 12px">Included in complete analysis</p>
+      <ul><li>Overview</li><li>Core Provisions</li><li>Implementation</li><li>Impact</li></ul></div>
+    <div class="gen ${plated ? "" : "chg"}"><a class="btn ${plated ? "cta" : "sec material-regular"}" href="#">${svg("Sparkle")}Analyze for Free</a>
+      <p>See what it does, who it affects, and the critical issues in plain language. Free, 30&nbsp;seconds.</p></div>
+  </article>`;
+}
+
+function rail(b) {
+  const sp = b.sponsors ? `<section class="sponsors"><h2 class="shead">Sponsors</h2><div class="panel material-thin"><div class="counts role-metadata-sans"><span>Democratic caucus · ${b.sponsors[0]}</span><span>Republican caucus · ${b.sponsors[1]}</span></div><a class="role-metadata-sans" href="#" style="display:inline-block;margin-top:8px;color:var(--text-primary)">See all names</a></div></section>` : "";
+  return `<div class="starter material-regular role-body">Ask a question about ${b.ident.replace(/\./g, "")}…<span class="send">${svg("ArrowUp")}</span></div>
+    ${sp}
+    <section class="history"><h2 class="shead">History</h2><div class="panel material-thin"><ul>${b.history.map(([d, t]) => `<li class="role-body"><span class="role-metadata-sans">${d}</span> · ${t}</li>`).join("")}</ul></div></section>`;
+}
+
+function page(billKey, mode) {
+  const b = BILLS[billKey];
+  // Rail order: an ask leads when there is one, then Where it stands. These two
+  // are the lead group that moves above the summary below lg.
+  const lead = stands(b) + asks(b);
+  return `${nav()}<main class="main"><div class="grid">
+    <div class="header">
+      <div class="crumbs"><ol>${b.crumbs.map((c, i) => `<li>${c}${i < b.crumbs.length - 1 ? " ›" : ""}</li>`).join("")}</ol><span class="session">${b.session}</span></div>
+      <div style="display:flex;flex-direction:column;gap:8px"><h1 class="role-ceremonial ident">${b.ident}</h1><p class="btitle">${b.title}</p></div>
+      ${ribbon(b)}
+      ${actions(b, mode)}
+    </div>
+    <div class="lead">${lead}</div>
+    ${summary(b)}
+    <div class="rail">${rail(b)}</div>
+  </div></main>`;
+}
+
+function join() {
+  return `${nav()}<div class="join">
+    <div class="context material-regular chg"><p class="role-ui-heading">Follow A5847</p>
+      <p class="role-body" style="color:var(--text-secondary);margin-top:4px">${COPY.followWhy}</p></div>
+    <div class="clerk material-regular shadow-raised">
+      <p class="role-ui-heading center">Create your account</p>
+      <span class="f">Email address</span>
+      <a class="btn cta" href="#">Continue</a>
+      <p class="role-metadata-sans center">Already have an account? Log in</p>
+    </div></div>`;
+}
+
+const STATES = {
+  "noask": () => page("a5847", "follow"),
+  "noask-act": () => page("a5847", "write"),
+  "ask": () => page("hr10826", "ask"),
+  "join": () => join(),
+};
+
+const state = Q.get("state");
+const root = document.getElementById("root");
+if (state && STATES[state]) {
+  document.body.classList.add("page");
+  if (Q.get("clean")) document.body.classList.add("clean");
+  root.innerHTML = `<div class="page-wrap">${STATES[state]()}</div>`;
+} else {
+  const theme = Q.get("theme") === "dark" ? "&theme=dark" : "";
+  const fr = (s, extra = "") => `<div class="frames">
+    <figure><figcaption>390 · ${s}${extra}</figcaption><iframe class="f390" src="?state=${s}${theme}${extra}"></iframe></figure>
+    <figure><figcaption>1440 · ${s}${extra}</figcaption><iframe class="f1440" src="?state=${s}${theme}${extra}"></iframe></figure></div>`;
+  root.innerHTML = `<div class="card ov" style="padding:28px 32px 64px">
+  <h1>Bill page: the next step for a first-time, signed-out reader</h1>
+  <p class="sub">Built from the components already on the page: <code>TakeActionButton</code>, <code>TrackBillButton</code>, <code>BillActionCallout</code>, <code>BillAsksCalloutView</code> and <code>SignUpCta</code>. Nothing new is added. <b>A dashed outline marks each change from production.</b> Live pages were read signed out on 2026-12-21: NJ A5847 (no ask) and H.R. 10826 (federal, three asks).</p>
+
+  <h2 class="q">What the live page does today</h2>
+  <table>
+    <tr><th>At 390, signed out</th><th>Measured (y, CSS px)</th></tr>
+    <tr><td>Take Action and Track</td><td>268–312, above the fold. Neither says what it does: Take Action opens the <code>/act</code> letter form, and Track sends a signed-out reader to <b>sign in</b>, not sign up.</td></tr>
+    <tr><td>Analyze for Free, a second green plate</td><td>1,217–1,288, inside the summary card</td></tr>
+    <tr><td>Where it stands (the “why now”)</td><td>1,501–1,572, about two screens down, after the summary</td></tr>
+    <tr><td>Public asks (H.R. 10826)</td><td>1,679, after Where it stands</td></tr>
+    <tr><td>Header Sign up</td><td>a third green plate, on every screen</td></tr>
+  </table>
+  <p class="note2"><b>Most bill pages have no public ask.</b> The no-ask page is the case to design for. The ask state is rare and worth the most.</p>
+
+  <h2 class="q">1 · A bill without an ask — recommended: Follow holds the plate</h2>
+  <p class="note2">One plate: <b>Follow this bill</b> (<code>TrackBillButton</code> as <code>button-cta</code>). It is the lowest-commitment step that needs an account, and it gives the reader a reason to come back. <b>Write to your officials</b> (<code>TakeActionButton</code>, relabelled) becomes <code>button-secondary</code>. The line under the row builds on the setup card’s shipped follow-bill blurb; the account it needs is named on the sign-up step. Below lg, Where it stands moves above the summary. Analyze for Free takes <code>button-secondary</code>, so the page carries one green plate (“The Newcomer’s Lede”, One action).</p>
+  ${fr("noask")}
+
+  <h2 class="q">1b · The same bill, other reading: Write holds the plate</h2>
+  <p class="note2">The same row with the plates swapped, so the two readings can be compared side by side. Writing is the bigger act, but it ends in a form that needs an account before it generates anything.</p>
+  ${fr("noask-act")}
+
+  <h2 class="q">2 · A bill with an ask — the ask holds the plate</h2>
+  <p class="note2">The most co-signed ask leads the rail as a card with its own <b>Co-sign</b> plate, a card being a surface (<code>fill-rule-one-per-surface</code>). The other asks are links, not cards: whether several asks on one bill are a feed (each plated) or one lead plus links is open in RATIFY.md. Where it stands comes first, then the ask card, below lg directly under the header. Follow and Write both take <code>button-secondary</code>. The card promises delivery, never an answer, in a bill-page line that names who receives it. An ask with no co-signs shows no count.</p>
+  ${fr("ask")}
+
+  <h2 class="q">3 · Signed out, after the press</h2>
+  <p class="note2">A signed-out press of Follow goes to <b>sign-up</b> (it goes to sign-in today), keeps the pending follow (<code>usePendingAuthAction</code>, already built), and states what the account is for, above Clerk’s card. Joining is the only gate. The bill, its summary and its asks stay readable signed out.</p>
+  <div class="frames"><figure><figcaption>390 · join</figcaption><iframe class="f390" src="?state=join${theme}"></iframe></figure></div>
+
+  <h2 class="q">As it ships, for comparison</h2>
+  <p class="note2">State 1 with Analyze for Free plated as it ships (<code>&amp;analyze=cta</code>), and with the header Sign up without its plate (<code>&amp;nav=neutral</code>), the open question in <code>RATIFY.md</code>.</p>
+  ${fr("noask", "&analyze=cta")}
+  ${fr("noask", "&nav=neutral")}
+  </div>`;
+}
+</script>
+</body>
+</html>

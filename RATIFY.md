@@ -14,6 +14,7 @@ So: **the code side never edits `DESIGN.md`.** It appends here. A ratification p
 - **Name the kind** (below). The kind determines who acts and how.
 - **Attach the evidence, not the argument.** A measurement, a render, a byte count, a computed style. *When a spec sentence supports two opposite readings, that is not ambiguous prose — it is a missing measurement.* Render both readings and let the container decide; the clip, the overflow, or the contrast number settles it far cheaper than prose.
 - **Cite the token, never the number.** If a proposed edit quotes a weight, hex, or size, it will re-enter the spec as an uncontrolled copy — the retired ladder came back twice that way, once in a block written the same week its retirement was ratified.
+- **This repo is public.** Evidence is a render or a measurement of the design. Product analytics stay in the private memo.
 - **One entry per finding.** A conformance fix that needed no decision doesn't belong here at all — just fix the code.
 
 ## Kinds

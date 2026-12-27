@@ -345,6 +345,10 @@ const dark = block(css, '.dark, :root[data-theme="dark"]').trim();
  * as coverage. See DESIGN.md -> color.a-guard-that-cannot-run-reports-agreement.
  */
 const paper = block(css, "[data-paper], [data-paper] *").trim();
+const lampLitPaper = block(
+  css,
+  '.dark [data-paper], .dark [data-paper] *, :root[data-theme="dark"] [data-paper], :root[data-theme="dark"] [data-paper] *',
+).trim();
 const contrastMore = block(css, "@media (prefers-contrast: more)")
   .trim()
   .replace(/^\s*\.dark\s*\{/m, '  .dark,\n  :root[data-theme="dark"] {');
@@ -396,6 +400,13 @@ ${mat.dark}
 [data-paper],
 [data-paper] * {
   ${paper}
+}
+/* Lamp-lit paper: the darker inks paper takes in the dark room. */
+.dark [data-paper],
+.dark [data-paper] *,
+:root[data-theme="dark"] [data-paper],
+:root[data-theme="dark"] [data-paper] * {
+  ${lampLitPaper}
 }
 [data-paper] {
   color: var(--text-primary);

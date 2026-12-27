@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Colors" name="Inks on lamp-lit paper" subtitle="Ratified v2026.12.24 (color.lamp-lit-paper-inks): option B, the stylesheet’s own values. The other options are the rejected readings, kept for comparison" viewport="1720x1720" -->
+<!-- Index: ?q=ink | ?q=stamp, &w=390 | 1440. One cell: ?cell=receipt|bill&q=…&o=… .
+     Each cell is its own frame because the lamp is fixed to the viewport. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<title>Amendment — inks on lamp-lit paper</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+html, body { margin: 0; }
+p, h1, h2 { margin: 0; }
+/* index */
+.index { padding: var(--space-6); background: var(--canvas); min-height: 100vh; box-sizing: border-box; }
+.index > p { margin: var(--space-2) 0 var(--space-6); max-width: 48rem; }
+.grid { display: grid; gap: var(--space-6) var(--space-4); justify-content: start; }
+.grid iframe { display: block; border: 0; margin-top: var(--space-2); }
+/* cell */
+.cell { position: relative; z-index: 1; }
+.receipt { display: grid; place-items: center; min-height: 100vh; padding: var(--space-4); box-sizing: border-box; }
+.cert { width: 100%; max-width: 26rem; overflow: hidden; text-align: center; }
+.cert img { display: block; width: 100%; padding: var(--space-4) 0 0; }
+.cert img:last-child { padding: 0 0 var(--space-4); transform: scaleY(-1); padding: var(--space-4) 0 0; }
+.cert .in { display: grid; justify-items: center; gap: 14px; padding: 20px 24px; }
+.sec { color: var(--text-secondary); }
+.bill { padding: var(--space-4); }
+.doc { position: relative; max-width: 38rem; margin: 0 auto; box-sizing: border-box; padding: var(--space-8) var(--space-5) var(--space-10); min-height: 130vh; }
+.doc header { display: grid; gap: var(--space-2); margin-bottom: var(--space-6); }
+.doc header > p:first-child { padding-right: 9rem; min-height: 28px; }
+.fold { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); padding: var(--space-3) 0; border-top: 1px solid var(--border-subtle); }
+.text { display: grid; gap: var(--space-3); max-width: min(28rem, 100%); padding: var(--space-3) 0 var(--space-5); }
+.slot { position: absolute; top: var(--space-6); right: var(--space-5); }
+.stamp { display: inline-flex; align-items: center; height: 28px; line-height: 29px; padding: 0 calc(var(--space-3) - var(--track-chrome)) 0 var(--space-3); border-radius: var(--radius-sm); box-shadow: inset 0 0 0 2px currentColor; white-space: nowrap; }
+.stamps { display: flex; flex-wrap: wrap; gap: var(--space-5); padding: var(--space-5) 0; border-top: 1px solid var(--border-subtle); }
+.green { color: var(--ink-success); transform: rotate(-3deg); }
+.amber { color: var(--color-warning); transform: rotate(3deg); }
+.red { color: var(--color-danger); transform: rotate(4deg); }
+</style>
+</head>
+<body>
+<script>
+// B carries no override: it is colors_and_type.css as shipped.
+const OPTS = {
+  ink: {
+    day: ["Daylight, unchanged", ""],
+    a: ["A · rejected: the daylight ink", "--text-secondary: rgb(0 0 0 / 55%);"],
+    b: ["B · ratified", ""],
+    c: ["C · rejected: black 70%", "--text-secondary: rgb(0 0 0 / 70%);"],
+    d: ["D · rejected: --text-primary", "--text-secondary: var(--text-primary);"],
+  },
+  stamp: {
+    day: ["Daylight, unchanged", ""],
+    a: ["A · rejected: the daylight inks", "--ink-success: var(--color-success); --color-warning: #92400e; --color-danger: #b91c1c;"],
+    b: ["B · ratified: each hue, darker", ""],
+    c: ["C · rejected: one neutral ink", "--ink-success: var(--text-primary); --color-warning: var(--text-primary); --color-danger: var(--text-primary);"],
+  },
+};
+const P = new URLSearchParams(location.search), q = P.get("q") === "stamp" ? "stamp" : "ink", cell = P.get("cell");
+const stamps = `<div class="stamps"><span class="stamp role-label-caps green">Enacted</span><span class="stamp role-label-caps amber">Vetoed</span><span class="stamp role-label-caps red">Failed</span></div>`;
+const RECEIPT = `<div class="cell receipt"><div class="cert paper-cream" data-paper>
+  <img src="../assets/guilloche-band.svg" alt="">
+  <div class="in"><p class="role-designation">Signer no. 3,675</p>
+    <p class="role-display-section">Force Full Release of the Epstein Files</p>
+    <p class="role-signature">Ada Lovelace</p>
+    <p class="role-ceremonial sec" style="font-size:.75rem;text-wrap:balance">Co-signed on November 10, 2026 in Brooklyn, NY</p></div>
+  <img src="../assets/guilloche-band.svg" alt=""></div></div>`;
+const fold = (m, t, w) => `<div class="fold"><p class="role-ui-heading">${m} ${t}</p><p class="role-metadata-sans sec">${w} words</p></div>`;
+const BILL = `<div class="cell bill"><article class="doc paper-cream" data-paper>
+  ${q === "stamp" ? '<div class="slot"><span class="stamp role-label-caps green">Enacted</span></div>' : ""}
+  <header><p class="role-metadata sec">Texas HB 21 · 89th Legislature</p><h2 class="role-display-section">Public access to legislative records</h2>
+  <p class="role-metadata-sans sec">Introduced version, as filed</p></header>
+  ${q === "stamp" ? stamps : ""}
+  ${fold("§ 1", "Short title", 34)}
+  <div class="text"><p class="role-body-serif">This Act may be cited as the Legislative Records Access Act. It applies to every record produced in the course of a committee proceeding.</p><p class="role-caption sec">Effective September 1 of the year of enactment</p></div>
+  ${fold("§ 2", "Definitions", 118)}${fold("§ 3", "Publication", 96)}
+  <div class="text"><p class="role-body-serif">Not later than the seventh day after a proceeding concludes, the presiding officer shall cause each record of that proceeding to be published at no charge.</p><p class="role-caption sec">Cited by 3 bills</p></div>
+  ${q === "stamp" ? stamps : ""}
+  ${fold("§ 4", "Format", 71)}${fold("§ 5", "Grounds for withholding", 88)}${fold("§ 6", "Effective date", 29)}
+</article></div>`;
+if (cell) {
+  const o = P.get("o");
+  if (o !== "day") document.documentElement.classList.add("dark");
+  document.body.className = "amendment-app";
+  document.head.insertAdjacentHTML("beforeend", `<style>.dark [data-paper], .dark [data-paper] * { ${OPTS[q][o][1]} }</style>`);
+  document.body.innerHTML = cell === "receipt" ? RECEIPT : BILL;
+} else {
+  const w = +(P.get("w") || 390), cells = q === "ink" ? ["receipt", "bill"] : ["bill"], keys = Object.keys(OPTS[q]);
+  const cols = w === 390 ? keys.length : 2, h = { receipt: w === 390 ? 560 : 900, bill: w === 390 ? 844 : 900 };
+  document.body.innerHTML = `<main class="index"><h1 class="role-display-section">${q === "ink" ? "Secondary ink on lamp-lit paper" : "Stamp ink on lamp-lit paper"}</h1>
+  <p class="role-body sec">Dark room, ${w}px. B is the ruling; only the ink changes between options.</p>
+  <div class="grid" style="grid-template-columns:repeat(${cols},${w}px)">${cells.map((c) => (w === 390 ? keys : keys.filter((k) => k !== "day")).map((o) =>
+    `<div><p class="role-ui-heading">${OPTS[q][o][0]}</p><iframe title="${c} ${o}" width="${w}" height="${h[c]}" src="?cell=${c}&q=${q}&o=${o}"></iframe></div>`).join("")).join("")}</div></main>`;
+}
+</script>
+</body>
+</html>

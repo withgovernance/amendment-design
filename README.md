@@ -94,7 +94,7 @@ Not guidance: [`proposed/`](./proposed/) (an unratified draft), `github.md` (a d
 - **Midnight Indigo** (`--color-primary*`) is the user’s trail: default button, active nav, selected state, avatar. It is a plate colour; under inversion a primary mark resolves to neutral (`color.primary.plate-not-mark`).
 - **Momentum green** (`--color-action*`; `--color-momentum` aliases it) is every action and the crowd, one colour. Its label is ink, `--color-action-label`; flat, never a gradient; the same in both schemes (`color.action.label-rule`). Every action plate takes a 1px `--color-action-active` ring (`components.button-cta.ring`).
 - **The fill rule.** A green plate is a control; green ink is a report. Meters, ribbons and map fills are exempt (`color.action.fill-rule`): they climb the ribbon ladder and turn momentum green when the threshold is reached (`color.action.climbing-is-slate-threshold-is-green`). A tint is never a plate; status is ink on neutral material (`color.action.tint-is-not-a-plate`).
-- **Semantic inks are pairs:** the base token on light, its `-soft` counterpart inverted (`color.ink-switch-is-palette-wide`). Green ink is `--ink-success`, one token for both schemes; action green as text is forbidden (`color.action.fill-rule-which-green`, `color.green-ink-is-one-token`). A green tint under green ink caps at 10%.
+- **Semantic inks are pairs:** the base token on light and on paper in both schemes, its `-soft` counterpart inverted (`color.ink-switch-is-palette-wide`). Green ink is `--ink-success`, one token for both schemes; action green as text is forbidden (`color.action.fill-rule-which-green`, `color.green-ink-is-one-token`). A green tint under green ink caps at 10%.
 - **Coloured ink needs an opaque ground** (`--canvas`), not glass (`color.ink-needs-an-opaque-ground`). Two exceptions: `--ink-success` on `material-thin` or thicker (`color.green-ink-is-one-token`), and `--ink-eyebrow` on a marketing page's section-divider eyebrow, through the `eyebrow-section` class (`color.eyebrow-ink-is-one-site`). A contrast figure names its position (`color.ink-ground-is-a-placement`).
 - **The seal** is a blind emboss, `.seal-emboss`: no colour, issued artifacts only, on paper (`color.seal`).
 - **Slate Blue** (`--color-functional*`): focus, progress, icon-button hover. Never brand meaning.
@@ -141,7 +141,7 @@ The CTA lives in the Button component’s `cta` variant; `role-action` is for sp
 - `--aurora` over `--canvas-live`, painted by `.amendment-app`. It breathes slowly, never aggressively.
 - **Limits:** lobe chroma ≤ 0.22, at most five lobes, and `--text-secondary` clears 4.5:1 at every point of the band in both schemes (`a11y.contrast.band-is-bounded`). **Blend by removing the plate, never by lowering ink.**
 - No full-bleed photography, no repeating patterns.
-- **Paper** (`.paper-cream`, `.paper-parchment`) is opaque. In the dark room it stays light under a lamp and keeps light-mode ink; mark it `data-paper`.
+- **Paper** (`.paper-cream`, `.paper-parchment`) is opaque. In the dark room it stays light under a lamp and its ink stays dark. Mark it `data-paper`, which sets the ink ramp and the darker secondary and status inks lamp-lit paper needs (`color.lamp-lit-paper-inks`); write no dark variant on it.
 - Dark mode is class-based — `.dark` or `[data-theme="dark"]` — never the OS preference.
 
 ### Spacing, measure, radii, borders

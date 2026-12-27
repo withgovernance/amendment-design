@@ -14,6 +14,7 @@ So: **the code side never edits `DESIGN.md`.** It appends here. A ratification p
 - **Name the kind** (below). The kind determines who acts and how.
 - **Attach the evidence, not the argument.** A measurement, a render, a byte count, a computed style. *When a spec sentence supports two opposite readings, that is not ambiguous prose — it is a missing measurement.* Render both readings and let the container decide; the clip, the overflow, or the contrast number settles it far cheaper than prose.
 - **Cite the token, never the number.** If a proposed edit quotes a weight, hex, or size, it will re-enter the spec as an uncontrolled copy — the retired ladder came back twice that way, once in a block written the same week its retirement was ratified.
+- **This repo is public.** Evidence is a render or a measurement of the design. Product analytics stay in the private memo.
 - **One entry per finding.** A conformance fix that needed no decision doesn't belong here at all — just fix the code.
 
 ## Kinds
@@ -112,6 +113,7 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** render the matched state at 390 and 1440 three ways: "Sign up to save" plated, "Sign up to save" as `button-secondary`, and plated with the navbar Sign up demoted while logged out. Then write which surface owns the act.
 - **blocks:** the size fix on "Sign up to save" ships at CTA height meanwhile
 - **second call site (voyager `/mcp`, 390, both schemes):** the navbar's Sign up plate and the hero's Book a pilot plate share one screen, and they are two different acts. Rule both here.
+- **third call site (bill page, signed out, 2026-12-21):** on every bill page the navbar’s Sign up plate shares the first 390 screen with the page’s own plate. On the sign-up step after a signed-out Follow, it repeats the act that Continue already plates. `preview/bill-next-step.html`: compare each state with and without `&nav=neutral`, both schemes, 390 and 1440. Proposed reading: the header is its own surface and keeps its plate, except on the sign-up route itself, where it drops.
 
 ### Title case and a separator in the brand title
 - **kind:** unowned default (spec silent on casing and separators)
@@ -350,13 +352,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **proposes:** ratify count-as-emphasis for ranked relationship rows (ink plus weight, no meter), and rule whether a list whose rows share one agency names it once in the sub-line
 - **blocks:** voyager’s law section and CFR part pages
 
-### Ink on lamp-lit paper in dark
-- **kind:** unowned default
-- **found:** against base `--paper-cream` in dark, without the lamp, `--ink-success` reaches 2.72:1 and `--text-secondary` 3.85:1 (design-reviewer). On lamp-lit paper, sampled beside the fold word counts, `--text-secondary` measures 4.34–4.40:1 near the lamp and 3.85:1 where it falls off; the long-section folds add a whole lane of secondary ink on the paper. The stamp sits top-right, where the lamp is weakest. Not yet painted at the stamp’s actual position.
-- **evidence:** `preview/law-section.html?dark`, 1440 and 390; to be sampled
-- **proposes:** paint the stamp ink and the paper’s secondary ink at their rendered positions, then rule the dark stamp ink
-- **blocks:** nothing until measured
-
 ### Values the spec names but the stylesheet doesn’t expose
 - **kind:** spec ahead
 - **found:** the spec names hover and input fills by material tier (material-thick is the secondary-button hover; ultrathin is hover states and form backings), but those tiers are classes, not custom properties, so a `:hover` rule has to retype their values. `button-secondary` declares no hover of its own, while `button-ghost` says “material-thin alpha”. `measure.body` has no custom property either, so `.text` hand-types it.
@@ -561,13 +556,6 @@ Anything still open after a pass stays here with a note on what it's waiting for
 - **evidence:** on Resistbot, Promote buys reach that is delivered as promoted pushes (growth, `promotion-system-state-2026-09-27.md`). On Amendment the gift is a donation to the authoring org, and nothing delivers reach automatically; Jason promotes those Asks by hand from revenue.
 - **proposes:** `messaging.promote-*` entries for the strings above, with the org name as a variable. “Promote” is allowed only where the recipient org has committed to spend gifts promoting that Ask. Anywhere else the act reads “Donate to {org}”. The step always names the recipient before it asks for an amount.
 - **blocks:** the receipt Promote test in voyager.
-
-### Secondary ink on lamp-lit paper falls under 4.5:1
-- **kind:** spec ahead (the band is bounded for the aurora, not for paper)
-- **found:** on `paper-cream` in dark, `--text-secondary` at 12px measures 4.00:1 and 3.98:1 (the Receipt's place-of-issue line and the ledger line). Production's caption, `text-slate-700/90`, measures about 3.57–4.29:1 across the lamp gradient. Both fail 4.5:1 for small text.
-- **evidence:** `preview/ask-promote.html?dark`, certificate in both arms, 390 and 1440, measured by the design reviewer.
-- **proposes:** a paper-scoped secondary ink (e.g. `--text-secondary` redefined under `[data-paper]` in dark) that clears 4.5:1 at the darkest point of the lamp, or a rule that paper captions take `--text-primary`. Render both against the lamp.
-- **blocks:** the Receipt's small lines in dark; nothing new.
 
 ### Which family carries the Receipt's place of issue
 - **kind:** spec silent (two readings)
@@ -1276,6 +1264,14 @@ Parked 2026-12-14 (Jason): Amendment isn’t running ballot or where-to-vote fea
 - **proposes:** `spacing.rhythm`: a section that follows another on the same ground with the same alignment opens with a `--border-subtle` hairline the width of the content column. The hairline sits inside section-y and adds no height: the larger share of the gap above it, the smaller below. A band, the hero and the first section under it take none.
 - **blocks:** nothing; the conformance fixes ship without it.
 
+### Limits on a plan card
+- **kind:** spec silent; direction decided by Jason 2026-12-22, wording of the rule open.
+- **found:** voyager `/pricing` printed each plan's limits in a comparison table, away from the choice, and the cards said only “Raises the limit”. An unscoped “up to 5 states” on a card read as plan-wide when it binds the app's chat only. Every plan has the same data, so most table rows held the same check on every plan. The table is dropped and the cards carry the limits.
+- **evidence:** `preview/pricing-plans.html`, both schemes, 390 and 1440; `proposed/pricing-2026-12-22-cards.png` and `-table.png`.
+- **proposes:** under the price, a plan card lists its limits grouped by the surface each applies to: the surface name in `role-metadata-sans`, its limits in `role-body` with the figure at `--sans-semibold` and tabular numerals. A limit never appears without its surface. A fact true of every plan is said once above the row, never per card.
+- **affects:** on `/pricing` this retires the evidence for “A comparison matrix with grouped rows”, “A column that repeats another column” and the `/pricing` updates under “Comparison table tiers” and “The comparison matrix below `sm`”. The `/data` matrix still needs the last two.
+- **blocks:** nothing; voyager builds it now.
+
 ### A comparison matrix with grouped rows
 - **kind:** spec silent.
 - **found:** voyager `/pricing`, `components/pricing/PlanComparison.tsx`. `components.table` describes a record table: a row's title is `role-ui-heading`, its other cells `role-metadata-sans`. A plan matrix has group rows over feature rows that carry a note, and cells that hold a figure, a mark or a word. Production sets the group title in `role-metadata-sans`, smaller than the `role-body` rows it heads.
@@ -1295,6 +1291,61 @@ Parked 2026-12-14 (Jason): Amendment isn’t running ballot or where-to-vote fea
 - **found:** voyager home's close, “Here for your own district? …”, is the example `typography.roles.body-lead.callout` gives, and the callout takes `--text-primary` “under the lead”. On home no lead sits above it: the paragraph is the section's lede and the callout at once, and it renders in secondary ink.
 - **evidence:** design-reviewer renders of `/` at 390 and 1440, light and dark, 2026-12-16.
 - **proposes:** a callout that is also the only lede takes primary ink, or stays secondary as a lede. Render both, both schemes, 390 and 1440.
+- **blocks:** nothing.
+
+### The bill page’s primary act when no ask names the bill
+- **kind:** spec silent; Jason decides
+- **found:** voyager `BillDetailHeader`, signed out. The page has one plate, Take Action, which opens the `/act` letter form, plus Track (`button-secondary`), which sends a signed-out reader to sign in. Neither says what it does. Most bill pages have no ask, so this is the act nearly every reader sees. Nov 3 note on the parked Support / Oppose entry: Take Action offers three things, co-signing the bill’s ask, writing your senators, or starting an ask. Production offers only writing.
+- **evidence:** `preview/bill-next-step.html`, `?state=noask` (Follow plated) against `?state=noask-act` (Write plated), both schemes, 390 and 1440. The page is NJ A5847 as it ships, with only the action row changed.
+- **proposes:** with no ask, the plate goes to **Write to your officials** (`TakeActionButton`, relabelled), with Follow this bill (`TrackBillButton`) as `button-secondary`. In a simulated reader panel on the corrected renders (2026-12-21, five blind personas), four of the five named Write as the one thing they would press. Both opponents read it as a way to say no, where “Take Action” had read as the other side’s campaign. Follow drew “follow it where?” and appealed only to the researcher, who wanted an email when the bill moves. The other reading plates Follow: it is the smaller step and brings the reader back. Both need an account. The specimen renders `?state=noask-act` (Write plated) against `?state=noask` (Follow plated). A panel is not a click rate; the read after ship settles it. Starting an ask from a bill is a third option; not drawn here.
+- **blocks:** the voyager bill-page next-step handoff (`~/agents/manager/inbox/filed/voyager-bill-page-next-step-2026-12-21.md`)
+
+### An ask outranks the bill’s own acts
+- **kind:** spec silent
+- **found:** voyager `BillAsksCalloutView`. Asks render as a link list, third in the rail, with no count and no act. At 390 the list starts about two screens down, at y=1,679 on H.R. 10826. Few public asks link a bill.
+- **evidence:** `preview/bill-next-step.html?state=ask` (H.R. 10826: one ask with 214 co-signs, two with none), both schemes, 390 and 1440. With Where it stands first, the Co-sign plate sits at y=860 at 390, just below an 844 screen (y=716 with the ask first).
+- **proposes:** when public asks name the bill, the most co-signed leads the rail as a card (`role-ui-heading` title, a count in `role-metadata-sans` only when above zero, the ask page’s own delivery line) with its own Co-sign plate (`fill-rule-one-per-surface`). The others follow under a hairline as text links. Asks 2 onward render as links. Several asks on one bill by different authors read as a feed, and the fill rule gives each card in a feed its own plate, so the lead-plus-links reading needs a ruling. Render the alternative with every ask as a plated card and measure, at 390, what it pushes below Where it stands. Below `lg`, Where it stands comes directly under the header and the card follows it; at `lg` both lead the rail in that order. Readers came for status, and two of five read an ask placed ahead of it as campaigning. Follow and Write take `button-secondary`. That is a second reading: `fill-rule-one-per-surface` keeps “the page’s own primary act” plated beside card plates, and its share/recruit exception doesn’t cover Follow. Render the ask state with Follow plated as well and count the plates on the first screen. At 390 the Follow/Write pair (y=241–345) and Where it stands sit above the ask card (Co-sign y=860). The card promises delivery, never an answer.
+- **blocks:** the same handoff
+
+### Analyze for Free on a signed-out bill page: its own surface, or the page’s second plate
+- **kind:** two readings
+- **found:** voyager `BillSummaryContent` `SignUpCta`: `button-cta` inside the summary card, on most of the bill pages checked signed out. `fill-rule-one-per-surface` lets a card plate its own act. “The Newcomer’s Lede” gives a bill page “One action. A single filled green plate.” The two readings disagree here.
+- **evidence:** `preview/bill-next-step.html?state=noask` (secondary) against `?state=noask&analyze=cta` (as shipped), both schemes, 390 and 1440.
+- **proposes:** the newcomer’s rule binds the bill page. Its summary card is the page’s content, not a card in a feed, so Analyze for Free takes `button-secondary`. Write the exception into `fill-rule-one-per-surface`: on a page whose register names one action, a content card does not plate its own.
+- **blocks:** the same handoff
+
+### Act before lede on a bill page at 390
+- **kind:** spec ahead (production has no lede under the title); this proposal moves further from the spec
+- **found:** “The thirty-second path” and `surfaces.archive.newcomer-lede` order the page as lede under the title, then three facts, then one plate. The specimen orders it as plate (y=307), then Where it stands (546), then the summary card (710, its lede just inside). The brief asks for the next step before the bill text.
+- **evidence:** `preview/bill-next-step.html?state=noask` and `?state=ask`, 390.
+- **proposes:** render the spec’s reading with a `role-lede` under the title, at the lengths of A5847’s and H.R. 10826’s ledes, and measure whether the plate still clears 844. If it does, the spec order holds and the summary card is no longer the first place the lede appears.
+- **blocks:** the order change (item 5) in the voyager handoff
+
+### Copy for the bill page’s acts, and Track or Follow
+- **kind:** spec silent (`MESSAGING.md`)
+- **found:** the bill page’s acts carry no line, and the follow button says “Track”. The nav names the same destination “Following (not Tracked)” (`navigation.labels`), and `messaging.individuals` links “Follow a bill or an official, free”. `/act` is titled “Take Action”.
+- **evidence:** `preview/bill-next-step.html`, every state
+- **proposes:**
+  - `messaging.bill.follow`: label “Follow this bill”, line “Free. See its latest action and how your officials voted on it each time you come back.” It follows the shipped `follow-bill` blurb (`lib/onboarding/ladder.ts`) without naming Home, which meant nothing to two of five panel readers. `messaging.individuals` promises more (“hear when the bill … you follow moves”), but nothing confirms that following a bill sends a notification. Settle that against deepspace’s follow jobs before the line promises one.
+  - `messaging.bill.write`: label “Write to your officials”, line “A letter or call script for your officials, or a letter to the editor, drafted for you. Free.” Source: `/act`’s description.
+  - Neither line names the account. On the first screen “Free with an account” read as “we want your email” to four of five panel readers (`~/agents/manager/inbox/filed/voyager-bill-page-next-step-2026-12-21.md`, Reader panel). The sign-up step’s context card names it instead.
+  - `messaging.bill.ask-delivery`: on a bill page the ask card says “Once enough people in your district co-sign, Amendment delivers this to everyone running for your seat. After the election, it goes to the winner.” The ask page’s line (“to the candidates for that seat, or to the winner once the race is decided”) confused three of five readers, who expected their sitting official.
+  - The follow verb is Follow everywhere the button appears. Tracking… and Tracking become Following… and Following.
+  - The signed-out sign-up step carries “Follow {bill}” over `messaging.bill.follow`’s line.
+- **blocks:** the same handoff
+
+### Is a page hero's eyebrow a section divider?
+- **kind:** two readings
+- **found:** voyager `/`, `/data`, `/organizations` and `/pricing`, conforming to v2026.12.23 (branch `design-v2026-12-23`). `color.eyebrow-ink-is-one-site` licenses `--ink-eyebrow` on “the section-divider eyebrow on a marketing page”, but `preview/marketing-prose.html` puts `eyebrow-section` on the hero's eyebrow (`messaging.home.eyebrow`) as well as on the second section's. Under one reading the hero opens the page's first section and takes the ink. Under the other it is the page's title block and keeps `--text-secondary`. Voyager holds every hero eyebrow at `--text-secondary` until this is decided. `components/organizations/OrganizationsSections.tsx` still carries a comment that the hero eyebrow stays neutral because the aurora under it was too light for green ink, which no longer applies.
+- **evidence:** computed styles on voyager `next dev`, both schemes, 390 and 1440. Hero eyebrows render at `--text-secondary`. Every section-divider eyebrow matches the specimen's `--ink-eyebrow`, light and dark. The specimen's hero eyebrow is `--ink-eyebrow` at both widths.
+- **proposes:** render the hero eyebrow both ways on `/` and `/data`, in both schemes at 390 and 1440. Then either name the hero eyebrow in `eyebrow-ink-is-one-site`'s one site, or drop `eyebrow-section` from the specimen's hero.
+- **blocks:** nothing. Voyager ships the section dividers now.
+
+### An eyebrow over a sub-block inside a section
+- **kind:** spec silent
+- **found:** voyager `/organizations`, “Why it grows”: under a `--border-subtle` hairline inside the section, an eyebrow, “Already running”, opens an h3 block (`role-display-minor`) about Resistbot. It isn't in a panel or a card, so the panel-and-card carve-out doesn't cover it, and it doesn't open a page section either. Voyager leaves it at `--text-secondary`. (The `/data` column eyebrow “What we hold” is the same question for a column, already queued as “A second caps eyebrow inside a section”.)
+- **evidence:** computed style on voyager `next dev`: `--text-secondary` in both schemes, 390 and 1440, below the section's own `--ink-eyebrow` eyebrow.
+- **proposes:** an eyebrow that opens a block below the section's heading level is not a section divider and keeps `--text-secondary`, or it takes `--ink-eyebrow` as a divider within the section. Render both.
 - **blocks:** nothing.
 
 ### Is the hero eyebrow a section divider
@@ -1325,6 +1376,34 @@ Parked 2026-12-14 (Jason): Amendment isn’t running ballot or where-to-vote fea
 - **proposes:** render the heading uncapped and capped near the hero's wrap width, against the lead's left-aligned column, at 1440. Then rule.
 - **blocks:** nothing.
 
+### The failure segment of a ribbon on lamp-lit paper
+- **kind:** two readings
+- **found:** `progress-ribbon.on-paper` says a ribbon on paper takes the light fills in both schemes, and `fill-failure` is `--color-danger`. `color.lamp-lit-paper-inks` darkens `--color-danger` under `[data-paper]` in dark, so a failure segment there would take the darker value while the other segments keep their light ones.
+- **evidence:** no ribbon sits on paper today. Voyager's ribbons sit on the aurora or on a material, and no specimen draws one on paper. Against dark paper the darker value measures 5.26:1 on cream and 5.07:1 on parchment; the daylight value measured 3.20:1 and 3.08:1.
+- **proposes:** let the failure segment follow the paper value and say so in `on-paper`, or strike the paper case from the ribbon until a surface needs it.
+- **blocks:** nothing.
+
+### Ink-break against 4.5:1 on lamp-lit paper
+- **kind:** spec ahead (production's `RubberStamp` draws no texture)
+- **found:** `rubber-stamp-status.ink-break` allows alpha noise up to 15%. On lamp-lit paper that takes all three status inks under 4.5:1 (`color.lamp-lit-paper-inks`).
+- **evidence:** on base `--paper-cream`, dark: at a uniform 85% alpha, green 4.18:1, amber 4.06:1, red 4.18:1. With the filters in `preview/rubber-stamp.html`, median 3.88 to 4.01:1 at 2x and 3x. To hold 4.5:1 on both papers, alpha stays above about 93%.
+- **proposes:** decide between a lower ink-break limit on lamp-lit paper, texture on the ring only, or no texture, which matches production. Render all three at the stamp's slot and on base paper. Darker inks are a poor fourth option: the hues already sit closer together than on daylight paper.
+- **blocks:** nothing until a texture ships.
+
+### Paper under prefers-contrast: more
+- **kind:** unowned default
+- **found:** the `prefers-contrast: more` block raises `--text-secondary` on `:root` and `.dark`, but `[data-paper]` redeclares it, so paper keeps its ordinary secondary ink in both schemes. Read from the stylesheet, not rendered.
+- **evidence:** `colors_and_type.css`, the `[data-paper]` scopes and the `prefers-contrast: more` block; `a11y.highContrast`. Related: “`--ink-eyebrow` under prefers-contrast: more”.
+- **proposes:** decide whether the preference reaches paper, then render both schemes with it on.
+- **blocks:** nothing.
+
+### `role-metadata` declares no line-height
+- **kind:** unowned default
+- **found:** a wrapped `role-metadata` line at 390 inherits its leading, and its two lines nearly touch. `role-metadata-sans` declares its own.
+- **evidence:** `preview/paper-dark-inks.html?cell=bill&q=stamp`, 390, the bill designation. `role-ceremonial` has the same gap on the Receipt caption; the open place-of-issue entry covers which role that line takes.
+- **proposes:** a line-height for `role-metadata`, and for `role-ceremonial` if it stays at that size.
+- **blocks:** nothing.
+
 ## Needs a person — cannot close from inside the toolchain
 
 Not a ratification queue. These do not resolve by deciding; they resolve by
@@ -1337,6 +1416,7 @@ they stop reading as actionable to the next session that opens this file.
 
 ## Recently ratified
 
+- v2026.12.24: `color.lamp-lit-paper-inks`. On paper in dark, `--text-secondary`, `--ink-success`, `--color-warning` and `--color-danger` take darker values. Daylight paper is unchanged.
 - v2026.12.19: MESSAGING.md catches up with the shipped home: `messaging.lede`, `tagline` (“Cite the law. See who lobbied on it.”), `boilerplate.short`/`reference`/`long`, `meta-description`, `individuals`, new `profile` and `bio.social`; the data sentence in Words. Homepage audience-order items closed as shipped.
 - v2026.12.15.4: `one-scheme-per-page`. No inverted section; a full-bleed band sets a group apart. Closed as settled: a table on a marketing page takes `components.table`'s card, as live `/data` already ships.
 - v2026.12.15.3: `navbar.marketing-pages-take-the-public-header`. No marketing header or menu; page links live in the footer.

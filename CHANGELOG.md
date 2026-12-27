@@ -8,6 +8,29 @@ keeping. See `DESIGN.md` → **Governance**.
 
 ---
 
+## 2026-12-24 (v2026.12.24) — Lamp-lit paper takes darker inks
+
+**Decided (Jason, from `preview/paper-dark-inks.html`, 390 and 1440):** under `[data-paper]` in dark, `--text-secondary`, `--ink-success`, `--color-warning` and `--color-danger` take darker values (`color.lamp-lit-paper-inks`). Each status ink keeps its hue. Daylight paper and `--text-primary` are unchanged.
+
+**Why:** lamp-lit paper is light but darker than daylight paper, and it was inked with the daylight values. All four failed 4.5:1 outside the lamp's pools, which is where the bill stamp and the Receipt's small lines can sit. Worst pixel, `node tools/check-contrast.mjs`, the same at both widths:
+
+| Ink | Cream, before → after | Parchment, before → after |
+|---|---|---|
+| `--text-secondary` | 3.85 → 4.99:1 | 3.80 → 4.90:1 |
+| `--ink-success` | 2.71 → 5.38:1 | 2.61 → 5.19:1 |
+| `--color-warning` | 3.51 → 5.32:1 | 3.38 → 5.13:1 |
+| `--color-danger` | 3.20 → 5.26:1 | 3.08 → 5.07:1 |
+
+**Rejected:** secondary ink one step darker still (5.95 / 5.82:1) or at `--text-primary`; one neutral ink for all three stamps, which drops the colour that separates enacted, vetoed and failed.
+
+**Warning and danger are redefined in the scope, not given paper tokens,** so a stamp names one token in both schemes. That is safe because nothing on paper paints either as a plate: voyager's paper surfaces and this repo's specimens use them as ink and ring only. `progress-ribbon.on-paper` still allows a ribbon on paper, and its failure segment would take the darker danger; no ribbon sits on paper today, and the question is queued.
+
+**Retires:** the daylight secondary and status inks on lamp-lit paper, and the claim that ink renders the same on paper in both schemes.
+
+**Conformance owed by voyager:** regenerate `app/design-tokens.css`. `RubberStamp`'s inks follow the tokens once it does; check its rings on lamp-lit paper. The Receipt's caption and ledger label use slate literals and move to `--text-secondary` by hand.
+
+---
+
 ## 2026-12-23 (v2026.12.23) — Marketing prose under the lead; section eyebrows take a blue
 
 **Decided (Jason, from `preview/marketing-prose.html`, both schemes, 390 and 1440):**

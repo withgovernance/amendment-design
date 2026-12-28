@@ -1391,6 +1391,13 @@ Parked 2026-12-14 (Jason): Amendment isn’t running ballot or where-to-vote fea
 - **proposes:** decide between a lower ink-break limit on lamp-lit paper, texture on the ring only, or no texture, which matches production. Render all three at the stamp's slot and on base paper. Darker inks are a poor fourth option: the hues already sit closer together than on daylight paper.
 - **blocks:** nothing until a texture ships.
 
+### Hue alone between the vetoed and failed stamps
+- **kind:** spec silent
+- **found:** design review of `preview/paper-dark-inks.html` after `color.lamp-lit-paper-inks`. `rubber-stamp-status.colors` separates vetoed (`--color-warning`) from failed (`--color-danger`) by hue, and nothing says the word must stay. The word separates them everywhere today, so nothing fails.
+- **evidence:** OKLab distance between the two inks under `[data-paper]`, simulated full deuteranopia: 0.014 in the dark room, 0.038 in daylight. With ordinary colour vision: 0.061 and 0.089. In the simulation the lamp-lit pair reads as one colour.
+- **proposes:** in `rubber-stamp-status`: “Hue alone never separates vetoed from failed. The stamp’s word carries the status; a dot, a bar or any other mark that drops the word needs a second difference, such as a shape or a label.”
+- **blocks:** nothing.
+
 ### Paper under prefers-contrast: more
 - **kind:** unowned default
 - **found:** the `prefers-contrast: more` block raises `--text-secondary` on `:root` and `.dark`, but `[data-paper]` redeclares it, so paper keeps its ordinary secondary ink in both schemes. Read from the stylesheet, not rendered.

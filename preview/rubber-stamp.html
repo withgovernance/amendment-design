@@ -1,114 +1,94 @@
 <!DOCTYPE html>
-<!-- @dsCard group="Components" name="Components — Rubber stamp" subtitle="Ink grunge via SVG turbulence filter" viewport="700x140" -->
+<!-- @dsCard group="Components" name="Components — Rubber stamp" subtitle="The four status inks on paper, both schemes, with ink-break at its limit in daylight" viewport="1100x260" -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Amendment specimen</title>
+<meta name="viewport" content="width=device-width">
+<title>Amendment — rubber stamp</title>
 <link rel="stylesheet" href="../colors_and_type.css">
 <link rel="stylesheet" href="_card.css">
-<style>.card { padding: 14px 24px; }
+<style>
+  .pane { overflow: hidden; }   /* the lamp-lit sheet's shadow stays in its dark room */
+  .sheet { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6); padding: var(--space-6); }
+  .card > .caption { margin: var(--space-3) 0 0; }
 
-  /* Stamp base — typography & ring */
+  /* The stamp declares its own height, with a line-height 1px taller, and takes the
+     trailing track back from its end padding (line-height-1-has-two-consequences). */
   .stamp {
-    display: inline-block;
-    padding: 5px 14px;
-    font-family: var(--font-sans);
-    font-variation-settings: var(--sans-chrome);
-    text-transform: uppercase;
-    font-size: 14px;
-    letter-spacing: var(--track-chrome);
-    font-weight: var(--sans-bold);
+    display: inline-flex;
+    align-items: center;
+    height: 20px;
+    line-height: 21px;
+    padding: 0 calc(var(--space-3) - var(--track-chrome)) 0 var(--space-3);
+    border-radius: var(--radius-sm);
     box-shadow: inset 0 0 0 2px currentColor;
-    border-radius: 2px;
-    position: relative;
-    /* Ink grunge: feTurbulence-driven displacement + alpha mottling.
-       Result is the ink looking unevenly pressed onto the paper. */
-    filter: url(#stamp-grunge);
-    /* A touch of ink bleed — color edges feather outward like wet ink. */
-    text-shadow: 0 0 0.4px currentColor;
+    white-space: nowrap;
   }
-  /* Per-stamp seed variants so each one has a distinct grunge pattern. */
-  .stamp.s2 { filter: url(#stamp-grunge-2); }
-  .stamp.s3 { filter: url(#stamp-grunge-3); }
-  .stamp.s4 { filter: url(#stamp-grunge-4); }
+  /* One token per status, both schemes: [data-paper] carries the lamp-lit values. */
+  .enacted    { color: var(--ink-success);         transform: rotate(-3deg); }
+  .procedural { color: var(--color-primary-light); transform: rotate(-2deg); }
+  .vetoed     { color: var(--color-warning);       transform: rotate(3deg); }
+  .dead       { color: var(--color-danger);        transform: rotate(4deg); }
 
-  .ink-enacted   { color: var(--color-action); transform: rotate(-2.5deg); }
-  .ink-committee { color: #334155; transform: rotate(3deg); }
-  .ink-vetoed    { color: #b45309; transform: rotate(-2deg); }
-  .ink-failed    { color: #dc2626; transform: rotate(1.5deg); }
+  /* A seed per stamp, so the four don't look cloned. */
+  .inked .enacted    { filter: url(#ink-1); }
+  .inked .procedural { filter: url(#ink-2); }
+  .inked .vetoed     { filter: url(#ink-3); }
+  .inked .dead       { filter: url(#ink-4); }
 </style>
 </head>
 <body>
 
-<!-- SVG filter defs. Each filter:
-     1. feTurbulence generates fractal noise.
-     2. feDisplacementMap warps the rendered stamp by that noise — broken, jittery edges.
-     3. A second turbulence layer is composited into the alpha channel to drop out
-        random specks of ink — the "missing pressure" look of a real rubber stamp.
-     Different baseFrequency + seed per filter so the four stamps don't look cloned. -->
+<!-- Ink-break (rubber-stamp-status.ink-break): noise in the alpha channel only, so
+     the geometry stays clean. The transfer table is the limit: its lowest value is
+     the least ink any pixel can carry, whatever the noise does. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <filter id="stamp-grunge" x="-10%" y="-30%" width="120%" height="160%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="noise"/>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.4" xChannelSelector="R" yChannelSelector="G" result="warped"/>
-      <feTurbulence type="fractalNoise" baseFrequency="0.45 0.85" numOctaves="2" seed="7" result="ink"/>
-      <feColorMatrix in="ink" type="matrix"
-        values="0 0 0 0 0
-                0 0 0 0 0
-                0 0 0 0 0
-                0 0 0 0.45 0.62" result="inkA"/>
-      <feComposite in="warped" in2="inkA" operator="in" result="stamped"/>
-      <feMerge>
-        <feMergeNode in="stamped"/>
-      </feMerge>
+    <filter id="ink-1" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.45 0.85" numOctaves="2" seed="7"/>
+      <feComponentTransfer result="ink"><feFuncA type="table" tableValues="0.85 0.85 1 1 1"/></feComponentTransfer>
+      <feComposite in="SourceGraphic" in2="ink" operator="in"/>
     </filter>
-
-    <filter id="stamp-grunge-2" x="-10%" y="-30%" width="120%" height="160%">
-      <feTurbulence type="fractalNoise" baseFrequency="1.05" numOctaves="2" seed="11" result="noise"/>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.4" xChannelSelector="R" yChannelSelector="G" result="warped"/>
-      <feTurbulence type="fractalNoise" baseFrequency="0.55 0.95" numOctaves="2" seed="2" result="ink"/>
-      <feColorMatrix in="ink" type="matrix"
-        values="0 0 0 0 0
-                0 0 0 0 0
-                0 0 0 0 0
-                0 0 0 0.45 0.62" result="inkA"/>
-      <feComposite in="warped" in2="inkA" operator="in"/>
+    <filter id="ink-2" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.55 0.95" numOctaves="2" seed="2"/>
+      <feComponentTransfer result="ink"><feFuncA type="table" tableValues="0.85 0.85 1 1 1"/></feComponentTransfer>
+      <feComposite in="SourceGraphic" in2="ink" operator="in"/>
     </filter>
-
-    <filter id="stamp-grunge-3" x="-10%" y="-30%" width="120%" height="160%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.75 1.1" numOctaves="3" seed="19" result="noise"/>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.5" xChannelSelector="R" yChannelSelector="G" result="warped"/>
-      <feTurbulence type="fractalNoise" baseFrequency="0.5 0.7" numOctaves="2" seed="23" result="ink"/>
-      <feColorMatrix in="ink" type="matrix"
-        values="0 0 0 0 0
-                0 0 0 0 0
-                0 0 0 0 0
-                0 0 0 0.45 0.62" result="inkA"/>
-      <feComposite in="warped" in2="inkA" operator="in"/>
+    <filter id="ink-3" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.5 0.7" numOctaves="2" seed="23"/>
+      <feComponentTransfer result="ink"><feFuncA type="table" tableValues="0.85 0.85 1 1 1"/></feComponentTransfer>
+      <feComposite in="SourceGraphic" in2="ink" operator="in"/>
     </filter>
-
-    <filter id="stamp-grunge-4" x="-10%" y="-30%" width="120%" height="160%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.95" numOctaves="2" seed="31" result="noise"/>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="0.4" xChannelSelector="R" yChannelSelector="G" result="warped"/>
-      <feTurbulence type="fractalNoise" baseFrequency="0.6 1.0" numOctaves="2" seed="41" result="ink"/>
-      <feColorMatrix in="ink" type="matrix"
-        values="0 0 0 0 0
-                0 0 0 0 0
-                0 0 0 0 0
-                0 0 0 0.45 0.62" result="inkA"/>
-      <feComposite in="warped" in2="inkA" operator="in"/>
+    <filter id="ink-4" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.6 1.0" numOctaves="2" seed="41"/>
+      <feComponentTransfer result="ink"><feFuncA type="table" tableValues="0.85 0.85 1 1 1"/></feComponentTransfer>
+      <feComposite in="SourceGraphic" in2="ink" operator="in"/>
     </filter>
   </defs>
 </svg>
 
 <div class="card">
-  <div style="background: var(--paper-cream); border-radius: 4px; padding: 22px 28px; display:flex; flex-wrap: wrap; align-items:center; gap: 26px; box-shadow: inset 0 0 0 1px var(--border-subtle);">
-    <span class="stamp ink-enacted">Enacted</span>
-    <span class="stamp s2 ink-committee">In Committee</span>
-    <span class="stamp s3 ink-vetoed">Vetoed</span>
-    <span class="stamp s4 ink-failed">Failed</span>
+  <div class="panes">
+    <div class="pane live">
+      <span class="pane-label role-label-caps">Light</span>
+      <div class="sheet paper-cream inked" data-paper>
+        <span class="stamp role-label-caps enacted">Enacted</span>
+        <span class="stamp role-label-caps procedural">In Committee</span>
+        <span class="stamp role-label-caps vetoed">Vetoed</span>
+        <span class="stamp role-label-caps dead">Failed</span>
+      </div>
+    </div>
+    <div class="pane live dark">
+      <span class="pane-label role-label-caps">Dark</span>
+      <div class="sheet paper-cream" data-paper>
+        <span class="stamp role-label-caps enacted">Enacted</span>
+        <span class="stamp role-label-caps procedural">In Committee</span>
+        <span class="stamp role-label-caps vetoed">Vetoed</span>
+        <span class="stamp role-label-caps dead">Failed</span>
+      </div>
+    </div>
   </div>
-  <div style="margin-top: 10px; font-family: var(--font-serif); font-variation-settings: 'opsz' 16, 'wght' 420; font-size: 12px; color: var(--text-secondary);">2px ring · chrome-width 0.12em tracking · 2–4° rotation · light fractal-noise displacement + subtle alpha mottling per stamp</div>
+  <p class="caption">role-label-caps at --track-chrome, in a ring of the same ink, tilted by a fixed angle per status. Light shows ink-break at its current limit (rubber-stamp-status.ink-break); dark is drawn plain. How much texture each paper can carry at 4.5:1 is open in RATIFY.md.</p>
 </div>
 
 </body>

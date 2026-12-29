@@ -1386,9 +1386,17 @@ Parked 2026-12-14 (Jason): Amendment isn’t running ballot or where-to-vote fea
 ### Ink-break against 4.5:1 on lamp-lit paper
 - **kind:** spec ahead (production's `RubberStamp` draws no texture)
 - **found:** `rubber-stamp-status.ink-break` allows alpha noise up to 15%. On lamp-lit paper that takes all three status inks under 4.5:1 (`color.lamp-lit-paper-inks`).
-- **evidence:** on base `--paper-cream`, dark: at a uniform 85% alpha, green 4.18:1, amber 4.06:1, red 4.18:1. With the filters in `preview/rubber-stamp.html`, median 3.88 to 4.01:1 at 2x and 3x. To hold 4.5:1 on both papers, alpha stays above about 93%.
+- **evidence:** on base `--paper-cream`, dark: at a uniform 85% alpha, green 4.18:1, amber 4.06:1, red 4.18:1. With the filters `preview/rubber-stamp.html` carried at 303e538, median 3.88 to 4.01:1 at 2x and 3x. To hold 4.5:1 on both papers, alpha stays above about 93%.
+- **evidence (daylight, and slate):** at 85% alpha, daylight green falls to 3.81:1 on cream and 3.73:1 on parchment; the other three daylight inks hold. On lamp-lit paper, procedural slate (`--color-primary-light`) is 5.13:1 on cream and 4.94:1 on parchment when solid, and 3.91:1 and 3.81:1 at 85%. The specimen now draws the limit on its daylight sheet only.
 - **proposes:** decide between a lower ink-break limit on lamp-lit paper, texture on the ring only, or no texture, which matches production. Render all three at the stamp's slot and on base paper. Darker inks are a poor fourth option: the hues already sit closer together than on daylight paper.
 - **blocks:** nothing until a texture ships.
+
+### Hue alone between the vetoed and failed stamps
+- **kind:** spec silent
+- **found:** design review of `preview/paper-dark-inks.html` after `color.lamp-lit-paper-inks`. `rubber-stamp-status.colors` separates vetoed (`--color-warning`) from failed (`--color-danger`) by hue, and nothing says the word must stay. The word separates them everywhere today, so nothing fails.
+- **evidence:** OKLab distance between the two inks under `[data-paper]`, simulated full deuteranopia: 0.014 in the dark room, 0.038 in daylight. With ordinary colour vision: 0.061 and 0.089. In the simulation the lamp-lit pair reads as one colour.
+- **proposes:** in `rubber-stamp-status`: “Hue alone never separates vetoed from failed. The stamp’s word carries the status; a dot, a bar or any other mark that drops the word needs a second difference, such as a shape or a label.”
+- **blocks:** nothing.
 
 ### Paper under prefers-contrast: more
 - **kind:** unowned default

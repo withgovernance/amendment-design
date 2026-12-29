@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- @dsCard group="Colors" name="Inks on lamp-lit paper" subtitle="Ratified v2026.12.24 (color.lamp-lit-paper-inks): option B, the stylesheet’s own values. The other options are the rejected readings, kept for comparison" viewport="1720x1720" -->
+<!-- @dsCard group="Colors" name="Inks on lamp-lit paper" subtitle="Ratified v2026.12.24 (color.lamp-lit-paper-inks): option B, the stylesheet’s own values. The other options are the rejected readings, kept for comparison" viewport="2064x1720" -->
 <!-- Index: ?q=ink | ?q=stamp, &w=390 | 1440. One cell: ?cell=receipt|bill&q=…&o=… .
      Each cell is its own frame because the lamp is fixed to the viewport. -->
 <html lang="en">
@@ -13,29 +13,34 @@ html, body { margin: 0; }
 p, h1, h2 { margin: 0; }
 /* index */
 .index { padding: var(--space-6); background: var(--canvas); min-height: 100vh; box-sizing: border-box; }
-.index > p { margin: var(--space-2) 0 var(--space-6); max-width: 48rem; }
-.grid { display: grid; gap: var(--space-6) var(--space-4); justify-content: start; }
+.index > p { margin: var(--space-2) 0 var(--space-6); max-width: min(28rem, 100%); }
+.grid { display: grid; gap: var(--space-6) var(--space-4); justify-content: start; overflow-x: auto; }
+.grid + .grid { margin-top: var(--space-6); }
+/* a frame as wide as the window runs edge to edge */
+@media (max-width: 30rem) { .grid { margin-inline: calc(-1 * var(--space-6)); } .grid .role-ui-heading { padding-inline: var(--space-6); } }
+@media (max-width: 92rem) { .wide .grid { margin-inline: calc(-1 * var(--space-6)); } .wide .grid .role-ui-heading { padding-inline: var(--space-6); } }
 .grid iframe { display: block; border: 0; margin-top: var(--space-2); }
 /* cell */
 .cell { position: relative; z-index: 1; }
 .receipt { display: grid; place-items: center; min-height: 100vh; padding: var(--space-4); box-sizing: border-box; }
 .cert { width: 100%; max-width: 26rem; overflow: hidden; text-align: center; }
 .cert img { display: block; width: 100%; padding: var(--space-4) 0 0; }
-.cert img:last-child { padding: 0 0 var(--space-4); transform: scaleY(-1); padding: var(--space-4) 0 0; }
-.cert .in { display: grid; justify-items: center; gap: 14px; padding: 20px 24px; }
+.cert img:last-child { transform: scaleY(-1); }
+.cert .in { display: grid; justify-items: center; gap: var(--space-4); padding: var(--space-5) var(--space-6); }
 .sec { color: var(--text-secondary); }
 .bill { padding: var(--space-4); }
 .doc { position: relative; max-width: 38rem; margin: 0 auto; box-sizing: border-box; padding: var(--space-8) var(--space-5) var(--space-10); min-height: 130vh; }
 .doc header { display: grid; gap: var(--space-2); margin-bottom: var(--space-6); }
-.doc header > p:first-child { padding-right: 9rem; min-height: 28px; }
+.doc header > p:first-child { padding-right: 9rem; min-height: 20px; }
 .fold { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); padding: var(--space-3) 0; border-top: 1px solid var(--border-subtle); }
 .text { display: grid; gap: var(--space-3); max-width: min(28rem, 100%); padding: var(--space-3) 0 var(--space-5); }
 .slot { position: absolute; top: var(--space-6); right: var(--space-5); }
-.stamp { display: inline-flex; align-items: center; height: 28px; line-height: 29px; padding: 0 calc(var(--space-3) - var(--track-chrome)) 0 var(--space-3); border-radius: var(--radius-sm); box-shadow: inset 0 0 0 2px currentColor; white-space: nowrap; }
+.stamp { display: inline-flex; align-items: center; height: 20px; line-height: 21px; padding: 0 calc(var(--space-3) - var(--track-chrome)) 0 var(--space-3); border-radius: var(--radius-sm); box-shadow: inset 0 0 0 2px currentColor; white-space: nowrap; }
 .stamps { display: flex; flex-wrap: wrap; gap: var(--space-5); padding: var(--space-5) 0; border-top: 1px solid var(--border-subtle); }
 .green { color: var(--ink-success); transform: rotate(-3deg); }
 .amber { color: var(--color-warning); transform: rotate(3deg); }
 .red { color: var(--color-danger); transform: rotate(4deg); }
+.slate { color: var(--color-primary-light); transform: rotate(-2deg); }
 </style>
 </head>
 <body>
@@ -57,7 +62,7 @@ const OPTS = {
   },
 };
 const P = new URLSearchParams(location.search), q = P.get("q") === "stamp" ? "stamp" : "ink", cell = P.get("cell");
-const stamps = `<div class="stamps"><span class="stamp role-label-caps green">Enacted</span><span class="stamp role-label-caps amber">Vetoed</span><span class="stamp role-label-caps red">Failed</span></div>`;
+const stamps = `<div class="stamps"><span class="stamp role-label-caps green">Enacted</span><span class="stamp role-label-caps slate">In Committee</span><span class="stamp role-label-caps amber">Vetoed</span><span class="stamp role-label-caps red">Failed</span></div>`;
 const RECEIPT = `<div class="cell receipt"><div class="cert paper-cream" data-paper>
   <img src="../assets/guilloche-band.svg" alt="">
   <div class="in"><p class="role-designation">Signer no. 3,675</p>
@@ -86,11 +91,12 @@ if (cell) {
   document.body.innerHTML = cell === "receipt" ? RECEIPT : BILL;
 } else {
   const w = +(P.get("w") || 390), cells = q === "ink" ? ["receipt", "bill"] : ["bill"], keys = Object.keys(OPTS[q]);
-  const cols = w === 390 ? keys.length : 2, h = { receipt: w === 390 ? 560 : 900, bill: w === 390 ? 844 : 900 };
-  document.body.innerHTML = `<main class="index"><h1 class="role-display-section">${q === "ink" ? "Secondary ink on lamp-lit paper" : "Stamp ink on lamp-lit paper"}</h1>
-  <p class="role-body sec">Dark room, ${w}px. B is the ruling; only the ink changes between options.</p>
-  <div class="grid" style="grid-template-columns:repeat(${cols},${w}px)">${cells.map((c) => (w === 390 ? keys : keys.filter((k) => k !== "day")).map((o) =>
-    `<div><p class="role-ui-heading">${OPTS[q][o][0]}</p><iframe title="${c} ${o}" width="${w}" height="${h[c]}" src="?cell=${c}&q=${q}&o=${o}"></iframe></div>`).join("")).join("")}</div></main>`;
+  const h = { receipt: w === 390 ? 560 : 900, bill: w === 390 ? (q === "stamp" ? 920 : 844) : 900 };
+  const note = q === "stamp" ? " Slate, the procedural stamp, was not part of the ruling and is the same in every option." : "";
+  document.body.innerHTML = `<main class="index${w === 390 ? "" : " wide"}"><h1 class="role-display-section">${q === "ink" ? "Secondary ink on lamp-lit paper" : "Stamp ink on lamp-lit paper"}</h1>
+  <p class="role-body sec">Daylight, then the dark room, at ${w}px. B is the ruling; only the ink changes between options.${note}</p>
+  ${cells.map((c) => `<div class="grid" style="grid-template-columns:repeat(auto-fill,${w}px)">${keys.map((o) =>
+    `<div><p class="role-ui-heading">${OPTS[q][o][0]}</p><iframe title="${c} ${o}" width="${w}" height="${h[c]}" src="?cell=${c}&q=${q}&o=${o}"></iframe></div>`).join("")}</div>`).join("")}</main>`;
 }
 </script>
 </body>

@@ -6,13 +6,17 @@
  * exists because the rule it enforces was already broken in this codebase at
  * least once, usually silently and usually for weeks.
  *
- * These are greps rather than Biome rules because Biome has no way to match
- * inside a Tailwind class string. That is the same trade the design system's
- * own CI makes for its retired-value grep, and it is worth the crudeness: the
- * check runs in a second and fails with a file and a line.
+ * These are greps rather than Biome rules because they also read CSS and
+ * comments, which a Biome plugin over JS string literals does not. A rule
+ * that only concerns a class string can live in the consumer as a Biome
+ * plugin. The check runs in a second and fails with a file and a line.
  *
- * NOT covered here, deliberately: whether an interactive element reaches 44px.
- * That is a computed box, not a class — five controls reached the floor by
+ * Every `why` ends with the replacement: the token, utility or component to
+ * use instead.
+ *
+ * NOT covered here, deliberately: whether an interactive element reaches its
+ * target size (`a11y.targetSize`). That is a computed box, not a class — five
+ * controls reached the floor by
  * `padding + line-height` where no single line was wrong, and a grep would
  * have passed all five. It needs a render.
  */
@@ -48,7 +52,7 @@ const RULES = [
     // flat wash with no blur. It was invisible in Storybook, whose pipeline
     // kept both, and invisible in review, because the source looked correct.
     name: "prefixed backdrop-filter must come before the standard one",
-    why: "Lightning CSS keeps only the last of the two. Standard-first ships the -webkit- form alone, and the blur silently disappears.",
+    why: "Lightning CSS keeps only the last of the two, so standard-first ships the -webkit- form alone and the blur disappears. Use a `material-*` utility, or put `-webkit-backdrop-filter` on the line above `backdrop-filter`.",
     // A whole-file pattern: the defect is an ORDERING between two adjacent
     // lines, which a line-at-a-time scan structurally cannot see. The first
     // version of this rule was written line-based, reported clean against the
@@ -58,34 +62,34 @@ const RULES = [
   },
   {
     name: "type floor",
-    why: "12px floor, no chrome exception. If a label no longer fits at 12px, the layout is the problem.",
+    why: "12px floor, no chrome exception. If a label no longer fits, change the layout. Use `text-xs`, or a role that carries its size: `role-label-caps`, `role-caption`, `role-metadata-sans`.",
     pattern: /text-\[(?:[0-9]|1[01])(?:\.\d+)?px\]|text-\[0\.[0-6]\d?rem\]/,
     exempt: HELD,
   },
   {
     name: "hover never moves",
-    why: "motion.rules — hover is one background step and one shadow tier. A control's own committed state may transition transform; a hover may not.",
+    why: "motion.rules — a control's own committed state may transition transform; a hover may not. Use one background step (`hover:bg-*`) and one shadow tier (`hover:shadow-raised`, `hover:shadow-floating`).",
     pattern: /(?:hover|group-hover|peer-hover):(?:scale-|translate-|rotate-)/,
   },
   {
     name: "no brightness filter",
-    why: "filter:brightness() promotes a compositing layer and makes SVG icons wobble sub-pixel on hover.",
+    why: "filter:brightness() promotes a compositing layer and makes SVG icons wobble sub-pixel on hover. Use a background step: `hover:bg-action-hover` on a CTA plate, `hover:bg-*` elsewhere.",
     pattern: /brightness\(/,
   },
   {
     name: "no transition-all",
-    why: "Transition only background, box-shadow, color, opacity and ring. `transition-all` sweeps in layout properties nobody chose.",
+    why: "`transition-all` sweeps in layout properties nobody chose. List the ones that change, from background, box-shadow, color, opacity and ring: `transition-[background,box-shadow,color,opacity,ring]`, or `transition-colors` / `transition-opacity` alone.",
     pattern: /\btransition-all\b/,
   },
   {
     name: "no ch widths",
-    why: "`ch` is the advance width of the element's own zero glyph, so one token computes differently on a shell and on the serif it wraps. Widths in rem, from a counted line.",
+    why: "`ch` is the advance width of the element's own zero glyph, so one token computes differently on a shell and on the serif it wraps. Use `max-w-(--measure-body)` or `max-w-(--measure-lede)`, or a rem width from a counted line.",
     pattern: /\b(?:max-w|min-w|w)-\[\d+(?:\.\d+)?ch\]/,
     exempt: HELD,
   },
   {
     name: "no raw hex outside the token layer",
-    why: "Colour values live in app/design-tokens.css, generated from the design system. A hex in a component is a copy that ages.",
+    why: "A hex here is a copy that ages. Use the token from app/design-tokens.css: a utility (`bg-action`, `text-danger`, `text-(--text-secondary)`) or `var(--color-*)` in CSS. If no token fits, ask the design system for one.",
     pattern: /#[0-9a-fA-F]{6}\b/,
     // The token file IS the token layer. A logo's colours are the logo, not a
     // palette choice. A PWA manifest and a Satori-rendered OG image are both
@@ -108,7 +112,7 @@ const RULES = [
     // fixed at one site and never swept. This is the rule so it does not
     // regrow, because "did someone rebuild a register here" is not greppable
     // and this is.
-    why: "Use `role-label-caps` (chrome) or `role-ceremonial` (display) — do not reassemble a register from a width preset.",
+    why: "A width preset without its tracking is a different register. Use `role-label-caps` (chrome) or `role-ceremonial` (display, once per page).",
     pattern:
       /sans-chrome(?=[^"'`]*\buppercase\b)|uppercase(?=[^"'`]*\bsans-chrome\b)/,
     exempt: HELD,
@@ -121,7 +125,7 @@ const RULES = [
     // face with no HEXP axis, so it silently did nothing. A comment at a call
     // site is a competing copy of the system WITH STANDING, because the next
     // reader trusts it for being local.
-    why: "Archivo has no HEXP axis. The register is carried by the `wdth` presets, and composed by the role classes.",
+    why: "Archivo has no HEXP axis, so the setting does nothing. Use a role class (`role-label-caps`, `role-ceremonial`) or a width preset (`sans-body`, `sans-chrome`, `sans-display`, `sans-ceremonial`); in a comment, delete the mention.",
     pattern: /\bHEXP\b/i,
     exempt: ["lint-rules.mjs"],
   },
@@ -137,7 +141,7 @@ const RULES = [
     // are weights, and a check that cries wolf gets muted rather than obeyed.
     // `commentsOnly` was the wrong axis for the same reason: the false positive
     // was itself a comment. Bind the digits to the PROPERTY, not to the line.
-    why: "The interpolated weight ladder was retired; weights are 100-900 named tokens.",
+    why: "The interpolated weight ladder was retired. In the comment, name the token (`--font-weight-semibold`) or the role, not a number.",
     pattern:
       /(?:font-?weight|\bweights?\b|\bladder\b|\bstops?\b)[^\n]{0,40}?\b(?:160|227|295|362|430|497|565|632)\b|\b(?:160|227|295|362|430|497|565|632)\b[^\n]{0,24}?(?:font-?weight|\bweights?\b|\bladder\b)/i,
     roots: ["app", "components"],
@@ -149,7 +153,7 @@ const RULES = [
     // The half `commentsOnly` could never reach: a ladder value actually
     // SET as a weight. This is the case that changes a rendered glyph, so it
     // is not comment-scoped and it does not need a nearby word to qualify.
-    why: "The interpolated weight ladder was retired; weights are 100-900 named tokens.",
+    why: "The interpolated weight ladder was retired. Use a role class, or a named weight: `font-normal`, `font-medium`, `font-semibold`, `var(--font-weight-*)`.",
     pattern:
       /(?:font-?[Ww]eight\s*[:=]\s*|font-\[|--sans-[a-z-]+\s*:\s*)["']?(?:160|227|295|362|430|497|565|632)\b/,
     roots: ["app", "components"],
@@ -157,7 +161,7 @@ const RULES = [
   },
   {
     name: "Phosphor icons only",
-    why: "Icons are Phosphor, never Lucide.",
+    why: "Icons are Phosphor, never Lucide. Import the icon from `@phosphor-icons/react/ssr`.",
     pattern: /from\s+["']lucide-react["']/,
   },
 ];

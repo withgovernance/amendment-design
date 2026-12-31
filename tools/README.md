@@ -29,6 +29,8 @@ where a token exists.
 node tools/lint-rules.mjs --target ~/git/voyager
 ```
 
+Each failure prints the file, the line and what to use instead.
+
 ## check-retired.mjs
 
 The retired-value grep (`CLAUDE.md` → CI item 1), run over **this** repo.

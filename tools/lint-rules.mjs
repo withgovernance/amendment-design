@@ -249,6 +249,14 @@ for (const root of ALL_ROOTS) {
   }
 }
 
+// A guard that cannot find what it checks must not report agreement.
+if (files.length === 0) {
+  console.error(
+    `design:lint — cannot run: no .ts, .tsx or .css files in ${ALL_ROOTS.map((r) => `${r}/`).join(", ")} under ${repoRoot}. Point --target at the consumer repo.`,
+  );
+  process.exit(2);
+}
+
 const covers = (e, rel) =>
   e.dir
     ? rel.split("/").slice(0, -1).includes(e.dir)

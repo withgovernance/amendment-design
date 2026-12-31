@@ -26,8 +26,17 @@ Adherence pass over a consumer's source — role classes, retired axes, literals
 where a token exists.
 
 ```sh
-node tools/lint-rules.mjs --target ~/git/voyager
+node tools/lint-rules.mjs --target ~/git/voyager   # exit 1 on any violation
 ```
+
+Each failure prints the file, the line and what to use instead.
+
+**Exemptions live in the tool**, on the rule they relax, as the narrowest file,
+directory or pattern that covers the case, with a reason. A
+`design-lint-ignore` comment on a line in the consumer also works, but it
+exempts that line from every line rule. Every run prints the count each
+exemption absorbed and lists each `design-lint-ignore` in use; one that
+absorbs nothing is flagged for removal.
 
 ## check-retired.mjs
 

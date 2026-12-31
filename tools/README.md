@@ -26,7 +26,7 @@ Adherence pass over a consumer's source — role classes, retired axes, literals
 where a token exists.
 
 ```sh
-node tools/lint-rules.mjs --target ~/git/voyager   # exit 1 on any violation
+node tools/lint-rules.mjs --target ~/git/voyager   # exit 1 on any violation, 2 if it finds no files
 ```
 
 Each failure prints the file, the line and what to use instead.
